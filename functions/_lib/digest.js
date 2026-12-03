@@ -140,7 +140,7 @@ export const T = {
 
 // ---------------------------------------------------------------- pages
 // A small standalone page in the colours and fonts of the website, in the subscriber's language.
-export function page(lang, { title, text = '', note = '', button = null, form = null, home }, status = 200) {
+export function page(lang, { title, text = '', note = '', button = null, form = null, home, brand = 'arXiv digest', extra = '' }, status = 200) {
   const L = T[lang] || T.en;
   const action = form
     ? `<form method="post" action="${esc(form.action)}"><button class="btn" type="submit">${esc(form.label)}</button></form>`
@@ -163,9 +163,9 @@ p{margin:0 0 14px;color:var(--text)}.note{color:var(--muted);font-size:15px}
 .btn{display:inline-block;margin:10px 0 4px;padding:12px 22px;border:0;border-radius:999px;background:var(--mint);color:var(--ink);font:600 16px "IBM Plex Sans",sans-serif;text-decoration:none;cursor:pointer}
 .home{display:inline-block;margin-top:18px;color:var(--muted);font-size:14px}.ack{margin-top:26px;font-size:12.5px;color:var(--muted)}
 </style></head><body><main>
-<div class="brand"><img src="/assets/logo-nav.webp" alt="" width="26" height="28">Deep Quantum Science · arXiv digest</div>
+<div class="brand"><img src="/assets/logo-nav.webp" alt="" width="26" height="28">Deep Quantum Science · ${esc(brand)}</div>
 <h1>${esc(title)}</h1>
-${text ? `<p>${esc(text)}</p>` : ''}${note ? `<p class="note">${esc(note)}</p>` : ''}${action}
+${text ? `<p>${esc(text)}</p>` : ''}${note ? `<p class="note">${esc(note)}</p>` : ''}${action}${extra}
 <p><a class="home" href="${esc(home)}">${esc(L.backToSite)}</a></p>
 <p class="ack">${esc(L.ack)}</p>
 </main></body></html>`;
@@ -196,14 +196,14 @@ export function confirmationEmail(lang, sub, confirmUrl) {
   return { subject: L.confirmSubject, html, text };
 }
 
-export async function sendEmail(env, { to, subject, html, text, headers }) {
+export async function sendEmail(env, { to, subject, html, text, headers, from, attachments }) {
   const res = await fetch(env.RESEND_API_URL || 'https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: 'Bearer ' + env.RESEND_API_KEY, 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      from: env.DIGEST_FROM || 'Deep Quantum Science arXiv digest <digest@deep-quantum-science.com>',
+      from: from || env.DIGEST_FROM || 'Deep Quantum Science arXiv digest <digest@deep-quantum-science.com>',
       reply_to: env.OWNER_EMAIL || undefined,
-      to: [to], subject, html, text, headers,
+      to: [to], subject, html, text, headers, attachments,
     }),
   });
   return res.ok;

@@ -24,15 +24,20 @@ async function call(path, { method = 'GET', body, requestId } = {}) {
   return { ok: res.ok, status: res.status, data };
 }
 
-export function createOrder() {
+// Default item: the DeepQ Manuscript licence. Other products (the paper verification) pass their own.
+const LICENCE = { price: PRICE, description: 'DeepQ Manuscript licence (1 user)', name: 'DeepQ Manuscript licence', detail: 'Perpetual licence for one user' };
+
+export function createOrder(item = LICENCE) {
+  const price = item.price;
   return call('/v2/checkout/orders', {
     method: 'POST',
     body: {
       intent: 'CAPTURE',
       purchase_units: [{
-        description: 'DeepQ Manuscript licence (1 user)',
-        amount: { ...PRICE, breakdown: { item_total: PRICE } },
-        items: [{ name: 'DeepQ Manuscript licence', description: 'Perpetual licence for one user', quantity: '1', unit_amount: PRICE, category: 'DIGITAL_GOODS' }],
+        description: item.description,
+        custom_id: item.customId,
+        amount: { ...price, breakdown: { item_total: price } },
+        items: [{ name: item.name, description: item.detail, quantity: '1', unit_amount: price, category: 'DIGITAL_GOODS' }],
       }],
       payment_source: { paypal: { experience_context: { brand_name: 'Deep Quantum Science', shipping_preference: 'NO_SHIPPING', user_action: 'PAY_NOW' } } },
     },
@@ -43,11 +48,11 @@ export const captureOrder = (id) => call(`/v2/checkout/orders/${encodeURICompone
 export const getOrder = (id) => call(`/v2/checkout/orders/${encodeURIComponent(id)}`);
 
 // Returns the completed capture if the order was paid in full, otherwise null.
-export function paidCapture(order) {
+export function paidCapture(order, price = PRICE) {
   const unit = order?.purchase_units?.[0];
   const cap = unit?.payments?.captures?.[0];
   if (!cap || cap.status !== 'COMPLETED') return null;
-  if (cap.amount?.currency_code !== PRICE.currency_code || cap.amount?.value !== PRICE.value) return null;
+  if (cap.amount?.currency_code !== price.currency_code || cap.amount?.value !== price.value) return null;
   return cap;
 }
 

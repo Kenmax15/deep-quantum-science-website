@@ -1,0 +1,21 @@
+{
+  "paper": {"id": "arXiv:2611.39252", "title": "The Airfoil Equation Beyond Zero Thickness: Exact Solutions for Aeroelastic Analysis",
+            "authors": "Mohamed A. Serry and Sean D. Peterson", "date": "3 December 2026"},
+  "headline": "All eleven checked results hold to quadrature precision.",
+  "summary": "We tested the analytical backbone of the paper: the compressible coefficient identity, the finite Hilbert transform identities (simple and confluent poles, inverse on $X$, isometry on $Y$), the thin-plate limit against Prandtl--Glauert, the divergence-speed quadratic and the NACA trailing-edge closure. Every identity was reproduced by an independent computation; no correction is needed. One check first appeared to fail; refining the numerical reference showed it was a quadrature artefact, not an error in the paper.",
+  "actions": ["No change required for the equations checked here.",
+              "Optional, if not already stated: say explicitly in Lemma (Eq.~(182)) that $\\mathcal H_I$ is an isometry but not unitary on $Y$ (its range misses the constants), to pre-empt reader confusion with the unitarity on $X$."],
+  "findings": [
+    {"title": "Finite Hilbert transform identities (Eqs.~(131), (138)--(139), (148))", "chips": ["verified"], "style": "good",
+     "body": "With $\\mathcal H_I f(\\eta)=\\frac1\\pi\\,\\mathrm{PV}\\!\\int_{-1}^{1} \\frac{f(t)}{\\eta-t}\\,dt$ evaluated by singularity subtraction, $\\mathcal H_I r=1$, $\\mathcal H_I\\frac{r}{\\zeta-\\eta}=\\frac{K(\\zeta)}{\\zeta-\\eta}$ and $\\mathcal H_I\\frac{w}{\\zeta-\\eta}=-1+\\frac{W(\\zeta)}{\\zeta-\\eta}$ hold at 16 pairs $(\\zeta,\\eta)$ with $\\zeta$ in all four quadrants, to $<3\\times10^{-13}$. The confluent kernels $\\Phi_\\nu,\\Omega_\\nu$ ($\\nu=2,3$) and the inverse $\\mathcal H_I^{-1}g=-r\\,\\mathcal H_I[g/r]$ also check out."},
+    {"title": "Isometry on $Y$ (Eq.~(182)) -- a false alarm caught", "chips": ["verified", "note"], "style": "good",
+     "body": "A first run with Gauss--Chebyshev quadrature gave $\\|\\mathcal H_I 1\\|_Y=1.7628$ against $\\|1\\|_Y=\\sqrt\\pi=1.7725$. The engine's convergence test showed the reference itself was unconverged (logarithmic end-point singularities of $\\mathcal H_I1$). With $\\mathcal H_I1=\\frac1\\pi\\ln\\frac{1+\\eta}{1-\\eta}$ (validated against PV quadrature) both norms agree to all digits; for $f=w\\,p(\\eta)$ the PV reference converges in precision and the isometry holds exactly."},
+    {"title": "Physics limits (Eqs.~(14), (73), (75), (126), (143))", "chips": ["verified"], "style": "good",
+     "body": "$A_\\alpha D_\\alpha-C_\\alpha^2=\\beta^2$ symbolically; the thin-plate normal force from $\\boldsymbol Q_N^0$ equals the quadrature of the pressure jump and reduces to $2\\pi\\alpha/\\beta$ (Prandtl--Glauert); squaring $U_D^2=U_0^2\\beta$ with $M=M_0U_D/U_0$ gives the quadratic~(126); the NACA thickness coefficients sum to zero, closing the trailing edge."}
+  ],
+  "labels": {"coeff_beta": "(14)", "H_r": "(131a)", "H_r_pole": "(131b)", "H_w_pole": "(131c)", "H_confluent": "(138-139)",
+             "H_inverse": "(148)", "Y_isometry": "(182)", "divergence_quadratic": "(126)", "thin_CN": "(75) $C_N$",
+             "prandtl_glauert": "PG limit", "naca_closed_te": "(143)"},
+  "method": "All references are independent of the paper's derivations: SymPy for algebraic identities; principal-value integrals by subtraction of the singularity, $\\int (f(t)-f(\\eta))/(\\eta-t)\\,dt+f(\\eta)\\ln\\frac{1+\\eta}{1-\\eta}$, with tanh--sinh quadrature at 25--30 digits; weighted norms by quadrature in $\\theta$ with $\\eta=\\cos\\theta$. Every numerical reference was required to agree between two precision settings before a verdict was issued.",
+  "reproduce": "\\texttt{pip install paperverify}; \\texttt{paperverify fetch 2611.39252 work}; \\texttt{python checks\\_2611\\_39252.py}; \\texttt{paperverify report results.json findings.json out/}."
+}

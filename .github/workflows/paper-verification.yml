@@ -1,0 +1,96 @@
+# Paper verification service (https://deep-quantum-science.com/verify).
+# Every hour, takes the oldest queued request, runs Claude Code with the verify-paper-calculations
+# skill on the arXiv paper, and sends the PDF report back to the website, where the owner reviews it.
+# The job only receives a request number and the arXiv identifier, never names or email addresses.
+# Secrets: ANTHROPIC_API_KEY, VERIFY_QUEUE_TOKEN. Optional variables: VERIFY_MODEL, VERIFY_MAX_USD.
+name: Paper verification
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: paper-verification
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      SITE_URL: https://deep-quantum-science.com
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Next request
+        id: next
+        env:
+          VERIFY_QUEUE_TOKEN: ${{ secrets.VERIFY_QUEUE_TOKEN }}
+        run: |
+          next=$(python3 verification/queue.py next)
+          if [ -z "$next" ]; then echo "Queue empty."; exit 0; fi
+          echo "job=${next% *}" >> "$GITHUB_OUTPUT"
+          echo "arxiv=${next#* }" >> "$GITHUB_OUTPUT"
+          echo "Request ${next% *}: arXiv:${next#* }"
+
+      - name: Mark as running
+        if: steps.next.outputs.job
+        env:
+          VERIFY_QUEUE_TOKEN: ${{ secrets.VERIFY_QUEUE_TOKEN }}
+        run: python3 verification/queue.py start "${{ steps.next.outputs.job }}"
+
+      - name: Install TeX, the engine and Claude Code
+        if: steps.next.outputs.job
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends texlive-latex-extra texlive-fonts-recommended texlive-science texlive-publishers texlive-pictures poppler-utils > /dev/null
+          pip install -q ./verification/skills/verify-paper-calculations/engine
+          npm install -g -s @anthropic-ai/claude-code
+
+      - name: Verify the paper
+        if: steps.next.outputs.job
+        id: run
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ARXIV: ${{ steps.next.outputs.arxiv }}
+        run: |
+          mkdir -p /tmp/job/.claude/skills && cp -r verification/skills/* /tmp/job/.claude/skills/
+          sed -e "s|{ARXIV}|$ARXIV|g" -e "s|{DATE}|$(date -u '+%-d %B %Y')|g" verification/prompt.md > /tmp/job/prompt.md
+          cd /tmp/job
+          set +e
+          claude -p "$(cat prompt.md)" \
+            --model "${{ vars.VERIFY_MODEL || 'claude-opus-5-5' }}" \
+            --max-budget-usd "${{ vars.VERIFY_MAX_USD || '15' }}" \
+            --dangerously-skip-permissions \
+            --output-format json > claude.json 2> claude.err
+          code=$?
+          set -e
+          python3 -c "import json;d=json.load(open('claude.json'));print('cost USD:',d.get('total_cost_usd'),'turns:',d.get('num_turns'),'result:',d.get('subtype'))" || tail -5 claude.err
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+
+      - name: Send the report back
+        if: steps.next.outputs.job
+        env:
+          VERIFY_QUEUE_TOKEN: ${{ secrets.VERIFY_QUEUE_TOKEN }}
+          JOB: ${{ steps.next.outputs.job }}
+        run: |
+          cd /tmp/job
+          if [ -f work/out/report.pdf ] && [ ! -f failed.txt ]; then
+            python3 "$GITHUB_WORKSPACE/verification/queue.py" done "$JOB" work/out/report.pdf headline.txt
+          elif [ -f failed.txt ]; then
+            python3 "$GITHUB_WORKSPACE/verification/queue.py" failed "$JOB" "$(head -c 400 failed.txt)"
+          else
+            python3 "$GITHUB_WORKSPACE/verification/queue.py" failed "$JOB" "No report produced (Claude exit code ${{ steps.run.outputs.code }})."
+          fi
+
+      - name: Report a crash
+        if: failure() && steps.next.outputs.job
+        env:
+          VERIFY_QUEUE_TOKEN: ${{ secrets.VERIFY_QUEUE_TOKEN }}
+        run: python3 verification/queue.py failed "${{ steps.next.outputs.job }}" "Workflow step failed; see the GitHub Actions log." || true

@@ -23,6 +23,7 @@ PAGES = [
     ("index.html", "https://deep-quantum-science.com/", "Homepage: services, approach, process, tools, about, publications, contact"),
     ("manuscript.html", "https://deep-quantum-science.com/manuscript", "DeepQ Manuscript (software)"),
     ("arxiv-digest.html", "https://deep-quantum-science.com/arxiv-digest", "Free arXiv digest (service)"),
+    ("verify.html", "https://deep-quantum-science.com/verify", "Paper verification (service)"),
 ]
 SKIP_TAGS = {"script", "style", "nav", "footer", "svg", "canvas", "noscript", "template", "button", "form", "math", "annotation"}
 BLOCK = {"p", "li", "h1", "h2", "h3", "h4", "summary", "dt", "dd", "figcaption", "tr", "div", "section", "header", "details"}
@@ -108,6 +109,7 @@ FACTS = """## Key facts (always correct)
 - Contact: email deepqscience@gmail.com, or the contact form at https://deep-quantum-science.com/#kontakt. Replies within two working days. A first conversation about a project is free.
 - DeepQ Manuscript: Windows 10/11 (64-bit) software converting Word to LaTeX and LaTeX to Word, locally. Free trial with 5 conversions per direction. Licence 29.99 EUR one-time per user, paid with PayPal on https://deep-quantum-science.com/manuscript; the licence key arrives immediately on the page and by email. Institute or group licences: on request by email.
 - Free arXiv digest: sign up on https://deep-quantum-science.com/arxiv-digest. Weekday emails with the new arXiv papers closest to the subscriber's topics, in English, French, German or Spanish. Free. To subscribe you enter your email address and topics on that page and confirm with the link we email you (no account or password). Unsubscribe in one click from any email.
+- Paper verification: on https://deep-quantum-science.com/verify an author enters an arXiv identifier, their name as on the paper and their email address. We check the analytical calculations against independent computations and email a PDF report in English (usually within two working days), citing the printed equation numbers. Each author gets one paper verified free; further papers, or requests by non-authors, cost 49 EUR via PayPal. Every report is read by a physicist before it is sent.
 - Legal pages: privacy https://deep-quantum-science.com/datenschutz, terms https://deep-quantum-science.com/terms, legal notice https://deep-quantum-science.com/impressum.
 - YouTube: https://www.youtube.com/@DeepQuantumScience · LinkedIn: https://www.linkedin.com/in/maseim-bassis-kenmoe-22077"""
 

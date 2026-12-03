@@ -1,0 +1,26 @@
+{
+  "paper": {"id": "arXiv:2611.41911", "title": "Quantum limits of adiabatic drift filtering", "authors": "Wonyong Chung", "date": "3 December 2026"},
+  "headline": "The analytical results hold; two quoted percentages are slightly off.",
+  "summary": "We re-derived the field configuration, the off-balance closed form, the radiated energy and its fluctuation, the optimal entrance field with its design-space exponents, and every numerical value quoted at the reference configuration (18.6 keV, $\\lambda=7$ cm), using CODATA constants. All equations and all derived numbers but two agree. The two exceptions are percentages in the text on the relativistic moment artefact (Sec.~II D); they do not affect any equation or conclusion.",
+  "actions": [
+    "\\textbf{Sec.~II D:} the share of the non-relativistic moment rise reached within the first decay length is $61.5\\%$, not $63\\%$ ($63\\%=1-e^{-1}$ omits the factor $1/\\gamma(\\lambda)^2$ of the stated profile $\\gamma_0^2/\\gamma(z)^2$).",
+    "\\textbf{Sec.~II D:} the predicted rise over three decay lengths is $7.02\\%$, not $7.00\\%$; the measured $7.03\\%$ then agrees to $0.01$ points.",
+    "Optional, Sec.~IV B: $(12/5)\\beta_\\perp^2=0.166$; the quoted $0.16$ is the exact Schott ratio ($0.159$). Saying ``exactly $0.16$'' would remove the apparent rounding mismatch."
+  ],
+  "findings": [
+    {"title": "Moment-rise percentages (Sec.~II D)", "chips": ["error"], "style": "error",
+     "body": "With the paper's own profile $\\mu_N(z)/\\mu_N(0)=\\gamma_0^2/\\gamma(z)^2$ and $\\gamma(z)^2-1=(\\gamma_0^2-1)e^{-z/\\lambda}$ (conservation of $p_\\perp^2/2mB$), $\\gamma_0=1.03640$ gives a total rise $\\gamma_0^2-1=7.41\\%$ (as stated), $61.5\\%$ of it within $z<\\lambda$ (stated: $63\\%$) and $7.017\\%$ at $z=3\\lambda$ (stated: $7.00\\%$). Both are text-level slips; no equation is affected."},
+    {"title": "Radiation floor and optimum (Eqs.~(10)--(13), (17)--(19))", "chips": ["verified"], "style": "good",
+     "body": "Eq.~(10) follows from the Liénard formula for circular motion; integrating it at the balanced $E\\times B$ speed $v_z=\\kappa_{\\rm rel}T_{\\perp0}\\cot/(eB_0\\lambda)$ with $p_\\perp^2=mT_{\\perp0}(\\gamma_0+1)$ reproduces the boxed $E_{\\rm rad}$ exactly, and Eq.~(12) is the same expression in units of $\\hbar\\omega_{c0}$. The $3/4$ of Eq.~(13), $c_\\gamma=0.9717$, the minimisation of $a/B_0+bB_0^4$ (the $1{:}4$ partition and the crossing at $4^{1/5}B_{\\rm opt}$) and all twelve exponents of Eq.~(19) are confirmed."},
+    {"title": "Every number at the reference configuration", "chips": ["verified"], "style": "good",
+     "body": "$\\hbar\\omega_{c0}/e=0.116$ mV, $\\sigma_{\\rm ent}=4.82$ meV, $P_0=7.342$ keV/s, $E_{\\rm rad}=0.66$ meV (1 T) and $0.66$ eV (10 T), $\\sigma_{\\rm rad}=0.236$ meV, $t^*=67.1$ ns, $B_{\\rm opt}=2.52$ T / $\\sigma_{\\min}=3.39$ meV and $5.10$ T / $7.72$ meV, Table~I, $(\\lambda/\\rho_0)^2=2.28\\times10^4$, the thermal limits and $+55\\%$ at 650 mK, and the Morse-spectrum ratios all agree within the printed precision."},
+    {"title": "Off-balance closed form (Eq.~(4))", "chips": ["verified"], "style": "good",
+     "body": "Integrating the guiding-centre drift $\\dot{\\mathbf r}=\\hat{\\mathbf b}\\times\\nabla D/qB$ numerically from three release points, with positive and negative mismatch, reproduces Eq.~(4) to all 16 printed digits."}
+  ],
+  "labels": {"vacuum": "(1)", "offbalance": "(4)", "quant_balance": "(8)", "sigma_ent": "(9)", "larmor": "(10)", "erad": "(11)", "rungs": "(12)",
+             "variance": "(13)", "thermal": "(15)", "harmonic": "$P_2/P_1$", "harmonic_exact": "$P_2/P_1$ exact", "tstar": "$t^*$", "ab": "(17)",
+             "optimum": "(18)", "optimum_numbers": "(18) numbers", "exponents": "(19)", "readings": "Sec. V", "Rmax": "(20)", "morse": "Morse",
+             "rel_moment": "Sec. II D", "rel_moment_63": "63%", "rel_moment_3l": "7.00%"},
+  "method": "Analytical claims were re-derived with SymPy from first principles (Maxwell equations, Liénard formula, guiding-centre drift, balance condition), not from the paper's intermediate steps. Numbers use CODATA 2018 constants from \\texttt{scipy.constants}; tolerances for quoted numbers equal their printed precision. Harmonic powers use the Landau--Lifshitz small-$\\beta$ law, cross-checked against the exact Schott sum. The drift ODE was integrated with a Taylor-series solver at $10^{-20}$ tolerance.",
+  "reproduce": "\\texttt{paperverify fetch 2611.41911 work}; \\texttt{python checks\\_2611\\_41911.py}; \\texttt{paperverify report results.json findings.json out/}."
+}

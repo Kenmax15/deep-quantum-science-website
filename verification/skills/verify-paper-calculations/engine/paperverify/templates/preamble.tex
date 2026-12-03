@@ -1,0 +1,93 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathpazo}
+\usepackage[scaled=0.92]{helvet}
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,top=2.2cm,bottom=2.2cm,left=2.1cm,right=2.1cm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta}
+\usepackage[most]{tcolorbox}
+\usepackage{tabularx,booktabs,array,colortbl}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+% ---- palette (Palette rouge & gris) -------------------------------------------------
+\definecolor{RougePrincipal}{RGB}{197,23,29}
+\definecolor{RougeFonce}{RGB}{174,52,56}
+\definecolor{RougeMoyen}{RGB}{199,103,105}
+\definecolor{RougeClair}{RGB}{237,160,161}
+\definecolor{Noir}{RGB}{23,23,22}
+\definecolor{Anthracite}{RGB}{78,78,78}
+\definecolor{GrisMoyen}{RGB}{133,133,132}
+\definecolor{GrisClair}{RGB}{169,169,168}
+\definecolor{GrisTresClair}{RGB}{200,200,200}
+\definecolor{GrisFond}{RGB}{228,229,228}
+\color{Noir}
+
+\hypersetup{pdftitle={Verification report: <<FOOTER>>},pdfauthor={Deep Quantum Science}}
+
+% ---- headings ---------------------------------------------------------------------------
+\titleformat{\section}{\sffamily\Large\bfseries\color{Noir}}
+  {\tikz[baseline=-0.6ex]\fill[RougePrincipal] (0,0) rectangle (0.32,0.32);\hspace{0.5em}}{0pt}{}
+  [\vspace{-0.6ex}{\color{GrisTresClair}\rule{\linewidth}{0.6pt}}]
+\titleformat{\subsection}{\sffamily\large\bfseries\color{Anthracite}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{1.6em}{0.9em}
+\titlespacing*{\subsection}{0pt}{1.2em}{0.5em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\linespread{1.06}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\footnotesize\color{GrisMoyen}<<FOOTER>> \textperiodcentered\ Verification report}
+\fancyfoot[R]{\sffamily\footnotesize\color{GrisMoyen}\thepage}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[R]{\sffamily\footnotesize\color{GrisMoyen}\thepage}}
+
+% ---- icons ------------------------------------------------------------------------------
+\input{cornu.tex}
+\newcommand{\iconok}{\begin{tikzpicture}[scale=0.42,line cap=round,line join=round]
+  \draw[Anthracite,line width=1.1pt] (0,0) circle (0.62);
+  \draw[Anthracite,line width=1.6pt] (-0.3,0.0) -- (-0.07,-0.25) -- (0.33,0.25);\end{tikzpicture}}
+\newcommand{\iconko}{\begin{tikzpicture}[scale=0.42,line cap=round]
+  \fill[RougePrincipal] (0,0) circle (0.66);
+  \draw[white,line width=1.7pt] (-0.25,-0.25) -- (0.25,0.25) (-0.25,0.25) -- (0.25,-0.25);\end{tikzpicture}}
+\newcommand{\iconfix}{\begin{tikzpicture}[scale=0.42,line cap=round,line join=round]
+  \draw[RougeMoyen,line width=1.1pt,-{Stealth[length=4pt,width=4.5pt]}] (60:0.62) arc (60:380:0.62);
+  \draw[RougeMoyen,line width=1.6pt] (-0.3,0.0) -- (-0.07,-0.25) -- (0.33,0.25);\end{tikzpicture}}
+\newcommand{\icondiv}{\begin{tikzpicture}[scale=0.42,line cap=round]
+  \draw[GrisClair,line width=0.6pt] (-0.95,-0.6) -- (0.95,-0.6) (-0.95,-0.6) -- (-0.95,0.7);
+  \draw[GrisMoyen,line width=1.3pt,-{Stealth[length=3.4pt]}] plot[domain=0.05:1.9,samples=40] ({\x-0.9},{0.32*ln(\x)+0.25});
+  \node[GrisMoyen,font=\scriptsize] at (0.78,0.68) {$\infty$};\end{tikzpicture}}
+
+% ---- tiles, chips, boxes --------------------------------------------------------------
+\newtcolorbox{tile}[1][]{enhanced,colback=white,colframe=GrisTresClair,boxrule=0.5pt,arc=3pt,
+  left=6pt,right=6pt,top=6pt,bottom=6pt,halign=center,#1}
+\newcommand{\tileicon}[1]{\parbox[c][0.95cm][c]{2cm}{\centering #1}}
+\newcommand{\bignum}[2]{{\sffamily\fontsize{30}{30}\selectfont\bfseries\color{#1}#2}}
+\newcommand{\tilelabel}[1]{{\sffamily\footnotesize\color{Anthracite}#1}}
+
+\newcommand{\chip}[3]{\tikz[baseline=(c.base)]\node[fill=#1,text=#2,rounded corners=1.6pt,inner xsep=3.2pt,inner ysep=1.6pt,font=\sffamily\scriptsize\bfseries](c){#3};}
+\newcommand{\ok}{\chip{GrisFond}{Anthracite}{VERIFIED}}
+\newcommand{\ko}{\chip{RougePrincipal}{white}{ERROR}}
+\newcommand{\fixed}{\chip{RougeClair!55}{RougeFonce}{CORRECTED}}
+\newcommand{\divr}{\chip{Anthracite}{white}{DIVERGES}}
+
+\newtcolorbox{finding}[2][]{enhanced,breakable,colback=RougeClair!14,colframe=RougeFonce,boxrule=0pt,
+  leftrule=3pt,arc=0pt,outer arc=0pt,left=10pt,right=10pt,top=7pt,bottom=7pt,
+  title={\sffamily\bfseries #2},coltitle=RougeFonce,colbacktitle=RougeClair!14,
+  attach title to upper={\par\smallskip},#1}
+\newtcolorbox{good}[2][]{enhanced,breakable,colback=GrisFond!70,colframe=Anthracite,boxrule=0pt,
+  leftrule=3pt,arc=0pt,outer arc=0pt,left=10pt,right=10pt,top=7pt,bottom=7pt,
+  title={\sffamily\bfseries #2},coltitle=Anthracite,attach title to upper={\par\smallskip},#1}
+
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\I}{\mathcal{I}}
+\newcommand{\J}{\mathcal{J}}
+
