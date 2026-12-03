@@ -41,6 +41,38 @@ It then emails the message to `OWNER_EMAIL` via Resend, with reply-to set to the
 
 In the Cloudflare dashboard, the project's automatic Web Analytics injection must stay **off** (Workers & Pages → project → Metrics/Settings → Web Analytics). Otherwise the beacon would load without consent.
 
+## Free arXiv digest
+
+`/arxiv-digest` lets researchers sign up for a free email, on weekdays, with the new arXiv papers
+closest to their topics, in English (default), French, German or Spanish. No AI API is used:
+papers are ranked with the open `bge-base-en-v1.5` embedding model.
+
+| Path | What it is |
+|---|---|
+| `tools/build_digest_page.py` | Generates `site/arxiv-digest.html` from the homepage's styles. |
+| `functions/api/digest-subscribe.js` | Sign-up: checks, anti-spam (honeypot, timing, 5 per hour per visitor, 40 confirmations per day), sends the confirmation link (double opt-in). |
+| `functions/api/digest-confirm.js` | Confirmation link: stores the subscriber, answers with a page addressed to them in their language. |
+| `functions/api/digest-unsubscribe.js` | Unsubscribe link (GET asks, POST deletes; supports one-click unsubscribe in mail apps). |
+| `functions/api/digest-subscribers.js` | Subscriber list for the sending job, only with `DIGEST_EXPORT_TOKEN`. |
+| `functions/_lib/digest.js` | Shared texts (4 languages), pages and confirmation email. |
+| `digest/veille/` | Ranking and email engine (Python). `send.py` is the daily job. |
+| `.github/workflows/arxiv-digest.yml` | Runs `send.py` Monday to Friday at 05:20 UTC; can be started by hand (dry run by default). |
+
+Subscribers are stored in the `ORDERS` KV namespace under `digest:`. The repository is public, so the
+job's logs never show addresses or topics.
+
+Secrets to add before going live:
+
+| Where | Name | Value |
+|---|---|---|
+| Cloudflare project (Production) | `DIGEST_EXPORT_TOKEN` | a random string of at least 32 characters |
+| GitHub → Settings → Secrets → Actions | `DIGEST_EXPORT_TOKEN` | the same string |
+| GitHub → Settings → Secrets → Actions | `RESEND_API_KEY` | the Resend key already used by the site |
+
+Optional Cloudflare variables: `DIGEST_FROM` (sender), `DIGEST_CONFIRMATIONS_PER_DAY` (default 40).
+Resend's free plan sends 100 emails a day in total (licences included), so the job stops at 90 digests
+(`DIGEST_MAX_EMAILS`); upgrade Resend before the list grows past that.
+
 ## How a sale works
 
 1. The buyer enters the licence name, accepts the terms and clicks **Continue to payment**; only then is PayPal loaded.
