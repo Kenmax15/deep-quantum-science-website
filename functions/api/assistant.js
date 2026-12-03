@@ -101,7 +101,6 @@ export async function onRequestPost({ request, env }) {
       chat_template_kwargs: { enable_thinking: false },
     });
     raw = textOf(res).trim();
-    if (!raw) return json({ ok: true, answer: PAUSED[ui], paused: true, reason: 'empty_answer', shape: JSON.stringify(res).slice(0, 600) });
   } catch (e) {
     // Most often: the free daily Workers AI allocation is used up. The short reason helps diagnosis.
     return json({ ok: true, answer: PAUSED[ui], paused: true, reason: 'model_error: ' + String(e && e.message || e).slice(0, 160) });

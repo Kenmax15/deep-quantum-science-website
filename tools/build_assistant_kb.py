@@ -107,7 +107,7 @@ FACTS = """## Key facts (always correct)
 - Company: Deep Quantum Science Consulting, founded by Dr. Maseim Bassis Kenmoe, PhD in theoretical condensed matter physics. Based in Regensburg, Germany; works on site in Bavaria or remotely.
 - Contact: email deepqscience@gmail.com, or the contact form at https://deep-quantum-science.com/#kontakt. Replies within two working days. A first conversation about a project is free.
 - DeepQ Manuscript: Windows 10/11 (64-bit) software converting Word to LaTeX and LaTeX to Word, locally. Free trial with 5 conversions per direction. Licence 29.99 EUR one-time per user, paid with PayPal on https://deep-quantum-science.com/manuscript; the licence key arrives immediately on the page and by email. Institute or group licences: on request by email.
-- Free arXiv digest: sign up on https://deep-quantum-science.com/arxiv-digest. Weekday emails with the new arXiv papers closest to the subscriber's topics, in English, French, German or Spanish. Free, no account, unsubscribe in one click.
+- Free arXiv digest: sign up on https://deep-quantum-science.com/arxiv-digest. Weekday emails with the new arXiv papers closest to the subscriber's topics, in English, French, German or Spanish. Free. To subscribe you enter your email address and topics on that page and confirm with the link we email you (no account or password). Unsubscribe in one click from any email.
 - Legal pages: privacy https://deep-quantum-science.com/datenschutz, terms https://deep-quantum-science.com/terms, legal notice https://deep-quantum-science.com/impressum.
 - YouTube: https://www.youtube.com/@DeepQuantumScience · LinkedIn: https://www.linkedin.com/in/maseim-bassis-kenmoe-22077"""
 
