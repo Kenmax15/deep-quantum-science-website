@@ -75,7 +75,7 @@ export async function onRequestPost({ request, env }) {
     .slice(-HISTORY)
     .map((m) => ({ role: m.role, content: clean(m.content, m.role === 'user' ? MAX_Q : 2000) }));
 
-  if (!env.AI) return json({ ok: true, answer: PAUSED[ui], paused: true });
+  if (!env.AI) return json({ ok: true, answer: PAUSED[ui], paused: true, reason: 'no_ai_binding' });
   const kv = env.ORDERS;
   if (kv) {
     const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
@@ -85,7 +85,7 @@ export async function onRequestPost({ request, env }) {
     if (n >= 20) return json({ ok: false, error: 'rate_limited' }, 429);
     const dayKey = 'assistant:day:' + new Date().toISOString().slice(0, 10);
     const day = Number((await kv.get(dayKey)) || 0);
-    if (day >= Number(env.ASSISTANT_DAILY_CAP || 150)) return json({ ok: true, answer: PAUSED[ui], paused: true });
+    if (day >= Number(env.ASSISTANT_DAILY_CAP || 150)) return json({ ok: true, answer: PAUSED[ui], paused: true, reason: 'daily_cap' });
     await kv.put(ipKey, String(n + 1), { expirationTtl: 3600 });
     await kv.put(dayKey, String(day + 1), { expirationTtl: 2 * 86400 });
   }
@@ -99,10 +99,10 @@ export async function onRequestPost({ request, env }) {
     });
     raw = textOf(res).trim();
   } catch (e) {
-    // Most often: the free daily Workers AI allocation is used up.
-    return json({ ok: true, answer: PAUSED[ui], paused: true });
+    // Most often: the free daily Workers AI allocation is used up. The short reason helps diagnosis.
+    return json({ ok: true, answer: PAUSED[ui], paused: true, reason: 'model_error: ' + String(e && e.message || e).slice(0, 160) });
   }
-  if (!raw) return json({ ok: true, answer: PAUSED[ui], paused: true });
+  if (!raw) return json({ ok: true, answer: PAUSED[ui], paused: true, reason: 'empty_answer' });
 
   // Hidden reasoning some models emit, and the contact hand-off marker.
   raw = raw.replace(/<think>[\s\S]*?<\/think>/g, '').trim();
