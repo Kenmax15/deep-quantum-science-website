@@ -10,7 +10,7 @@
 // Limits keep it inside Cloudflare's free Workers AI allocation and stop abuse:
 //   • 20 questions per hour per visitor (salted IP hash, 1 h, KV bound as ORDERS)
 //   • ASSISTANT_DAILY_CAP questions per day in total (default 150), then a polite pause message
-//   • questions up to 600 characters, the last 8 messages of history, answers up to 450 tokens
+//   • questions up to 600 characters, the last 8 messages of history, answers up to 700 tokens, reasoning switched off
 import { KB } from '../_lib/assistant-kb.js';
 
 const MODEL = '@cf/google/gemma-4-26b-a4b-it';
@@ -94,8 +94,11 @@ export async function onRequestPost({ request, env }) {
   try {
     const res = await env.AI.run(MODEL, {
       messages: [{ role: 'system', content: SYSTEM }, ...history, { role: 'user', content: q }],
-      max_tokens: 450,
+      max_completion_tokens: 700,
       temperature: 0.3,
+      // Gemma 4 is a reasoning model: without this, its hidden reasoning can use up the token
+      // budget before any answer is written, and costs more of the free allocation.
+      chat_template_kwargs: { enable_thinking: false },
     });
     raw = textOf(res).trim();
     if (!raw) return json({ ok: true, answer: PAUSED[ui], paused: true, reason: 'empty_answer', shape: JSON.stringify(res).slice(0, 600) });
