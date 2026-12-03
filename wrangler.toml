@@ -14,3 +14,7 @@ MAIL_FROM = "DeepQ Manuscript <licence@deep-quantum-science.com>"
 [[kv_namespaces]]
 binding = "ORDERS"
 id = "96cc91ff88564e808ba40a3040769271"
+
+# Workers AI for the website assistant (functions/api/assistant.js); free daily allocation.
+[ai]
+binding = "AI"

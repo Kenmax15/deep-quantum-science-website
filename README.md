@@ -73,6 +73,21 @@ Optional Cloudflare variables: `DIGEST_FROM` (sender), `DIGEST_CONFIRMATIONS_PER
 Resend's free plan sends 100 emails a day in total (licences included), so the job stops at 90 digests
 (`DIGEST_MAX_EMAILS`); upgrade Resend before the list grows past that.
 
+## Website assistant
+
+The "Ask us" button (`site/assets/assistant.js`, loaded on the homepage, the manuscript page and the
+arXiv digest page) opens a chat answered by `functions/api/assistant.js` with Cloudflare Workers AI
+(`@cf/google/gemma-4-26b-a4b-it`, binding `AI` in `wrangler.toml`), inside the free daily allocation.
+
+- It answers only from `functions/_lib/assistant-kb.js`, generated from the pages by
+  `python3 tools/build_assistant_kb.py`. **Run it again after changing page content.**
+- Nothing is stored on the server; the conversation stays in the visitor's tab (session storage).
+- Limits: 20 questions per hour per visitor, `ASSISTANT_DAILY_CAP` per day in total (default 150),
+  then a pause message pointing to the contact form.
+- It never sends anything itself: for contact requests it shows a pre-filled form that the visitor
+  sends through `/api/contact`, with the usual checks.
+- Privacy policy: section 10.
+
 ## How a sale works
 
 1. The buyer enters the licence name, accepts the terms and clicks **Continue to payment**; only then is PayPal loaded.
