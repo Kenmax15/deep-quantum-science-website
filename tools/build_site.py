@@ -110,15 +110,45 @@ def head(path, title, desc):
     h = re.sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{desc}">', h, count=1)
     h = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{url}">', h, count=1)
     h = re.sub(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{url}">', h, count=1)
-    h = h.replace('sober.css?v=6', 'sober.css?v=6">\n<link rel="stylesheet" href="/assets/site.css?v=8')
+    h = h.replace('sober.css?v=6', 'sober.css?v=6">\n<link rel="stylesheet" href="/assets/site.css?v=9')
     return absolutize(h)
 
 
 SKIP_LINK = '<a class="skip" href="#main"><span class="en">Skip to content</span><span class="de">Zum Inhalt springen</span></a>'
 
 
+import build_css  # noqa: E402
+
+CSS_BLOCKS = {build_css.squeeze(b) for b in build_css.source_blocks()}
+FONT_PRELOADS = ''.join(f'<link rel="preload" href="/assets/fonts/{f}.woff2" as="font" type="font/woff2" crossorigin>\n'
+                        for f in ('plex-sans', 'alegreya'))
+
+
+def shared_css(html):
+    """Pages carrying the homepage's inline styles get the cached /assets/base.css instead. Idempotent."""
+    head_end = html.find('</head>')
+    if head_end < 0 or '/assets/base.css' in html[:head_end]:
+        return html
+    head, rest = html[:head_end], html[head_end:]
+    shared = [m for m in re.finditer(r'<style[^>]*>(.*?)</style>\n?', head, re.S)
+              if build_css.squeeze(m.group(1)) in CSS_BLOCKS]
+    if not any(len(m.group(1)) > 20000 for m in shared):      # not a page built on the homepage's styles
+        return html
+    katex_re = r'<link rel="stylesheet" href="/?assets/katex/katex.min.css">\n?'
+    katex = re.search(katex_re, head)
+    marker = '\x00CSS\x00'
+    for i, m in enumerate(reversed(shared)):
+        head = head[:m.start()] + (marker if i == len(shared) - 1 else '') + head[m.end():]
+    head = re.sub(katex_re, '', head)
+    head = re.sub(r'<link rel="stylesheet" href="/assets/(sober|site)\.css\?v=\d+">\n?', '', head)
+    link = ('<link rel="stylesheet" href="/assets/katex/katex.min.css">\n' if katex else '') + FONT_PRELOADS + \
+        f'<link rel="stylesheet" href="/assets/base.css?v={build_css.version()}">\n'
+    return head.replace(marker, link, 1) + rest
+
+
 def harden(html):
-    """Skip link right after <body> and the target id on <main> (WCAG 2.4.1). Idempotent."""
+    """Shared stylesheet, skip link right after <body> and the target id on <main> (WCAG 2.4.1). Idempotent."""
+    html = shared_css(html)
     if 'class="skip"' not in html:
         html = html.replace('<body>', '<body>\n' + SKIP_LINK, 1)
     if 'id="main"' not in html:

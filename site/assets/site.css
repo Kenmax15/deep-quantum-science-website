@@ -151,7 +151,9 @@ footer .foot .legal,footer .foot .social{grid-column:2;display:flex;flex-wrap:wr
 @media (max-width:860px){footer .foot{grid-template-columns:1fr}footer .foot .legal,footer .foot .social{grid-column:1}.foot-links a,footer .foot .legal a,footer .foot .social a{display:inline-flex;align-items:center;min-height:44px}}
 
 /* the signature under the logo needs room: shown on wide screens only */
-@media (max-width:1180px){.nav .brand small{display:none}}
+/* the full menu needs the room: the signature under the logo shows only on wide screens */
+@media (max-width:1599px){.nav .brand small{display:none}}
+@media (min-width:1181px) and (max-width:1360px){.nav .links{gap:16px}.nav .wrap{gap:18px}}
 /* very small phones: a tighter brand so logo, language switch and menu fit on one line */
 @media (max-width:400px){.nav .brand{gap:8px}.nav .brand > span{font-size:13px;letter-spacing:.03em}.nav .brand img{width:28px;height:auto}}
 
