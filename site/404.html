@@ -50,6 +50,7 @@ footer a:hover{color:var(--text)}
 <script src="/assets/consent.js" defer></script>
 <script src="/assets/nav.js?v=3" defer></script>
 <link rel="stylesheet" href="/assets/sober.css?v=4">
+<link rel="stylesheet" href="/assets/site.css?v=7">
 </head>
 <body>
 <div class="wrap">
@@ -72,10 +73,25 @@ footer a:hover{color:var(--text)}
 
 </main>
 </div>
-<footer><div class="wrap">
-  <span>© <span id="year">2026</span> Deep Quantum Science Consulting · Regensburg</span>
-  <div class="legal"><a href="impressum"><span class="en">Legal notice</span><span class="de">Impressum</span></a><a href="terms"><span class="en">Terms</span><span class="de">AGB</span></a><a href="datenschutz"><span class="en">Privacy</span><span class="de">Datenschutz</span></a></div>
-</div></footer>
+<footer>
+  <div class="wrap foot">
+    <div class="foot-brand">
+      <b>Deep Quantum Science</b>
+      <span><span class="en">Regensburg · Germany</span><span class="de">Regensburg · Deutschland</span></span>
+      <span>© <span id="year">2026</span> Deep Quantum Science</span>
+      <span class="motto">The future is you!</span>
+    </div>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="/technologies/"><span class="en">Technologies</span><span class="de">Technologien</span></a><a href="/products/"><span class="en">Products</span><span class="de">Produkte</span></a><a href="/research/"><span class="en">Research</span><span class="de">Forschung</span></a><a href="/services/"><span class="en">Services</span><span class="de">Dienstleistungen</span></a><a href="/company/"><span class="en">Company</span><span class="de">Unternehmen</span></a><a href="/investors/"><span class="en">Investors</span><span class="de">Investoren</span></a><a href="/#kontakt"><span class="en">Contact</span><span class="de">Kontakt</span></a>
+    </nav>
+    <div class="legal"><a href="/impressum"><span class="en">Legal notice</span><span class="de">Impressum</span></a><a href="/datenschutz"><span class="en">Privacy</span><span class="de">Datenschutz</span></a><a href="/terms"><span class="en">Terms</span><span class="de">AGB</span></a></div>
+    <div class="social">
+      <a href="https://www.linkedin.com/in/maseim-bassis-kenmoe-22077" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.youtube.com/@DeepQuantumScience" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.facebook.com/profile.php?id=61573518324805" target="_blank" rel="noopener">Facebook</a>
+    </div>
+  </div>
+</footer>
 <script>
 (function(){var r=document.documentElement;function s(l){r.dataset.lang=l;r.lang=l;document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.lang===l))});try{localStorage.setItem('dqs-lang',l)}catch(e){}}
 var v=null;try{v=localStorage.getItem('dqs-lang')}catch(e){}s(v==='de'?'de':'en');

@@ -10,7 +10,7 @@
 // The message is emailed to OWNER_EMAIL through Resend (RESEND_API_KEY); the
 // visitor's address is set as reply-to. No message is stored on the server.
 
-const TOPICS = { project: 'Project', talk: 'Talk or teaching', other: 'Other' };
+const TOPICS = { project: 'Project', talk: 'Talk or teaching', partnership: 'Investment or partnership', other: 'Other' };
 const MAX = { name: 100, email: 254, org: 120, message: 5000 };
 const EMAIL_RE = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[^\s@<>()[\]\\,;:"]{2,}$/;
 const json = (body, status = 200) =>

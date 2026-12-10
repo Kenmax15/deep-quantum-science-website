@@ -160,7 +160,7 @@ BODY = f"""</head>
           <span class="sha"></span>
         </div>
         <a class="btn btn-primary" href="https://github.com/Kenmax15/paper2talk/releases/latest">{EN_DE('Download', 'Herunterladen')}<span class="arr" aria-hidden="true">↓</span></a>
-        <p class="dl-hint"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 8v5M12 16.5v.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="how-exe" hidden>{EN_DE('Run the installer. No administrator rights are needed. If Windows warns you, click <b>More info</b> → <b>Run anyway</b>.', 'Starten Sie das Installationsprogramm. Administratorrechte sind nicht nötig. Falls Windows warnt, klicken Sie auf <b>Weitere Informationen</b> → <b>Trotzdem ausführen</b>.')}</span><span class="how-zip">{EN_DE('Unzip the file, then double-click <code>install.cmd</code>. No administrator rights are needed. If Windows warns you, click <b>More info</b> → <b>Run anyway</b>.', 'Entpacken Sie die Datei und doppelklicken Sie auf <code>install.cmd</code>. Administratorrechte sind nicht nötig. Falls Windows warnt, klicken Sie auf <b>Weitere Informationen</b> → <b>Trotzdem ausführen</b>.')}</span></p>
+        <p class="dl-hint"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 8v5M12 16.5v.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="how-exe" hidden>{EN_DE('Run the installer. No administrator rights are needed. The installer is not yet digitally signed, so Windows may show a warning; compare the SHA-256 checksum to make sure the file is authentic.', 'Starten Sie das Installationsprogramm. Administratorrechte sind nicht nötig. Das Installationsprogramm ist noch nicht digital signiert, daher kann Windows eine Warnung anzeigen; vergleichen Sie die SHA-256-Prüfsumme, um sicherzugehen, dass die Datei echt ist.')}</span><span class="how-zip">{EN_DE('Unzip the file, then double-click <code>install.cmd</code>. No administrator rights are needed. The installer is not yet digitally signed, so Windows may show a warning; compare the SHA-256 checksum to make sure the file is authentic.', 'Entpacken Sie die Datei und doppelklicken Sie auf <code>install.cmd</code>. Administratorrechte sind nicht nötig. Das Installationsprogramm ist noch nicht digital signiert, daher kann Windows eine Warnung anzeigen; vergleichen Sie die SHA-256-Prüfsumme, um sicherzugehen, dass die Datei echt ist.')}</span></p>
       </div>
       <div class="dl" id="dl-linux">
         <div class="meta">
@@ -291,5 +291,8 @@ DOWNLOADS_JS = """<script>
 tail = tail.replace('</body>', DOWNLOADS_JS + '</body>')
 
 out = head + EXTRA_CSS + BODY + tail
+import sys; sys.path.insert(0, str(Path(__file__).resolve().parent))
+from update_chrome import chrome  # the site-wide menu and footer
+out = chrome(out)
 (SITE / 'paper2talk.html').write_text(out, encoding='utf-8')
 print('wrote site/paper2talk.html', len(out), 'bytes')

@@ -5,3 +5,4 @@ private_key.json
 .env*
 .dev.vars
 .wrangler/
+tools/__pycache__/

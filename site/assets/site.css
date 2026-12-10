@@ -1,0 +1,156 @@
+/* Deep Quantum Science: components of the Deep Tech pages (specification V1.0).
+   Uses the colour and type variables of each page's base styles, so light and dark themes work. */
+
+/* page header of the inner pages */
+.p-head{padding:clamp(120px,14vw,170px) 0 clamp(40px,6vw,72px);border-bottom:1px solid var(--rule)}
+.p-head .wrap{display:grid;gap:18px}
+.p-head h1,.p-head .lead{max-width:980px}
+.p-head h1{font-size:var(--step-4);line-height:1.05}
+.p-head .lead{max-width:68ch;color:var(--text-2)}
+
+/* section heads */
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:36px}
+.sec-head h2{font-size:var(--step-3)}
+.sec-head p{color:var(--text-2);max-width:60ch}
+@media (max-width:860px){.sec-head{grid-template-columns:1fr}}
+.more{margin-top:28px}
+.more a,.quiet{color:var(--mint);font-weight:500;text-decoration:none}
+.more a:hover,.quiet:hover{text-decoration:underline;text-underline-offset:3px}
+h3.sub,h2.sub{font:600 var(--step-1)/1.2 var(--display);margin:44px 0 18px}
+.note{margin-top:22px;color:var(--muted);font-size:14.5px;max-width:80ch}
+.note a{color:var(--text-2)}
+.muted{color:var(--muted)}
+
+/* hero indicators: numbers that link to their proof */
+.facts .fact a{color:var(--text-2);text-decoration:none;font-size:15px}
+.facts .fact a:hover{color:var(--text);text-decoration:underline;text-underline-offset:3px}
+.facts .fact b{font:600 var(--step-3)/1 var(--display)}
+
+/* six R&D areas */
+.axes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--rule)}
+.axis{padding:26px 24px 30px 0;border-bottom:1px solid var(--rule);display:grid;gap:10px;align-content:start}
+.axis:not(:nth-child(3n+1)){padding-left:24px;border-left:1px solid var(--rule)}
+.axis-kind{font-size:13px;color:var(--muted)}
+.axis h3{font:600 var(--step-1)/1.2 var(--display)}
+.axis h3 a{color:var(--text);text-decoration:none}
+.axis h3 a:hover{color:var(--mint)}
+.axis p:last-child{color:var(--text-2);font-size:15px}
+@media (max-width:980px){.axes{grid-template-columns:1fr 1fr}.axis:not(:nth-child(3n+1)){padding-left:0;border-left:0}.axis:nth-child(2n){padding-left:24px;border-left:1px solid var(--rule)}}
+@media (max-width:620px){.axes{grid-template-columns:1fr}.axis:nth-child(2n){padding-left:0;border-left:0}}
+
+/* technology page rows */
+.axis-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 56px;padding:48px 0;border-bottom:1px solid var(--rule);scroll-margin-top:90px}
+.axis-row h2{font-size:var(--step-3);margin:8px 0 12px}
+.axis-side{display:grid;gap:22px;align-content:start}
+.axis-side h3{font:600 15px/1.3 var(--sans);color:var(--text);margin-bottom:8px}
+.plain{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.plain li{color:var(--text-2);font-size:15px}
+.plain small{color:var(--muted);margin-left:4px}
+.plain a{color:var(--text);text-decoration-color:var(--rule);text-underline-offset:3px}
+.endcta{display:flex;flex-wrap:wrap;gap:12px;padding:48px 0}
+@media (max-width:860px){.axis-row{grid-template-columns:1fr}}
+
+/* products: honest status on every card */
+.prodgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.prodgrid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.prodcard{display:grid;gap:12px;align-content:start;padding:24px;border:1px solid var(--rule);border-radius:16px;background:var(--panel)}
+.prodcard h2,.prodcard h3{font:600 var(--step-1)/1.2 var(--display)}
+.prodcard p{color:var(--text-2);font-size:15px}
+.prodcard .btn{justify-self:start;margin-top:6px}
+.prodcard.future{background:transparent;border-style:dashed}
+.prodcard .axis-link{font-size:13.5px;color:var(--muted)}
+.prodcard .axis-link a{color:var(--text-2)}
+.status{font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:8px}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.st-ok{color:var(--mint)}
+.st-rd{color:var(--text-2)}
+.st-plan{color:var(--muted)}
+.st-plan::before{background:none;border:1.5px solid currentColor}
+.pgroup{padding:24px 0 8px}
+@media (max-width:1100px){.prodgrid.four{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){.prodgrid,.prodgrid.four{grid-template-columns:1fr}}
+
+/* works and their potential applications */
+.table-wrap{overflow-x:auto;border:1px solid var(--rule);border-radius:16px}
+.works{width:100%;border-collapse:collapse;font-size:15px}
+.works th{text-align:left;font:600 13px/1.3 var(--sans);color:var(--muted);padding:14px 18px;border-bottom:1px solid var(--rule)}
+.works td{padding:16px 18px;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--text-2)}
+.works tr:last-child td{border-bottom:0}
+.works td b{display:block;color:var(--text);font-weight:500}
+.works td b a{color:var(--text);text-decoration-color:var(--rule);text-underline-offset:3px}
+.works td small{display:block;margin-top:4px;color:var(--muted)}
+.works td a{color:var(--text-2)}
+@media (max-width:720px){.works thead{display:none}.works tr{display:grid;padding:14px 16px;border-bottom:1px solid var(--rule)}.works td{padding:2px 0;border:0}}
+
+/* services in four */
+.svc4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--rule);margin-bottom:32px}
+.svc4 article{padding:24px 22px 26px 0;display:grid;gap:10px;align-content:start}
+.svc4 article+article{padding-left:22px;border-left:1px solid var(--rule)}
+.svc4 h3{font:600 var(--step-1)/1.2 var(--display)}
+.svc4 p{color:var(--text-2);font-size:15px}
+@media (max-width:980px){.svc4{grid-template-columns:1fr 1fr}.svc4 article+article{padding-left:0;border-left:0}.svc4 article:nth-child(2n){padding-left:22px;border-left:1px solid var(--rule)}}
+@media (max-width:620px){.svc4{grid-template-columns:1fr}.svc4 article:nth-child(2n){padding-left:0;border-left:0}}
+
+/* roadmap: indicative, no dates */
+.roadmap{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:ph}
+.roadmap li{position:relative;padding:28px 22px 6px 0;border-top:2px solid var(--rule);display:grid;gap:8px;align-content:start}
+.roadmap li::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--night,var(--bg));border:2px solid var(--mint)}
+.roadmap .ph{font-size:13px;color:var(--mint);font-weight:500}
+.roadmap h3{font:600 var(--step-1)/1.2 var(--display)}
+.roadmap p{color:var(--text-2);font-size:15px}
+@media (max-width:980px){.roadmap{grid-template-columns:1fr 1fr;row-gap:28px}}
+@media (max-width:620px){.roadmap{grid-template-columns:1fr}}
+
+/* partnerships & investors */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.duo-card{display:grid;gap:10px;padding:28px;border:1px solid var(--rule);border-radius:16px;text-decoration:none;color:var(--text);transition:border-color 180ms ease}
+.duo-card:hover{border-color:var(--mint)}
+.duo-card h3{font:600 var(--step-2)/1.15 var(--display)}
+.duo-card p{color:var(--text-2)}
+.duo-card .duo-go{color:var(--mint);font-weight:500}
+@media (max-width:720px){.duo{grid-template-columns:1fr}}
+
+/* insights */
+.insights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.ins{display:grid;gap:10px;align-content:start;text-decoration:none;color:var(--text)}
+.ins img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:14px;border:1px solid var(--rule)}
+.ins time{font-size:13px;color:var(--muted)}
+.ins h3{font:600 var(--step-1)/1.25 var(--display)}
+.ins:hover h3{color:var(--mint)}
+@media (max-width:860px){.insights{grid-template-columns:1fr}}
+
+/* research lab and benchmarks */
+.lab{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.lab article{padding:22px;border:1px solid var(--rule);border-radius:16px;display:grid;gap:10px;align-content:start}
+.lab h3{font:600 var(--step-1)/1.2 var(--display)}
+.lab p{color:var(--text-2);font-size:15px}
+.bench{display:grid;gap:12px;padding:26px;border:1px dashed var(--rule);border-radius:16px;max-width:860px}
+.bench h3{font:600 var(--step-2)/1.2 var(--display)}
+.bench p{color:var(--text-2)}
+.bench a{color:var(--text)}
+@media (max-width:1100px){.lab{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.lab{grid-template-columns:1fr}}
+
+/* investors */
+.prose{max-width:760px;padding:48px 0 72px;display:grid;gap:18px}
+.prose p{color:var(--text-2);font-size:17px;line-height:1.65}
+.prose h2{font-size:var(--step-3);margin-top:24px}
+.prose .big{font:600 var(--step-2)/1.25 var(--display);color:var(--text)}
+.links-row{margin-top:18px}
+.links-row a{color:var(--mint)}
+
+/* footer */
+footer .foot{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr);gap:22px 48px;align-items:start}
+.foot-brand{display:grid;gap:6px;color:var(--muted);font-size:14px}
+.foot-brand b{color:var(--text);font:600 var(--step-1)/1.1 var(--display)}
+.foot-brand .motto{margin-top:6px}
+.foot-links{display:flex;flex-wrap:wrap;gap:6px 22px}
+.foot-links a{color:var(--text-2);text-decoration:none;font-size:15px}
+.foot-links a:hover{color:var(--text)}
+footer .foot .legal,footer .foot .social{grid-column:2;display:flex;flex-wrap:wrap;gap:6px 22px}
+@media (max-width:860px){footer .foot{grid-template-columns:1fr}footer .foot .legal,footer .foot .social{grid-column:1}.foot-links a,footer .foot .legal a,footer .foot .social a{display:inline-flex;align-items:center;min-height:44px}}
+
+/* the signature under the logo needs room: shown on wide screens only */
+@media (max-width:1180px){.nav .brand small{display:none}}
+/* very small phones: a tighter brand so logo, language switch and menu fit on one line */
+@media (max-width:400px){.nav .brand{gap:8px}.nav .brand > span{font-size:13px;letter-spacing:.03em}.nav .brand img{width:28px;height:auto}}

@@ -412,22 +412,25 @@ footer .wrap{padding-block:36px;display:flex;flex-wrap:wrap;align-items:center;j
 <script src="/assets/nav.js?v=3" defer></script>
 <script src="/assets/assistant.js" defer></script>
 <link rel="stylesheet" href="/assets/sober.css?v=4">
+<link rel="stylesheet" href="/assets/site.css?v=7">
 </head>
 <body>
 <nav class="nav" aria-label="Main navigation">
   <div class="wrap">
     <a class="brand" href="./" aria-label="Deep Quantum Science">
       <img src="assets/logo-nav.webp" alt="" width="34" height="37">
-      <span>Deep Quantum Science<small>Consulting · Regensburg</small></span>
+      <span>Deep Quantum Science<small><span class="en">Research · Technology · Innovation</span><span class="de">Forschung · Technologie · Innovation</span></small></span>
     </a>
     <div class="links" id="nav-links">
-      <a href="#features"><span class="de">Funktionen</span><span class="en">Features</span></a>
-      <a href="#trial"><span class="de">Testversion</span><span class="en">Free trial</span></a>
-      <a href="#requirements"><span class="de">Voraussetzungen</span><span class="en">Requirements</span></a>
-      <a href="#faq">FAQ</a>
-      <a href="./"><span class="de">Zur Startseite</span><span class="en">Main site</span></a>
-      <button type="button" class="links-theme" id="theme-toggle-2"><span class="de">Hell / Dunkel</span><span class="en">Light / dark mode</span></button>
-      <a href="#trial" class="links-contact"><span class="de">Kostenlos testen</span><span class="en">Free trial</span></a>
+      <a href="/technologies/"><span class="en">Technologies</span><span class="de">Technologien</span></a>
+      <a href="/products/"><span class="en">Products</span><span class="de">Produkte</span></a>
+      <a href="/research/"><span class="en">Research</span><span class="de">Forschung</span></a>
+      <a href="/services/"><span class="en">Services</span><span class="de">Dienstleistungen</span></a>
+      <a href="/company/"><span class="en">Company</span><span class="de">Unternehmen</span></a>
+      <a href="/investors/"><span class="en">Investors</span><span class="de">Investoren</span></a>
+      <a href="/blog/"><span class="en">Insights</span><span class="de">Einblicke</span></a>
+      <button type="button" class="links-theme" id="theme-toggle-2"><span class="en">Light / dark mode</span><span class="de">Hell / Dunkel</span></button>
+      <a href="/#kontakt" class="links-contact"><span class="en">Contact</span><span class="de">Kontakt</span></a>
     </div>
     <div class="nav-actions">
       <button type="button" class="theme-btn" id="theme-toggle" aria-label="Switch light/dark mode" title="Light / dark mode">
@@ -521,9 +524,9 @@ footer .wrap{padding-block:36px;display:flex;flex-wrap:wrap;align-items:center;j
         <span>SHA-256: b01182a3623b83806ff327b92e7618dd96323bc3b9b39910d5def91a8d1c9c97</span>
       </div>
       <a class="btn btn-primary" id="trial-download" href="https://github.com/Kenmax15/deepq-manuscript/releases/download/v0.2.3-beta1/DeepQ_Manuscript_Setup_0.2.3_beta1_x64.exe"><span class="en">Download free trial</span><span class="de">Testversion herunterladen</span><span class="arr" aria-hidden="true">↓</span></a>
-      <p class="dl-hint"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 8v5M12 16.5v.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="en">Windows warning when you start the installer? Click <b>More info</b> → <b>Run anyway</b>.</span><span class="de">Windows-Warnung beim Start des Installers? Klicken Sie auf <b>Weitere Informationen</b> → <b>Trotzdem ausführen</b>.</span></p>
+      <p class="dl-hint"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 8v5M12 16.5v.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="en">The installer is not yet digitally signed, so Windows may show a warning. Compare the SHA-256 checksum to make sure the file is authentic.</span><span class="de">Das Installationsprogramm ist noch nicht digital signiert, daher kann Windows eine Warnung anzeigen. Vergleichen Sie die SHA-256-Prüfsumme, um sicherzugehen, dass die Datei echt ist.</span></p>
     </div>
-    <p class="note"><span class="en"><b>Why the warning?</b> Microsoft SmartScreen shows “Windows protected your PC” for new installers that are not yet code-signed. The file is safe to run: click <b>More info</b>, then <b>Run anyway</b>. You can compare the SHA-256 checksum above to make sure the file is authentic.</span><span class="de"><b>Warum die Warnung?</b> Microsoft SmartScreen zeigt „Der Computer wurde durch Windows geschützt“ bei neuen Installern, die noch nicht code-signiert sind. Die Datei kann bedenkenlos ausgeführt werden: Klicken Sie auf <b>Weitere Informationen</b> und dann auf <b>Trotzdem ausführen</b>. Mit der SHA-256-Prüfsumme oben können Sie die Echtheit der Datei prüfen.</span></p>
+    <p class="note"><span class="en"><b>Why the warning?</b> Microsoft SmartScreen shows “Windows protected your PC” for new installers that are not yet code-signed. You can compare the SHA-256 checksum above to make sure the file is authentic.</span><span class="de"><b>Warum die Warnung?</b> Microsoft SmartScreen zeigt „Der Computer wurde durch Windows geschützt“ bei neuen Installern, die noch nicht code-signiert sind. Mit der SHA-256-Prüfsumme oben können Sie die Echtheit der Datei prüfen.</span></p>
   </div>
 </section>
 
@@ -604,9 +607,17 @@ footer .wrap{padding-block:36px;display:flex;flex-wrap:wrap;align-items:center;j
 </section>
 </main>
 <footer>
-  <div class="wrap">
-    <span>© <span id="year">2026</span> Deep Quantum Science Consulting · Regensburg</span>
-    <span class="motto">The future is you!</span><div class="legal"><a href="impressum"><span class="en">Legal notice</span><span class="de">Impressum</span></a><a href="terms"><span class="en">Terms</span><span class="de">AGB</span></a><a href="datenschutz"><span class="en">Privacy</span><span class="de">Datenschutz</span></a></div>
+  <div class="wrap foot">
+    <div class="foot-brand">
+      <b>Deep Quantum Science</b>
+      <span><span class="en">Regensburg · Germany</span><span class="de">Regensburg · Deutschland</span></span>
+      <span>© <span id="year">2026</span> Deep Quantum Science</span>
+      <span class="motto">The future is you!</span>
+    </div>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="/technologies/"><span class="en">Technologies</span><span class="de">Technologien</span></a><a href="/products/"><span class="en">Products</span><span class="de">Produkte</span></a><a href="/research/"><span class="en">Research</span><span class="de">Forschung</span></a><a href="/services/"><span class="en">Services</span><span class="de">Dienstleistungen</span></a><a href="/company/"><span class="en">Company</span><span class="de">Unternehmen</span></a><a href="/investors/"><span class="en">Investors</span><span class="de">Investoren</span></a><a href="/#kontakt"><span class="en">Contact</span><span class="de">Kontakt</span></a>
+    </nav>
+    <div class="legal"><a href="/impressum"><span class="en">Legal notice</span><span class="de">Impressum</span></a><a href="/datenschutz"><span class="en">Privacy</span><span class="de">Datenschutz</span></a><a href="/terms"><span class="en">Terms</span><span class="de">AGB</span></a></div>
     <div class="social">
       <a href="https://www.linkedin.com/in/maseim-bassis-kenmoe-22077" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://www.youtube.com/@DeepQuantumScience" target="_blank" rel="noopener">YouTube</a>
