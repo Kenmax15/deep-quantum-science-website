@@ -110,7 +110,7 @@ def head(path, title, desc):
     h = re.sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{desc}">', h, count=1)
     h = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{url}">', h, count=1)
     h = re.sub(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{url}">', h, count=1)
-    h = h.replace('sober.css?v=4', 'sober.css?v=4">\n<link rel="stylesheet" href="/assets/site.css?v=7')
+    h = h.replace('sober.css?v=6', 'sober.css?v=6">\n<link rel="stylesheet" href="/assets/site.css?v=7')
     return absolutize(h)
 
 
@@ -301,7 +301,7 @@ def contact_section():
 # ================================================================ pages
 def home():
     hero = f'''<header class="hero" id="top">
-  <canvas id="hero3d" aria-hidden="true"></canvas>
+  <canvas id="wave" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="hero-copy">
       <p class="label">{t('Research-driven Deep Tech · Germany', 'Forschungsgetriebene Deep Tech · Deutschland')}</p>
