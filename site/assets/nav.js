@@ -63,3 +63,76 @@
   var t2 = document.getElementById('theme-toggle-2'), t1 = document.getElementById('theme-toggle');
   if (t2 && t1) t2.addEventListener('click', function () { t1.click(); });
 })();
+
+/* Navigation motion (desktop, fine pointer, motion allowed):
+ * • one mint line glides to the tab the cursor approaches, and rests on the current section;
+ * • the tab's label leans a few pixels toward the cursor. The tab itself never moves,
+ *   so it never slides out from under the pointer. */
+(function () {
+  'use strict';
+  var box = document.querySelector('.nav .links');
+  if (!box || !window.matchMedia) return;
+  var mq = matchMedia('(min-width:1181px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+  var links = Array.prototype.slice.call(box.querySelectorAll(':scope > a:not(.links-contact)'));
+  if (!links.length) return;
+  var css = document.createElement('style');
+  css.textContent =
+    '.nav .links.has-glide{position:relative}' +
+    '.nav .links .nav-lean{display:inline-block;transition:transform 220ms cubic-bezier(.16,1,.3,1)}' +
+    '.nav .links .nav-glide{display:none}' +
+    '.nav .links.has-glide .nav-glide{display:block;position:absolute;left:0;bottom:-6px;height:2px;width:0;border-radius:2px;background:var(--mint);opacity:0;pointer-events:none;' +
+      'transition:transform 320ms cubic-bezier(.16,1,.3,1),width 320ms cubic-bezier(.16,1,.3,1),opacity 180ms ease}' +
+    '.nav .links.has-glide > a.active::after,.nav .links.has-glide > a[aria-current]::after{opacity:0}' +
+    '.nav .links.has-glide > a{transition:color 180ms ease}';
+  document.head.appendChild(css);
+  var line = document.createElement('span');
+  line.className = 'nav-glide'; line.setAttribute('aria-hidden', 'true');
+  box.appendChild(line);
+  links.forEach(function (a) {
+    if (a.querySelector(':scope > .nav-lean')) return;
+    var s = document.createElement('span'); s.className = 'nav-lean';
+    while (a.firstChild) s.appendChild(a.firstChild);
+    a.appendChild(s);
+  });
+  var target = null, raf = 0, px = 0, py = 0, inside = false;
+  function rest() { return box.querySelector(':scope > a.active, :scope > a[aria-current]'); }
+  function place(a) {
+    if (!a) { line.style.opacity = '0'; return; }
+    var b = box.getBoundingClientRect(), r = a.getBoundingClientRect();
+    line.style.width = r.width + 'px';
+    line.style.transform = 'translateX(' + (r.left - b.left) + 'px)';
+    line.style.opacity = '1';
+  }
+  function frame() {
+    raf = 0;
+    var best = null, bestD = 1e9, bdx = 0, bdy = 0;
+    links.forEach(function (a) {
+      var r = a.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      var dx = px - cx, dy = py - cy, d = Math.hypot(dx / (r.width / 2 + 28), dy / (r.height / 2 + 18));
+      if (inside && d < 1 && d < bestD) { bestD = d; best = a; bdx = dx; bdy = dy; }
+    });
+    // only the nearest tab leans, so neighbours never drift toward each other
+    links.forEach(function (a) {
+      a.firstElementChild.style.transform = a === best
+        ? 'translate(' + Math.max(-4, Math.min(4, bdx * 0.12)).toFixed(2) + 'px,' + Math.max(-2, Math.min(2, bdy * 0.12)).toFixed(2) + 'px)' : '';
+    });
+    target = best;
+    place(target || rest());
+  }
+  function on(e) { px = e.clientX; py = e.clientY; inside = true; if (!raf) raf = requestAnimationFrame(frame); }
+  function off() { inside = false; if (!raf) raf = requestAnimationFrame(frame); }
+  function enable(onoff) {
+    box.classList.toggle('has-glide', onoff);
+    var nav = box.closest('.nav') || box;
+    if (onoff) { nav.addEventListener('pointermove', on); nav.addEventListener('pointerleave', off); place(rest()); }
+    else { nav.removeEventListener('pointermove', on); nav.removeEventListener('pointerleave', off); links.forEach(function (a) { a.firstElementChild.style.transform = ''; }); }
+  }
+  enable(mq.matches);
+  mq.addEventListener('change', function (e) { enable(e.matches); });
+  // follow the current section while scrolling, and keyboard focus
+  new MutationObserver(function () { if (mq.matches && !target) place(rest()); }).observe(box, { subtree: true, attributes: true, attributeFilter: ['class', 'aria-current'] });
+  box.addEventListener('focusin', function (e) { if (mq.matches && links.indexOf(e.target) >= 0) place(e.target); });
+  box.addEventListener('focusout', function () { if (mq.matches) place(target || rest()); });
+  window.addEventListener('resize', function () { if (mq.matches) place(target || rest()); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (mq.matches) place(rest()); });
+})();

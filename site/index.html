@@ -388,8 +388,71 @@ footer .wrap{padding-block:36px;display:flex;flex-wrap:wrap;align-items:center;j
 <meta name="theme-color" content="#0e082c">
 <style id="dqs-base">img{max-width:100%;height:auto}.nav .links a{position:relative}.nav .links a.active,.nav .links a[aria-current]{color:var(--text)}.nav .links a.active::after,.nav .links a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:var(--mint)}</style>
 <script src="/assets/consent.js" defer></script>
-<script src="/assets/nav.js?v=2" defer></script>
+<script src="/assets/nav.js?v=3" defer></script>
 <script src="/assets/assistant.js" defer></script>
+<style id="sober">
+/* Sober pass: fewer frames, pills and gradients; the content carries the page. */
+.mint{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--mint)}
+.hero{background:var(--night)}
+.contact{background:var(--night);border-top:1px solid var(--rule)}
+.portrait{background:var(--panel)}
+.btn-primary{background:var(--btn-a);box-shadow:none}
+.btn-primary:hover{background:var(--btn-mid)}
+.svc .tag{padding-top:6px}
+.example{display:block;margin-top:10px;padding:0;border:0;border-radius:0;background:none;font-size:14.5px;color:var(--text-2)}
+.example i{margin-right:8px;font:italic 400 14.5px/1 var(--body,inherit);letter-spacing:0;text-transform:none;color:var(--muted)}
+.aud ul{gap:0}
+.aud li{font:400 14px/1.5 inherit;padding:0;border:0;border-radius:0;color:var(--muted)}
+.aud li+li::before{content:"·";margin:0 .55em;color:var(--rule)}
+.stack{display:block}
+.stack span{display:inline;font:inherit;padding:0;border:0;border-radius:0;background:none}
+.stack span+span::before{content:", "}
+.offer{background:var(--panel);border-color:var(--rule)}
+.pub .pre{display:block;margin-top:3px;padding:0;border:0;border-radius:0;letter-spacing:.08em}
+.pubs.short > li:nth-child(n+7){display:none}
+.pub-more{display:flex;flex-wrap:wrap;gap:12px}
+
+/* Products: one straight rail that keeps moving; it stops under the pointer or keyboard focus. */
+.prod-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.prod-head h2{font-size:var(--step-3)}
+.prod-head p{color:var(--text-2);max-width:52ch}
+.prod-rail{margin-top:44px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.prod-track{list-style:none;margin:0;padding:6px 0 10px;display:flex;gap:20px;width:max-content}
+.prod-track.moving{animation:prod-run var(--run,60s) linear infinite}
+.prod-rail:hover .prod-track,.prod-rail:focus-within .prod-track{animation-play-state:paused}
+@keyframes prod-run{to{transform:translateX(calc(-1 * var(--shift,0px)))}}
+.prod{flex:none;width:340px}
+.prod a{display:grid;gap:10px;height:100%;padding:0 0 22px;text-decoration:none;color:var(--text);border-bottom:1px solid var(--rule);transition:border-color 200ms ease}
+.prod-pic{display:block;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--panel);border:1px solid var(--rule)}
+.prod-pic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 500ms cubic-bezier(.16,1,.3,1)}
+.prod-kind{font-size:13px;color:var(--muted);margin-top:6px}
+.prod-name{font:600 var(--step-2)/1.15 var(--display)}
+.prod-text{color:var(--text-2);font-size:15px;line-height:1.55}
+.prod-meta{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--mint)}
+.prod-meta svg{transition:transform 220ms cubic-bezier(.16,1,.3,1)}
+.prod a:hover{border-color:var(--mint)}
+.prod a:hover .prod-pic img{transform:scale(1.03)}
+.prod a:hover .prod-meta svg,.prod a:focus-visible .prod-meta svg{transform:translateX(4px)}
+.prod a:focus-visible{outline:2px solid var(--mint);outline-offset:4px;border-radius:4px}
+.prod-ctl{display:flex;justify-content:flex-end;margin-top:14px}
+.prod-toggle{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--rule);background:transparent;color:var(--text-2);font:500 14px/1 inherit;cursor:pointer;transition:border-color 180ms ease,color 180ms ease}
+.prod-toggle:hover{border-color:var(--mint);color:var(--text)}
+.prod-toggle:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.prod-toggle .i-play,.prod-toggle .t-play{display:none}
+.prod-toggle[aria-pressed="true"] .i-play,.prod-toggle[aria-pressed="true"] .t-play{display:inline}
+.prod-toggle[aria-pressed="true"] .i-pause,.prod-toggle[aria-pressed="true"] .t-pause{display:none}
+.prod-rail.stopped .prod-track{animation-play-state:paused!important}
+.prod-rail.kbd{-webkit-mask-image:none;mask-image:none}
+.prod-rail.kbd .prod-track{animation:none;transition:transform 400ms cubic-bezier(.16,1,.3,1)}
+@media (max-width:860px){footer .wrap a{display:inline-flex;align-items:center;min-height:44px}}
+@media (max-width:860px){.prod-head{grid-template-columns:1fr}.prod{width:78vw;max-width:320px}}
+@media (prefers-reduced-motion:reduce){
+  .prod-rail{overflow-x:auto;-webkit-mask-image:none;mask-image:none;scroll-snap-type:x mandatory;padding:0 var(--gutter,20px)}
+  .prod{scroll-snap-align:start}
+  .prod-track.moving{animation:none}
+  .prod a:hover .prod-pic img{transform:none}
+}
+</style>
 </head>
 <body>
 <nav class="nav" aria-label="Main navigation">
@@ -402,7 +465,7 @@ footer .wrap{padding-block:36px;display:flex;flex-wrap:wrap;align-items:center;j
       <a href="#leistungen"><span class="de">Leistungen</span><span class="en">Services</span></a>
       <a href="#ansatz"><span class="de">Ansatz</span><span class="en">Approach</span></a>
       <a href="#ablauf"><span class="de">Ablauf</span><span class="en">Process</span></a>
-      <a href="#werkzeuge"><span class="de">Werkzeuge</span><span class="en">Tools</span></a>
+      <a href="#werkzeuge"><span class="de">Produkte</span><span class="en">Products</span></a>
       <a href="#ueber"><span class="de">Über uns</span><span class="en">About</span></a>
       <a href="#publikationen"><span class="de">Publikationen</span><span class="en">Publications</span></a>
       <a href="blog/">Blog</a>
@@ -500,7 +563,7 @@ footer .wrap{padding-block:36px;display:flex;flex-wrap:wrap;align-items:center;j
   </div>
 </section>
 
-<section class="block grid-bg" id="ansatz">
+<section class="block" id="ansatz">
   <div class="wrap split">
     <div class="split-head">
       <p class="label"><span class="de">Ansatz</span><span class="en">Approach</span></p>
@@ -562,7 +625,7 @@ footer .wrap{padding-block:36px;display:flex;flex-wrap:wrap;align-items:center;j
   </div>
 </section>
 
-<section class="block grid-bg" id="ablauf">
+<section class="block" id="ablauf">
   <div class="wrap">
     <div style="display:grid;gap:18px;max-width:720px">
       <p class="label"><span class="de">Ablauf</span><span class="en">Process</span></p>
@@ -586,34 +649,51 @@ footer .wrap{padding-block:36px;display:flex;flex-wrap:wrap;align-items:center;j
 
 <section class="block" id="werkzeuge">
   <div class="wrap">
-    <div style="display:grid;gap:18px;max-width:760px">
-      <p class="label"><span class="de">Eigene Werkzeuge</span><span class="en">In-house tools</span></p>
-      <h2 style="font-size:var(--step-3)"><span class="de">Software für den wissenschaftlichen Alltag.</span><span class="en">Software for everyday scientific work.</span></h2>
+    <div class="prod-head">
+      <h2><span class="de">Unsere Produkte.</span><span class="en">Our products.</span></h2>
+      <p><span class="de">Software und Dienste für den wissenschaftlichen Alltag, entwickelt aus unserer eigenen Forschung.</span><span class="en">Software and services for everyday scientific work, built from our own research.</span></p>
     </div>
-    <div class="tools">
-      <article class="tool-feature">
-        <span class="badge">Beta</span>
-        <h3>DeepQ Manuscript</h3>
-        <p><span class="de">Wandelt Word-Dokumente in LaTeX-Projekte um und LaTeX zurück in bearbeitbare Word-Dateien. Alles läuft lokal auf Ihrem Rechner.</span><span class="en">Turns Word documents into LaTeX projects, and LaTeX back into editable Word files. Everything runs locally on your computer.</span></p>
-        <div class="convert" aria-hidden="true"><span>.docx</span><i>⇄</i><span>.tex</span></div>
-        <ul>
-          <li><span class="de">Gleichungen bleiben bearbeitbar</span><span class="en">Equations stay editable</span></li>
-          <li><span class="de">Querverweise auf Gleichungen, Abbildungen und Tabellen</span><span class="en">Cross-references to equations, figures and tables</span></li>
-          <li><span class="de">Optionaler PDF-Build und Prüfbericht</span><span class="en">Optional PDF build and check report</span></li>
-        </ul>
-        <div class="cta-row" style="margin-top:6px"><a class="btn btn-ghost" href="manuscript"><span class="en">Free trial &amp; licence · 29,99 €</span><span class="de">Testversion &amp; Lizenz · 29,99 €</span><span class="arr" aria-hidden="true">→</span></a></div>
-      </article>
-      <div class="tool-list">
-        <div class="tool"><h4>Research Assistant</h4><p><span class="de">Unterstützt bei Literatur, Datenauswertung und wiederkehrenden Analyseschritten.</span><span class="en">Helps with literature, data evaluation and recurring analysis steps.</span></p></div>
-        <div class="tool"><h4>Review Assistant</h4><p><span class="de">Hilft, Manuskripte und Berichte strukturiert zu prüfen.</span><span class="en">Helps review manuscripts and reports in a structured way.</span></p></div>
-        <div class="tool"><h4>Web Agents</h4><p><span class="de">Automatisieren das Sammeln und Aufbereiten von Informationen aus dem Web.</span><span class="en">Automate collecting and preparing information from the web.</span></p></div>
-        <p class="tool-caption"><span class="de">Beispiele für Forschungsanwendungen, die wir für und mit Kunden entwickeln.</span><span class="en">Examples of research applications we build for and with clients.</span></p>
-      </div>
-    </div>
+  </div>
+  <div class="prod-rail" aria-label="Products">
+    <ul class="prod-track">
+        <li class="prod"><a href="paper2talk">
+          <span class="prod-pic"><img src="assets/paper2talk-video-800.webp" alt="" width="800" height="450" loading="lazy" decoding="async"></span>
+          <span class="prod-kind"><span class="en">Software · Windows &amp; Linux</span><span class="de">Software · Windows &amp; Linux</span></span>
+          <b class="prod-name">Paper2Talk</b>
+          <span class="prod-text"><span class="en">Turns a scientific paper into a calm video conversation between two presenters, checked against the paper.</span><span class="de">Macht aus einem wissenschaftlichen Artikel ein ruhiges Video-Gespräch zweier Moderatoren, am Artikel überprüft.</span></span>
+          <span class="prod-meta"><span class="en">Free trial · licence 29,99 €</span><span class="de">Kostenlos testen · Lizenz 29,99 €</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a></li><li class="prod"><a href="manuscript">
+          <span class="prod-pic"><img src="assets/manuscript-app-800.webp" alt="" width="800" height="450" loading="lazy" decoding="async"></span>
+          <span class="prod-kind"><span class="en">Software · Windows</span><span class="de">Software · Windows</span></span>
+          <b class="prod-name">DeepQ Manuscript</b>
+          <span class="prod-text"><span class="en">Word to LaTeX and LaTeX to Word, on your own computer, with equations that stay editable.</span><span class="de">Word nach LaTeX und LaTeX nach Word, auf Ihrem Rechner, mit bearbeitbaren Gleichungen.</span></span>
+          <span class="prod-meta"><span class="en">Free trial · licence 29,99 €</span><span class="de">Kostenlos testen · Lizenz 29,99 €</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a></li><li class="prod"><a href="arxiv-digest">
+          <span class="prod-pic"><img src="assets/arxiv-digest-800.webp" alt="" width="800" height="450" loading="lazy" decoding="async"></span>
+          <span class="prod-kind"><span class="en">Free service</span><span class="de">Kostenloser Dienst</span></span>
+          <b class="prod-name">arXiv digest</b>
+          <span class="prod-text"><span class="en">Each weekday morning, the new arXiv papers closest to your research, in your language.</span><span class="de">Jeden Werktagmorgen die neuen arXiv-Paper, die Ihrer Forschung am nächsten sind, in Ihrer Sprache.</span></span>
+          <span class="prod-meta"><span class="en">Free · no account</span><span class="de">Kostenlos · ohne Konto</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a></li><li class="prod"><a href="https://www.youtube.com/@DeepQuantumScience" target="_blank" rel="noopener">
+          <span class="prod-pic"><img src="assets/in60-spins-800.webp" alt="" width="800" height="450" loading="lazy" decoding="async"></span>
+          <span class="prod-kind"><span class="en">YouTube</span><span class="de">YouTube</span></span>
+          <b class="prod-name">In 60 seconds</b>
+          <span class="prod-text"><span class="en">Quantum physics, AI and our own research, explained in one minute and animated from real simulations.</span><span class="de">Quantenphysik, KI und unsere Forschung in einer Minute erklärt, animiert aus echten Simulationen.</span></span>
+          <span class="prod-meta"><span class="en">Watch on YouTube</span><span class="de">Auf YouTube ansehen</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a></li>
+    </ul>
+  </div>
+  <div class="wrap prod-ctl">
+    <button type="button" class="prod-toggle" id="prod-toggle" aria-pressed="false" hidden>
+      <svg class="i-pause" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <svg class="i-play" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+      <span class="t-pause"><span class="en">Pause</span><span class="de">Anhalten</span></span>
+      <span class="t-play"><span class="en">Play</span><span class="de">Abspielen</span></span>
+    </button>
   </div>
 </section>
 
-<section class="block grid-bg" id="ueber">
+<section class="block" id="ueber">
   <div class="wrap about">
     <figure class="portrait" style="margin:0">
       <img fetchpriority="high" src="assets/logo.webp" alt="Deep Quantum Science Logo" width="185" height="200">
@@ -637,7 +717,7 @@ footer .wrap{padding-block:36px;display:flex;flex-wrap:wrap;align-items:center;j
   </div>
 </section>
 
-<section class="block grid-bg" id="publikationen">
+<section class="block" id="publikationen">
   <div class="wrap">
     <div class="aud-head" style="margin-bottom:0">
       <div style="display:grid;gap:18px"><p class="label"><span class="de">Publikationen</span><span class="en">Publications</span></p>
@@ -666,7 +746,7 @@ footer .wrap{padding-block:36px;display:flex;flex-wrap:wrap;align-items:center;j
       <li class="pub first"><span class="yr">2013</span><div><h3><a href="https://doi.org/10.1209/0295-5075/104/57004" target="_blank" rel="noopener">SU(3) Landau–Zener interferometry<span class="ext" aria-hidden="true"> ↗</span></a></h3><p>M. N. Kiselev, K. Kikoin, <b>M. B. Kenmoe</b></p></div><span class="venue"><b>EPL</b>104, 57004</span></li>
       <li class="pub"><span class="yr"></span><div><h3><a href="https://doi.org/10.1103/PhysRevB.87.224301" target="_blank" rel="noopener">Effects of colored noise on Landau–Zener transitions: Two- and three-level systems<span class="ext" aria-hidden="true"> ↗</span></a></h3><p><b>M. B. Kenmoe</b>, H. N. Phien, M. N. Kiselev, L. C. Fai</p></div><span class="venue"><b>Phys. Rev. B</b>87, 224301</span></li>
     </ol>
-    <div class="pub-more"><a class="btn btn-ghost" href="https://scholar.google.com/citations?user=rvk4Fh0AAAAJ" target="_blank" rel="noopener"><span class="en">Google Scholar profile</span><span class="de">Google-Scholar-Profil</span> <span class="arr" aria-hidden="true">↗</span></a></div>
+    <div class="pub-more"><button type="button" class="btn btn-ghost" id="pubs-all" hidden><span class="en">Show all 19 publications</span><span class="de">Alle 19 Publikationen zeigen</span></button><a class="btn btn-ghost" href="https://scholar.google.com/citations?user=rvk4Fh0AAAAJ" target="_blank" rel="noopener"><span class="en">Google Scholar profile</span><span class="de">Google-Scholar-Profil</span> <span class="arr" aria-hidden="true">↗</span></a></div>
   </div>
 </section>
 
@@ -905,5 +985,47 @@ footer .wrap{padding-block:36px;display:flex;flex-wrap:wrap;align-items:center;j
 })();
 </script>
 
+<script>
+/* Products rail: repeat the tiles until the line is twice the screen wide, then glide one set's width and loop. */
+(function(){
+  var rail=document.querySelector('.prod-rail'), track=rail&&rail.querySelector('.prod-track');
+  if(!track||!window.matchMedia||matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  var originals=Array.prototype.slice.call(track.children), setW=0;
+  function build(){
+    track.classList.remove('moving');
+    Array.prototype.slice.call(track.querySelectorAll('.clone')).forEach(function(n){n.remove();});
+    setW=track.scrollWidth+20;
+    var need=Math.ceil((rail.clientWidth*2)/setW)+1;
+    for(var k=0;k<need;k++) originals.forEach(function(li){var c=li.cloneNode(true);c.classList.add('clone');c.setAttribute('aria-hidden','true');c.querySelectorAll('a').forEach(function(a){a.tabIndex=-1;});track.appendChild(c);});
+    track.style.setProperty('--shift',setW+'px');
+    track.style.setProperty('--run',Math.round(setW/40)+'s');   // about 40 px per second
+    track.classList.add('moving');
+  }
+  var t; window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(build,200);});
+  // a visible pause / play control (moving content must be stoppable, also on touch screens)
+  var btn=document.getElementById('prod-toggle');
+  function setStopped(v){rail.classList.toggle('stopped',v);btn.setAttribute('aria-pressed',String(v));try{localStorage.setItem('dqs-rail-stopped',v?'1':'0');}catch(e){}}
+  if(btn){btn.hidden=false;var saved=null;try{saved=localStorage.getItem('dqs-rail-stopped');}catch(e){}
+    setStopped(saved==='1');btn.addEventListener('click',function(){setStopped(!rail.classList.contains('stopped'));});}
+  // keyboard: stop the rail and slide the focused product fully into view
+  rail.addEventListener('focusin',function(e){
+    var li=e.target.closest('.prod'); if(!li) return;
+    rail.classList.add('kbd');
+    var gutter=Math.max(24,(rail.clientWidth-(document.querySelector('.wrap')||rail).clientWidth)/2+24);
+    track.style.transform='translateX('+(gutter-li.offsetLeft)+'px)';
+  });
+  rail.addEventListener('focusout',function(e){ if(!rail.contains(e.relatedTarget)){rail.classList.remove('kbd');track.style.transform='';} });
+  // keep the loop still while the rail is off screen
+  if('IntersectionObserver' in window) new IntersectionObserver(function(e){track.style.animationPlayState=e[0].isIntersecting?'':'paused';}).observe(rail);
+  if(document.readyState==='complete') build(); else window.addEventListener('load',build);
+})();
+/* Publications: the six most recent first; one click shows the rest. */
+(function(){
+  var list=document.querySelector('.pubs'), btn=document.getElementById('pubs-all');
+  if(!list||!btn) return;
+  list.classList.add('short'); btn.hidden=false;
+  btn.addEventListener('click',function(){list.classList.remove('short');btn.remove();});
+})();
+</script>
 </body>
 </html>
