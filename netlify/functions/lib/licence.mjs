@@ -61,12 +61,40 @@ export function issueLicence(privateKey, customer, { licenseId, issuedAt, produc
   return product.prefix + b64url(payload) + '.' + b64url(signPayload(payload, privateKey));
 }
 
+// Reads a product's private key from its secret. Tolerates a byte-order mark, surrounding
+// whitespace and a value that was pasted as a quoted JSON string.
 export function loadPrivateKey(product = PRODUCTS.manuscript) {
-  const name = product.secret, raw = process.env[name];
+  const name = product.secret;
+  let raw = process.env[name];
   if (!raw) throw new Error(name + ' is not configured.');
+  raw = String(raw).replace(/^\uFEFF/, '').trim();
   let key;
-  try { key = JSON.parse(raw); }
+  try { key = JSON.parse(raw); if (typeof key === 'string') key = JSON.parse(key.trim()); }
   catch { throw new Error(name + ' is not valid JSON (it must be the full contents of private_key.json, starting with {).'); }
-  if (!key.n || !key.d || !key.key_id) throw new Error(name + ' is incomplete.');
+  if (!key || typeof key !== 'object') throw new Error(name + ' is not a JSON object (it must be the full contents of private_key.json, starting with {).');
+  const missing = ['n', 'd', 'key_id'].filter((f) => !key[f]);
+  if (missing.length) {
+    const hint = missing.includes('d') && key.n ? ' This looks like the PUBLIC key file; paste private_key.json instead.' : '';
+    throw new Error(`${name} is incomplete: missing ${missing.join(', ')} (fields found: ${Object.keys(key).join(', ') || 'none'}).${hint}`);
+  }
   return key;
+}
+
+// Owner check without a payment: signs a test key and verifies the signature with the public half.
+// Returns only yes/no, the field names and a reason; never any part of the key.
+export function checkPrivateKey(product = PRODUCTS.manuscript) {
+  try {
+    const key = loadPrivateKey(product);
+    const lic = issueLicence(key, 'Key check', { product });
+    const [, body, sig] = lic.split('.');
+    const unb = (t) => Buffer.from(t.replace(/-/g, '+').replace(/_/g, '/'), 'base64');
+    const n = BigInt('0x' + key.n), e = BigInt(key.e || 65537);
+    const size = Math.ceil(n.toString(2).length / 8);
+    const back = modPow(BigInt('0x' + unb(sig).toString('hex')), e, n).toString(16).padStart(size * 2, '0');
+    const digest = createHash('sha256').update(unb(body)).digest('hex');
+    if (!back.endsWith(digest)) return { ok: false, problem: 'The key signs, but the signature does not verify: n and d do not belong together.' };
+    return { ok: true, keyId: key.key_id };
+  } catch (err) {
+    return { ok: false, problem: err.message };
+  }
 }
