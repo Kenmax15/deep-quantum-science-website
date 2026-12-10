@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
-from build_site import nav_links, FOOTER, SIGNATURE  # noqa: E402
+from build_site import nav_links, FOOTER, SIGNATURE, harden  # noqa: E402
 
 SKIP = {'index.html', 'google25dc491646750c89.html'}
 SKIP_DIRS = {'technologies', 'products', 'research', 'services', 'company', 'investors', 'paper2talk'}
@@ -23,8 +23,8 @@ def chrome(html):
     html = re.sub(r'(<a class="brand"[^>]*>.*?)<small>.*?</small>', lambda m: m.group(1) + '<small>' + SIGNATURE + '</small>', html, count=1, flags=re.S)
     html = re.sub(r'<footer>.*?</footer>', lambda m: FOOTER, html, count=1, flags=re.S)
     if '/assets/site.css' not in html:
-        html = html.replace('</head>', '<link rel="stylesheet" href="/assets/site.css?v=7">\n</head>', 1)
-    return html
+        html = html.replace('</head>', '<link rel="stylesheet" href="/assets/site.css?v=8">\n</head>', 1)
+    return harden(html)
 
 
 if __name__ == '__main__':

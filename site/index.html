@@ -219,7 +219,7 @@ section.block{padding-block:clamp(72px,10vw,128px);border-bottom:1px solid var(-
 .tool-feature li::before{content:"→ ";color:var(--mint);font-family:var(--mono)}
 .tool-list{display:grid;gap:12px;align-content:start}
 .tool{padding:22px 24px;border-radius:16px;border:1px solid var(--rule);background:var(--panel);display:grid;gap:6px}
-.tool h4{margin:0;font:600 var(--step-1)/1.3 var(--display)}
+.tool :is(h3,h4){margin:0;font:600 var(--step-1)/1.3 var(--display)}
 .tool p{color:var(--muted);font-size:15px}
 .tool-caption{font:400 12.5px/1.5 var(--mono);color:var(--muted);padding:4px 4px 0}
 @media(max-width:860px){.tools{grid-template-columns:1fr}}
@@ -257,7 +257,7 @@ section.block{padding-block:clamp(72px,10vw,128px);border-bottom:1px solid var(-
 .pub p b{color:var(--text);font-weight:600}
 .pub .venue{font:400 12.5px/1.45 var(--mono);color:var(--muted);text-align:right}
 .pub .venue b{display:block;color:var(--text);font-weight:500}
-.pub .pre{display:inline-block;margin-top:6px;font-style:normal;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;padding:3px 7px;border-radius:999px;border:1px solid var(--rule);color:var(--muted)}
+.pub .pre{display:inline-block;margin-top:6px;font-style:normal;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:3px 7px;border-radius:999px;border:1px solid var(--rule);color:var(--muted)}
 .pub-more{margin-top:28px}
 @media(max-width:760px){.pub{grid-template-columns:56px minmax(0,1fr);gap:4px 14px}.pub .venue{grid-column:2;text-align:left}.pub .pre{margin:0 0 0 8px}}
 .legal{display:flex;gap:18px}
@@ -454,11 +454,12 @@ footer .wrap{padding-block:36px;display:flex;flex-wrap:wrap;align-items:center;j
 }
 </style>
 <link rel="stylesheet" href="/assets/sober.css?v=6">
-<link rel="stylesheet" href="/assets/site.css?v=7">
+<link rel="stylesheet" href="/assets/site.css?v=8">
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Deep Quantum Science", "url": "https://deep-quantum-science.com/", "logo": "https://deep-quantum-science.com/assets/logo.webp", "email": "deepqscience@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Regensburg", "addressCountry": "DE"}, "sameAs": ["https://www.linkedin.com/in/maseim-bassis-kenmoe-22077", "https://www.youtube.com/@DeepQuantumScience"]}</script>
 </head>
 <body>
+<a class="skip" href="#main"><span class="en">Skip to content</span><span class="de">Zum Inhalt springen</span></a>
 <nav class="nav" aria-label="Main navigation">
   <div class="wrap">
     <a class="brand" href="/" aria-label="Deep Quantum Science">
@@ -511,7 +512,7 @@ footer .wrap{padding-block:36px;display:flex;flex-wrap:wrap;align-items:center;j
     </div>
   </div>
 </header>
-<main>
+<main id="main">
 <section class="block" id="technologies">
   <div class="wrap">
     <div class="sec-head"><h2><span class="en">Our Technologies</span><span class="de">Unsere Technologien</span></h2>
@@ -765,7 +766,7 @@ var q=new URLSearchParams(location.search).get('topic'); if(q){var r=document.qu
     try{navigator.clipboard.writeText(t).then(done,sel)}catch(e){sel()}});
 
   /* hero wavefield: two-source interference on a perspective grid */
-  const c=document.getElementById('wave'),ctx=c.getContext('2d');
+  const c=document.getElementById('wave');if(!c)return;const ctx=c.getContext('2d');
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let W=0,H=0,dpr=1,visible=true,t0=performance.now();
   let COLS=78,ROWS=40;

@@ -219,7 +219,7 @@ section.block{padding-block:clamp(72px,10vw,128px);border-bottom:1px solid var(-
 .tool-feature li::before{content:"→ ";color:var(--mint);font-family:var(--mono)}
 .tool-list{display:grid;gap:12px;align-content:start}
 .tool{padding:22px 24px;border-radius:16px;border:1px solid var(--rule);background:var(--panel);display:grid;gap:6px}
-.tool h4{margin:0;font:600 var(--step-1)/1.3 var(--display)}
+.tool :is(h3,h4){margin:0;font:600 var(--step-1)/1.3 var(--display)}
 .tool p{color:var(--muted);font-size:15px}
 .tool-caption{font:400 12.5px/1.5 var(--mono);color:var(--muted);padding:4px 4px 0}
 @media(max-width:860px){.tools{grid-template-columns:1fr}}
@@ -257,7 +257,7 @@ section.block{padding-block:clamp(72px,10vw,128px);border-bottom:1px solid var(-
 .pub p b{color:var(--text);font-weight:600}
 .pub .venue{font:400 12.5px/1.45 var(--mono);color:var(--muted);text-align:right}
 .pub .venue b{display:block;color:var(--text);font-weight:500}
-.pub .pre{display:inline-block;margin-top:6px;font-style:normal;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;padding:3px 7px;border-radius:999px;border:1px solid var(--rule);color:var(--muted)}
+.pub .pre{display:inline-block;margin-top:6px;font-style:normal;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:3px 7px;border-radius:999px;border:1px solid var(--rule);color:var(--muted)}
 .pub-more{margin-top:28px}
 @media(max-width:760px){.pub{grid-template-columns:56px minmax(0,1fr);gap:4px 14px}.pub .venue{grid-column:2;text-align:left}.pub .pre{margin:0 0 0 8px}}
 .legal{display:flex;gap:18px}
@@ -454,10 +454,11 @@ footer .wrap{padding-block:36px;display:flex;flex-wrap:wrap;align-items:center;j
 }
 </style>
 <link rel="stylesheet" href="/assets/sober.css?v=6">
-<link rel="stylesheet" href="/assets/site.css?v=7">
+<link rel="stylesheet" href="/assets/site.css?v=8">
 
 </head>
 <body>
+<a class="skip" href="#main"><span class="en">Skip to content</span><span class="de">Zum Inhalt springen</span></a>
 <nav class="nav" aria-label="Main navigation">
   <div class="wrap">
     <a class="brand" href="/" aria-label="Deep Quantum Science">
@@ -495,7 +496,7 @@ footer .wrap{padding-block:36px;display:flex;flex-wrap:wrap;align-items:center;j
   <p class="label"><span class="en">Investors</span><span class="de">Investoren</span></p>
   <h1><span class="en">Investing in the Future of Scientific Computing</span><span class="de">Investieren in die Zukunft des wissenschaftlichen Rechnens</span></h1>
   <p class="lead"><span class="en">Deep Quantum Science is a research-driven Deep Tech venture based in Regensburg, Germany.</span><span class="de">Deep Quantum Science ist ein forschungsorientiertes Deep-Tech-Unternehmen mit Sitz in Regensburg, Deutschland.</span></p>
-</div></header><main><div class="wrap prose">
+</div></header><main id="main"><div class="wrap prose">
   <p><span class="en">Our vision is to transform advances in theoretical physics, mathematics and scientific computing into scalable computational technologies.</span><span class="de">Unsere Vision ist es, Fortschritte in der theoretischen Physik, Mathematik und im wissenschaftlichen Rechnen in skalierbare Rechentechnologien zu überführen.</span></p><p><span class="en">We are exploring technological opportunities across verified scientific computing, quantum simulation and control, quantum sensing, automated scientific discovery and advanced numerical modelling.</span><span class="de">Wir untersuchen technologische Möglichkeiten im verifizierbaren wissenschaftlichen Rechnen, in Quantensimulation und Quantenkontrolle, Quantensensorik, automatisierter wissenschaftlicher Entdeckung und fortgeschrittener numerischer Modellierung.</span></p><p><span class="en">Our approach combines scientific expertise, mathematical rigour, algorithmic innovation and reproducible software development.</span><span class="de">Unser Ansatz verbindet wissenschaftliche Expertise, mathematische Strenge, algorithmische Innovation und reproduzierbare Softwareentwicklung.</span></p>
   <h2><span class="en">Investment &amp; Strategic Partnerships</span><span class="de">Investitionen &amp; strategische Partnerschaften</span></h2>
   <p><span class="en">We welcome discussions with venture capital investors, research institutions, technology companies and strategic partners interested in supporting the development of next-generation scientific technologies.</span><span class="de">Wir freuen uns über Gespräche mit Venture-Capital-Investoren, Forschungseinrichtungen, Technologieunternehmen und strategischen Partnern.</span></p><p><span class="en">We are particularly interested in early-stage Deep Tech funding, collaborative research and industrial pilot projects.</span><span class="de">Unser besonderes Interesse gilt der Frühphasenfinanzierung im Deep-Tech-Bereich, gemeinsamer Forschung und industriellen Pilotprojekten.</span></p>
@@ -616,7 +617,7 @@ footer .wrap{padding-block:36px;display:flex;flex-wrap:wrap;align-items:center;j
     try{navigator.clipboard.writeText(t).then(done,sel)}catch(e){sel()}});
 
   /* hero wavefield: two-source interference on a perspective grid */
-  const c=document.getElementById('wave'),ctx=c.getContext('2d');
+  const c=document.getElementById('wave');if(!c)return;const ctx=c.getContext('2d');
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let W=0,H=0,dpr=1,visible=true,t0=performance.now();
   let COLS=78,ROWS=40;

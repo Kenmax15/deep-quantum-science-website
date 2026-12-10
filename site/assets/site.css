@@ -4,9 +4,9 @@
 /* page header of the inner pages */
 .p-head{padding:clamp(120px,14vw,170px) 0 clamp(40px,6vw,72px);border-bottom:1px solid var(--rule)}
 .p-head .wrap{display:grid;gap:18px}
-.p-head h1,.p-head .lead{max-width:980px}
+.p-head h1{max-width:980px}
 .p-head h1{font-size:var(--step-4);line-height:1.05}
-.p-head .lead{max-width:68ch;color:var(--text-2)}
+.p-head .lead{max-width:60ch;color:var(--text-2)}
 
 /* section heads */
 .sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:36px}
@@ -86,7 +86,7 @@ h3.sub,h2.sub{font:600 var(--step-1)/1.2 var(--display);margin:44px 0 18px}
 .svc4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--rule);margin-bottom:32px}
 .svc4 article{padding:24px 22px 26px 0;display:grid;gap:10px;align-content:start}
 .svc4 article+article{padding-left:22px;border-left:1px solid var(--rule)}
-.svc4 h3{font:600 var(--step-1)/1.2 var(--display)}
+.svc4 :is(h2,h3){font:600 var(--step-1)/1.2 var(--display)}
 .svc4 p{color:var(--text-2);font-size:15px}
 @media (max-width:980px){.svc4{grid-template-columns:1fr 1fr}.svc4 article+article{padding-left:0;border-left:0}.svc4 article:nth-child(2n){padding-left:22px;border-left:1px solid var(--rule)}}
 @media (max-width:620px){.svc4{grid-template-columns:1fr}.svc4 article:nth-child(2n){padding-left:0;border-left:0}}
@@ -154,3 +154,8 @@ footer .foot .legal,footer .foot .social{grid-column:2;display:flex;flex-wrap:wr
 @media (max-width:1180px){.nav .brand small{display:none}}
 /* very small phones: a tighter brand so logo, language switch and menu fit on one line */
 @media (max-width:400px){.nav .brand{gap:8px}.nav .brand > span{font-size:13px;letter-spacing:.03em}.nav .brand img{width:28px;height:auto}}
+
+/* skip link: hidden until it receives keyboard focus (WCAG 2.4.1) */
+.skip{position:absolute;left:12px;top:-60px;z-index:200;padding:10px 16px;border-radius:8px;background:var(--btn-a);color:var(--btn-ink);font:600 15px/1.2 var(--sans);text-decoration:none;transition:top 160ms ease-out}
+.skip:focus{top:12px;outline:2px solid var(--text);outline-offset:2px}
+main:focus{outline:none}

@@ -412,7 +412,7 @@ footer .wrap{padding-block:36px;display:flex;flex-wrap:wrap;align-items:center;j
 <script src="/assets/nav.js?v=3" defer></script>
 <script src="/assets/assistant.js" defer></script>
 <link rel="stylesheet" href="/assets/sober.css?v=6">
-<link rel="stylesheet" href="/assets/site.css?v=7">
+<link rel="stylesheet" href="/assets/site.css?v=8">
 <style id="p2t">
 .counter b.inf{font-size:calc(var(--step-4) * .9)}
 .video{margin:40px 0 0;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(24px,4vw,48px);align-items:center}
@@ -427,6 +427,7 @@ footer .wrap{padding-block:36px;display:flex;flex-wrap:wrap;align-items:center;j
 </style>
 </head>
 <body>
+<a class="skip" href="#main"><span class="en">Skip to content</span><span class="de">Zum Inhalt springen</span></a>
 <nav class="nav" aria-label="Main navigation">
   <div class="wrap">
     <a class="brand" href="./" aria-label="Deep Quantum Science">
@@ -478,7 +479,7 @@ footer .wrap{padding-block:36px;display:flex;flex-wrap:wrap;align-items:center;j
   </div>
 </header>
 
-<main>
+<main id="main">
 <section class="block" id="features">
   <div class="wrap">
     <div style="display:grid;gap:18px;max-width:760px">
@@ -614,8 +615,8 @@ footer .wrap{padding-block:36px;display:flex;flex-wrap:wrap;align-items:center;j
       </div>
       <p class="co-msg" id="co-msg" role="status" hidden></p>
       <div class="co-result" id="co-result" hidden>
-        <b><span class="en">Thank you! Your licence key:</span><span class="de">Vielen Dank! Ihr Lizenzschlüssel:</span></b>
-        <textarea id="co-key" readonly rows="5"></textarea>
+        <b id="co-key-label"><span class="en">Thank you! Your licence key:</span><span class="de">Vielen Dank! Ihr Lizenzschlüssel:</span></b>
+        <textarea id="co-key" readonly rows="5" aria-labelledby="co-key-label"></textarea>
         <button type="button" class="btn btn-primary" id="co-copy"><span class="en">Copy key</span><span class="de">Schlüssel kopieren</span></button>
         <p class="tax" id="co-mailnote"></p>
       </div>

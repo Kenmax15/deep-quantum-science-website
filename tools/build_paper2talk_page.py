@@ -230,8 +230,8 @@ BODY = f"""</head>
       </div>
       <p class="co-msg" id="co-msg" role="status" hidden></p>
       <div class="co-result" id="co-result" hidden>
-        <b>{EN_DE('Thank you! Your licence key:', 'Vielen Dank! Ihr Lizenzschlüssel:')}</b>
-        <textarea id="co-key" readonly rows="5"></textarea>
+        <b id="co-key-label">{EN_DE('Thank you! Your licence key:', 'Vielen Dank! Ihr Lizenzschlüssel:')}</b>
+        <textarea id="co-key" readonly rows="5" aria-labelledby="co-key-label"></textarea>
         <button type="button" class="btn btn-primary" id="co-copy">{EN_DE('Copy key', 'Schlüssel kopieren')}</button>
         <p class="tax" id="co-mailnote"></p>
       </div>

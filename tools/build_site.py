@@ -110,13 +110,26 @@ def head(path, title, desc):
     h = re.sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{desc}">', h, count=1)
     h = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{url}">', h, count=1)
     h = re.sub(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{url}">', h, count=1)
-    h = h.replace('sober.css?v=6', 'sober.css?v=6">\n<link rel="stylesheet" href="/assets/site.css?v=7')
+    h = h.replace('sober.css?v=6', 'sober.css?v=6">\n<link rel="stylesheet" href="/assets/site.css?v=8')
     return absolutize(h)
+
+
+SKIP_LINK = '<a class="skip" href="#main"><span class="en">Skip to content</span><span class="de">Zum Inhalt springen</span></a>'
+
+
+def harden(html):
+    """Skip link right after <body> and the target id on <main> (WCAG 2.4.1). Idempotent."""
+    if 'class="skip"' not in html:
+        html = html.replace('<body>', '<body>\n' + SKIP_LINK, 1)
+    if 'id="main"' not in html:
+        html = re.sub(r'<main(?=[\s>])', '<main id="main"', html, count=1)
+    return html
 
 
 def write(path, title, desc, body, jsonld=None):
     extra = f'\n<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ''
     html = head(path, title, desc) + extra + '\n</head>\n<body>\n' + page_nav() + '\n' + body + '\n' + FOOTER + absolutize(SCRIPTS) + '</body>\n</html>\n'
+    html = harden(html)
     out = SITE / (path.strip('/') + '/index.html' if path != '/' else 'index.html')
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html, encoding='utf-8')
@@ -271,8 +284,9 @@ SERVICES4 = [
 BOOK = t('Book a free consultation', 'Kostenloses Beratungsgespräch vereinbaren')
 
 
-def services4():
-    return '<div class="svc4">' + ''.join(f'<article><h3>{t(en, de)}</h3><p>{t(den, dde)}</p></article>' for en, de, den, dde in SERVICES4) + '</div>'
+def services4(level='h3'):
+    # level: h3 under a section heading (home), h2 right under the page's h1 (/services/)
+    return '<div class="svc4">' + ''.join(f'<article><{level}>{t(en, de)}</{level}><p>{t(den, dde)}</p></article>' for en, de, den, dde in SERVICES4) + '</div>'
 
 
 # ---------------------------------------------------------------- content: insights (three most recent articles)
@@ -514,11 +528,12 @@ def services():
     tools = re.sub(r'<p class="label">.*?</p>', '<p class="label">' + t('Tools', 'Werkzeuge') + '</p>', tools, count=1, flags=re.S)
     tools = re.sub(r'<h2[^>]*>.*?</h2>', '<h2>' + t('Research tools we build with our clients.', 'Forschungswerkzeuge, die wir mit unseren Kunden entwickeln.') + '</h2>', tools, count=1, flags=re.S)
     tools = absolutize(tools.replace('id="werkzeuge"', 'id="tools"').replace(' grid-bg', ''))
+    tools = tools.replace('<h4>', '<h3>').replace('</h4>', '</h3>')  # the tool cards sit right under the section's h2
     body = page_head(t('Services', 'Dienstleistungen'), t('Services', 'Dienstleistungen'),
                      t('Scientific consulting, custom scientific software, AI and data science, and training.',
                        'Wissenschaftliche Beratung, individuelle wissenschaftliche Software, KI und Data Science sowie Schulungen.'))
     body += f'''<main>
-<section class="block"><div class="wrap">{services4()}
+<section class="block"><div class="wrap">{services4('h2')}
   <div class="cta-row"><a class="btn btn-primary" href="/#kontakt">{BOOK}<span class="arr" aria-hidden="true">→</span></a></div></div></section>
 {''.join(keep)}
 {tools}
