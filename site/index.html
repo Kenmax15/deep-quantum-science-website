@@ -434,6 +434,17 @@ footer .wrap{padding-block:36px;display:flex;flex-wrap:wrap;align-items:center;j
 .prod a:hover .prod-pic img{transform:scale(1.03)}
 .prod a:hover .prod-meta svg,.prod a:focus-visible .prod-meta svg{transform:translateX(4px)}
 .prod a:focus-visible{outline:2px solid var(--mint);outline-offset:4px;border-radius:4px}
+.prod-ctl{display:flex;justify-content:flex-end;margin-top:14px}
+.prod-toggle{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--rule);background:transparent;color:var(--text-2);font:500 14px/1 inherit;cursor:pointer;transition:border-color 180ms ease,color 180ms ease}
+.prod-toggle:hover{border-color:var(--mint);color:var(--text)}
+.prod-toggle:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.prod-toggle .i-play,.prod-toggle .t-play{display:none}
+.prod-toggle[aria-pressed="true"] .i-play,.prod-toggle[aria-pressed="true"] .t-play{display:inline}
+.prod-toggle[aria-pressed="true"] .i-pause,.prod-toggle[aria-pressed="true"] .t-pause{display:none}
+.prod-rail.stopped .prod-track{animation-play-state:paused!important}
+.prod-rail.kbd{-webkit-mask-image:none;mask-image:none}
+.prod-rail.kbd .prod-track{animation:none;transition:transform 400ms cubic-bezier(.16,1,.3,1)}
+@media (max-width:860px){footer .wrap a{display:inline-flex;align-items:center;min-height:44px}}
 @media (max-width:860px){.prod-head{grid-template-columns:1fr}.prod{width:78vw;max-width:320px}}
 @media (prefers-reduced-motion:reduce){
   .prod-rail{overflow-x:auto;-webkit-mask-image:none;mask-image:none;scroll-snap-type:x mandatory;padding:0 var(--gutter,20px)}
@@ -671,6 +682,14 @@ footer .wrap{padding-block:36px;display:flex;flex-wrap:wrap;align-items:center;j
           <span class="prod-meta"><span class="en">Watch on YouTube</span><span class="de">Auf YouTube ansehen</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </a></li>
     </ul>
+  </div>
+  <div class="wrap prod-ctl">
+    <button type="button" class="prod-toggle" id="prod-toggle" aria-pressed="false" hidden>
+      <svg class="i-pause" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <svg class="i-play" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+      <span class="t-pause"><span class="en">Pause</span><span class="de">Anhalten</span></span>
+      <span class="t-play"><span class="en">Play</span><span class="de">Abspielen</span></span>
+    </button>
   </div>
 </section>
 
@@ -983,6 +1002,19 @@ footer .wrap{padding-block:36px;display:flex;flex-wrap:wrap;align-items:center;j
     track.classList.add('moving');
   }
   var t; window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(build,200);});
+  // a visible pause / play control (moving content must be stoppable, also on touch screens)
+  var btn=document.getElementById('prod-toggle');
+  function setStopped(v){rail.classList.toggle('stopped',v);btn.setAttribute('aria-pressed',String(v));try{localStorage.setItem('dqs-rail-stopped',v?'1':'0');}catch(e){}}
+  if(btn){btn.hidden=false;var saved=null;try{saved=localStorage.getItem('dqs-rail-stopped');}catch(e){}
+    setStopped(saved==='1');btn.addEventListener('click',function(){setStopped(!rail.classList.contains('stopped'));});}
+  // keyboard: stop the rail and slide the focused product fully into view
+  rail.addEventListener('focusin',function(e){
+    var li=e.target.closest('.prod'); if(!li) return;
+    rail.classList.add('kbd');
+    var gutter=Math.max(24,(rail.clientWidth-(document.querySelector('.wrap')||rail).clientWidth)/2+24);
+    track.style.transform='translateX('+(gutter-li.offsetLeft)+'px)';
+  });
+  rail.addEventListener('focusout',function(e){ if(!rail.contains(e.relatedTarget)){rail.classList.remove('kbd');track.style.transform='';} });
   // keep the loop still while the rail is off screen
   if('IntersectionObserver' in window) new IntersectionObserver(function(e){track.style.animationPlayState=e[0].isIntersecting?'':'paused';}).observe(rail);
   if(document.readyState==='complete') build(); else window.addEventListener('load',build);
