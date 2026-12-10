@@ -48,7 +48,7 @@ EXTRA_CSS = """
 .cform fieldset{border:0;margin:0;padding:0;display:grid;gap:10px;min-width:0}
 .cform legend{font:500 14px/1.4 var(--sans);color:var(--text);padding:0;margin-bottom:10px}
 .cform legend small{color:var(--muted);font-weight:400;font-size:13px}
-.seg.cats label{min-height:38px;padding:0 13px;font-size:13px}
+.seg.cats label{min-height:44px;padding:6px 13px;font-size:13px;line-height:1.35}
 .seg.cats label code{font:500 12px/1 var(--mono);opacity:.75;margin-right:6px;white-space:nowrap}
 .cform .group-err{margin:0;font-size:13.5px;line-height:1.45;color:var(--err)}
 .cform .group-err:empty{display:none}
