@@ -453,7 +453,7 @@ footer .wrap{padding-block:36px;display:flex;flex-wrap:wrap;align-items:center;j
   .prod a:hover .prod-pic img{transform:none}
 }
 </style>
-<link rel="stylesheet" href="/assets/sober.css?v=2">
+<link rel="stylesheet" href="/assets/sober.css?v=4">
 </head>
 <body>
 <nav class="nav" aria-label="Main navigation">
@@ -491,7 +491,7 @@ footer .wrap{padding-block:36px;display:flex;flex-wrap:wrap;align-items:center;j
 </nav>
 
 <header class="hero" id="top">
-  <canvas id="wave" aria-hidden="true"></canvas>
+  <canvas id="hero3d" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="hero-copy">
       <p class="label"><span class="de">KI · Deep Learning · Wissenschaftliche Beratung</span><span class="en">AI · Deep Learning · Scientific Consulting</span></p>
@@ -940,7 +940,8 @@ footer .wrap{padding-block:36px;display:flex;flex-wrap:wrap;align-items:center;j
     try{navigator.clipboard.writeText(t).then(done,sel)}catch(e){sel()}});
 
   /* hero wavefield: two-source interference on a perspective grid */
-  const c=document.getElementById('wave'),ctx=c.getContext('2d');
+  const c=document.getElementById('wave'); if(!c) return;   // the 3D equation replaced the wave
+  const ctx=c.getContext('2d');
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let W=0,H=0,dpr=1,visible=true,t0=performance.now();
   let COLS=78,ROWS=40;
@@ -1026,6 +1027,15 @@ footer .wrap{padding-block:36px;display:flex;flex-wrap:wrap;align-items:center;j
   if(!list||!btn) return;
   list.classList.add('short'); btn.hidden=false;
   btn.addEventListener('click',function(){list.classList.remove('short');btn.remove();});
+})();
+</script>
+<script>
+/* Home hero: the 3D Schrödinger equation (assets/hero3d.js), loaded once the page is idle so it never
+   competes with the text; not loaded on phones, where the hero has no room for it. */
+(function(){
+  if(!window.matchMedia||!matchMedia('(min-width:1100px)').matches||!document.getElementById('hero3d')) return;
+  var go=function(){ import('/assets/hero3d.js?v=2').catch(function(){}); };
+  addEventListener('load',function(){ ('requestIdleCallback' in window)?requestIdleCallback(go,{timeout:1500}):setTimeout(go,400); },{once:true});
 })();
 </script>
 </body>
