@@ -1,10 +1,14 @@
 # Deep Tech redesign (specification V1.0, 10 December 2026)
 
 ## Build
+- `python tools/build_css.py` builds `site/assets/base.css` (the one shared stylesheet) from the styles in `tools/src/home-source.html`, `site/assets/sober.css` and `site/assets/site.css`. Run it first after any style change.
 - `python tools/build_site.py` writes the home page and the six new pages from `tools/src/home-source.html`
   (the home page before the redesign: backup and template).
 - `python tools/update_chrome.py` gives all other pages the new menu, signature and footer.
 - `python tools/build_paper2talk_page.py` rebuilds the Paper2Talk page (it applies the same menu and footer).
+- `python tools/build_digest_page.py` rebuilds the arXiv digest page from the built home page (run it after `build_site.py`, then `update_chrome.py`).
+- Every page gets a "Skip to content" link and, if it uses the home styles, the link to `base.css` (`harden()` in `build_site.py`).
+- The design rules are in `DESIGN.md`.
 - Styles of the new parts: `site/assets/site.css`.
 
 ## Page inventory
