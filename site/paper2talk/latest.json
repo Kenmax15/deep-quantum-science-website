@@ -1,0 +1,14 @@
+{
+  "version": "2026.12.10-1",
+  "notes": "",
+  "linux": {
+    "url": "https://github.com/Kenmax15/paper2talk/releases/download/v2026.12.10-2/Paper2Talk-linux-2026.12.10-1.tar.gz",
+    "sha256": "9cba72cdd74ce68a864e74ab6d5c411bd85a683df6b7227d01b4f78ddb470761",
+    "size": 17221680
+  },
+  "windows": {
+    "url": "https://github.com/Kenmax15/paper2talk/releases/download/v2026.12.10-2/Paper2Talk-windows-2026.12.10-1.zip",
+    "sha256": "e954f2a9b3a3a6c8f003106d670e43d7c8c504a2431b0286c1ded6676c4782ac",
+    "size": 15910175
+  }
+}

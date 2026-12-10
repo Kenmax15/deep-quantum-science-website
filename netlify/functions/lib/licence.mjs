@@ -1,8 +1,9 @@
-// Creates DeepQ Manuscript licence keys exactly like issue_license.py:
-//   DQM1.<base64url(payload)>.<base64url(RSA PKCS#1 v1.5 SHA-256 signature)>
-// The private key comes from the LICENSE_PRIVATE_KEY environment variable
-// (the full contents of private_key.json). It is never sent to the browser.
+// Creates licence keys exactly like the owner's issue_license.py scripts:
+//   DQM1. (DeepQ Manuscript) or DQP1. (Paper2Talk)<base64url(payload)>.<base64url(RSA PKCS#1 v1.5 SHA-256 signature)>
+// Each product's private key comes from its own secret (see products.mjs), holding
+// the full contents of that product's private_key.json. It is never sent to the browser.
 import { createHash, randomBytes } from 'node:crypto';
+import { PRODUCTS } from './products.mjs';
 
 const SHA256_PREFIX = Buffer.from('3031300d060960864801650304020105000420', 'hex');
 
@@ -45,23 +46,27 @@ export function signPayload(payload, privateKey) {
   return Buffer.from(sig, 'hex');
 }
 
-export function issueLicence(privateKey, customer, { licenseId, issuedAt } = {}) {
+export function issueLicence(privateKey, customer, { licenseId, issuedAt, product = PRODUCTS.manuscript } = {}) {
   customer = String(customer || '').trim();
   if (customer.length < 1 || customer.length > 200) throw new Error('Customer name must be 1 to 200 characters.');
+  // Guard against a swapped secret. Only Paper2Talk key files are known to carry product: "paper2talk",
+  // so the check never depends on what the older DeepQ Manuscript key file contains.
+  if (privateKey.product && (privateKey.product === 'paper2talk') !== (product.licenceProduct === 'paper2talk'))
+    throw new Error(`${product.secret} holds the key of "${privateKey.product}", not of ${product.name}.`);
   const payload = Buffer.from(pyJson({
-    product: 'deepq-manuscript', edition: 'full', key_id: privateKey.key_id,
+    product: product.licenceProduct, edition: 'full', key_id: privateKey.key_id,
     license_id: licenseId || randomBytes(16).toString('hex'), customer,
     issued_at: issuedAt || pyIsoNow(),
   }), 'utf8');
-  return 'DQM1.' + b64url(payload) + '.' + b64url(signPayload(payload, privateKey));
+  return product.prefix + b64url(payload) + '.' + b64url(signPayload(payload, privateKey));
 }
 
-export function loadPrivateKey() {
-  const raw = process.env.LICENSE_PRIVATE_KEY;
-  if (!raw) throw new Error('LICENSE_PRIVATE_KEY is not configured.');
+export function loadPrivateKey(product = PRODUCTS.manuscript) {
+  const name = product.secret, raw = process.env[name];
+  if (!raw) throw new Error(name + ' is not configured.');
   let key;
   try { key = JSON.parse(raw); }
-  catch { throw new Error('LICENSE_PRIVATE_KEY is not valid JSON (it must be the full contents of private_key.json, starting with {).'); }
-  if (!key.n || !key.d || !key.key_id) throw new Error('LICENSE_PRIVATE_KEY is incomplete.');
+  catch { throw new Error(name + ' is not valid JSON (it must be the full contents of private_key.json, starting with {).'); }
+  if (!key.n || !key.d || !key.key_id) throw new Error(name + ' is incomplete.');
   return key;
 }
