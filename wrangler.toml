@@ -4,7 +4,7 @@ pages_build_output_dir = "site"
 compatibility_date = "2026-06-01"
 compatibility_flags = ["nodejs_compat"]
 
-# Public settings. Secrets (PAYPAL_CLIENT_SECRET, LICENSE_PRIVATE_KEY, RESEND_API_KEY, OWNER_EMAIL)
+# Public settings. Secrets (PAYPAL_CLIENT_SECRET, LICENSE_PRIVATE_KEY, P2T_LICENSE_PRIVATE_KEY, RESEND_API_KEY, OWNER_EMAIL)
 # are entered in the Cloudflare dashboard, never here.
 [vars]
 PAYPAL_ENV = "live"

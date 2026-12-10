@@ -1,7 +1,10 @@
 // Minimal PayPal Orders v2 client (no SDK). Credentials come from environment variables.
 const BASE = () => (process.env.PAYPAL_ENV === 'live' ? 'https://api-m.paypal.com' : 'https://api-m.sandbox.paypal.com');
 
-export const PRICE = { value: '29.99', currency_code: 'EUR' };
+import { PRODUCTS } from './products.mjs';
+
+// Kept for older imports: the DeepQ Manuscript price.
+export const PRICE = PRODUCTS.manuscript.price;
 
 async function accessToken() {
   const id = process.env.PAYPAL_CLIENT_ID, secret = process.env.PAYPAL_CLIENT_SECRET;
@@ -24,15 +27,16 @@ async function call(path, { method = 'GET', body, requestId } = {}) {
   return { ok: res.ok, status: res.status, data };
 }
 
-export function createOrder() {
+export function createOrder(product = PRODUCTS.manuscript) {
+  const price = product.price;
   return call('/v2/checkout/orders', {
     method: 'POST',
     body: {
       intent: 'CAPTURE',
       purchase_units: [{
-        description: 'DeepQ Manuscript licence (1 user)',
-        amount: { ...PRICE, breakdown: { item_total: PRICE } },
-        items: [{ name: 'DeepQ Manuscript licence', description: 'Perpetual licence for one user', quantity: '1', unit_amount: PRICE, category: 'DIGITAL_GOODS' }],
+        description: product.item + ' (1 user)',
+        amount: { ...price, breakdown: { item_total: price } },
+        items: [{ name: product.item, description: 'Perpetual licence for one user', quantity: '1', unit_amount: price, category: 'DIGITAL_GOODS' }],
       }],
       payment_source: { paypal: { experience_context: { brand_name: 'Deep Quantum Science', shipping_preference: 'NO_SHIPPING', user_action: 'PAY_NOW' } } },
     },
@@ -43,7 +47,8 @@ export const captureOrder = (id) => call(`/v2/checkout/orders/${encodeURICompone
 export const getOrder = (id) => call(`/v2/checkout/orders/${encodeURIComponent(id)}`);
 
 // Returns the completed capture if the order was paid in full, otherwise null.
-export function paidCapture(order) {
+export function paidCapture(order, product = PRODUCTS.manuscript) {
+  const PRICE = product.price;
   const unit = order?.purchase_units?.[0];
   const cap = unit?.payments?.captures?.[0];
   if (!cap || cap.status !== 'COMPLETED') return null;

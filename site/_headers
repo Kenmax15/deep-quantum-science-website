@@ -23,3 +23,6 @@
 
 /api/*
   Cache-Control: no-store
+
+/paper2talk/latest.json
+  Cache-Control: no-cache

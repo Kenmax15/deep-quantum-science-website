@@ -8,7 +8,7 @@ Edit the texts below, then run both commands. Dates: UPDATED.
 import pathlib
 
 SITE = pathlib.Path(__file__).resolve().parent.parent / 'site'
-UPDATED = ('3 December 2026', '3. Dezember 2026')
+UPDATED = ('10 December 2026', '10. Dezember 2026')
 OWNER = 'Dr. Maseim Bassis Kenmoe, Deep Quantum Science Consulting, Regensburg'
 MAIL = '<a href="mailto:deepqscience@gmail.com">deepqscience@gmail.com</a>'
 
@@ -117,7 +117,8 @@ PRIVACY = f"""
 <h2>6. Links to social networks</h2>
 <p>The site contains plain links to LinkedIn, YouTube and Facebook. No plugins are embedded; data is transferred to the provider only when you click a link, and then the provider's own privacy policy applies.</p>
 <h2>7. Software download</h2>
-<p>The installer of DeepQ Manuscript is provided via GitHub (GitHub, Inc., USA). When you click the download button, your browser connects directly to GitHub, which processes your IP address and technical data under its own privacy statement. GitHub participates in the EU-U.S. Data Privacy Framework.</p>
+<p>The installers of DeepQ Manuscript and Paper2Talk are provided via GitHub (GitHub, Inc., USA). When you click a download button, your browser connects directly to GitHub, which processes your IP address and technical data under its own privacy statement. GitHub participates in the EU-U.S. Data Privacy Framework.</p>
+<p>Once a day, an installed copy of Paper2Talk asks this website whether a new version exists (file <code>paper2talk/latest.json</code>). Like any page request, this transmits your IP address to our host Cloudflare; we do not link it to you or to your licence. Legal basis: Art. 6(1)(f) GDPR (keeping the software secure and up to date).</p>
 <h2>8. Buying a licence online</h2>
 <p><b>PayPal.</b> Payments are processed by PayPal (Europe) S.à r.l. et Cie, S.C.A., 22-24 Boulevard Royal, L-2449 Luxembourg. The PayPal button is loaded only after you click “Continue to payment”; from then on PayPal processes your data, may set cookies and may perform a credit check for some payment methods, under its own privacy statement. We receive your name, email address and the transaction details. Legal basis: Art. 6(1)(b) GDPR.</p>
 <p><b>Licence and receipt by email.</b> We send your licence key and receipt through Resend (see section 5). Legal basis: Art. 6(1)(b) GDPR.</p>
@@ -148,7 +149,8 @@ PRIVACY = f"""
 <h2>6. Links zu sozialen Netzwerken</h2>
 <p>Die Website enthält einfache Links zu LinkedIn, YouTube und Facebook. Es sind keine Plugins eingebunden; Daten gehen erst an den Anbieter, wenn Sie einen Link anklicken, und dann gilt dessen Datenschutzerklärung.</p>
 <h2>7. Software-Download</h2>
-<p>Das Installationsprogramm von DeepQ Manuscript wird über GitHub bereitgestellt (GitHub, Inc., USA). Wenn Sie auf den Download-Button klicken, verbindet sich Ihr Browser direkt mit GitHub, das Ihre IP-Adresse und technische Daten gemäß eigener Datenschutzerklärung verarbeitet. GitHub nimmt am EU-U.S. Data Privacy Framework teil.</p>
+<p>Die Installationsprogramme von DeepQ Manuscript und Paper2Talk werden über GitHub bereitgestellt (GitHub, Inc., USA). Wenn Sie auf einen Download-Button klicken, verbindet sich Ihr Browser direkt mit GitHub, das Ihre IP-Adresse und technische Daten gemäß eigener Datenschutzerklärung verarbeitet. GitHub nimmt am EU-U.S. Data Privacy Framework teil.</p>
+<p>Einmal täglich fragt eine installierte Kopie von Paper2Talk bei dieser Website nach, ob es eine neue Version gibt (Datei <code>paper2talk/latest.json</code>). Wie bei jedem Seitenaufruf wird dabei Ihre IP-Adresse an unseren Hoster Cloudflare übermittelt; wir verknüpfen sie weder mit Ihnen noch mit Ihrer Lizenz. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (Sicherheit und Aktualität der Software).</p>
 <h2>8. Online-Kauf einer Lizenz</h2>
 <p><b>PayPal.</b> Zahlungen wickelt PayPal (Europe) S.à r.l. et Cie, S.C.A., 22-24 Boulevard Royal, L-2449 Luxemburg ab. Der PayPal-Button wird erst geladen, wenn Sie auf „Weiter zur Zahlung“ klicken; ab dann verarbeitet PayPal Ihre Daten, setzt ggf. Cookies und führt bei manchen Zahlarten eine Bonitätsprüfung durch, gemäß eigener Datenschutzerklärung. Wir erhalten Ihren Namen, Ihre E-Mail-Adresse und die Transaktionsdaten. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.</p>
 <p><b>Lizenz und Beleg per E-Mail.</b> Lizenzschlüssel und Beleg senden wir über Resend (siehe Abschnitt 5). Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.</p>
@@ -204,20 +206,20 @@ WITHDRAW_STATEMENT = ('“I expressly agree that you begin performing the contra
 TERMS = f"""
 <h1>{bi('Terms and conditions', 'Allgemeine Geschäftsbedingungen')}</h1>
 {block(f'''
-<p>Provider: {OWNER}, Germany, email {MAIL} (“we”). Part A applies to everyone who uses this website; Part B applies to the purchase of DeepQ Manuscript licences. Consulting projects are governed by the individual offer and contract.</p>
+<p>Provider: {OWNER}, Germany, email {MAIL} (“we”). Part A applies to everyone who uses this website; Part B applies to the purchase of licences for our software DeepQ Manuscript and Paper2Talk. Consulting projects are governed by the individual offer and contract.</p>
 <h2>Part A · Use of the website</h2>
 <p><b>A1. Content.</b> We prepare the content of this website, including the blog, with care, but it is provided for general information only and is not professional advice for your particular case. We do not guarantee that it is complete, correct or up to date.</p>
 <p><b>A2. Copyright.</b> Texts, figures, logos and software on this site are protected by copyright. You may read, print and share links to them for personal and non-commercial purposes. Any other use, in particular copying or republishing content in whole or in part, needs our prior written permission, unless a page states a different licence.</p>
 <p><b>A3. Links.</b> We are not responsible for the content of external websites we link to.</p>
 <p><b>A4. Contact form.</b> Please do not send confidential information or data about third parties through the contact form. Misuse, such as spam or automated requests, is not permitted.</p>
 <p><b>A5. Availability and liability.</b> We try to keep the website available but cannot guarantee uninterrupted operation. Our liability follows section B6.</p>
-<h2>Part B · Terms of sale for DeepQ Manuscript</h2>
-<p><b>B1. Product.</b> DeepQ Manuscript is Windows software that converts Word documents into LaTeX projects and LaTeX into Word documents. A free trial with 5 conversions per direction can be downloaded from our website. The licence key unlocks unlimited conversions.</p>
+<h2>Part B · Terms of sale for DeepQ Manuscript and Paper2Talk</h2>
+<p><b>B1. Product.</b> DeepQ Manuscript is Windows software that converts Word documents into LaTeX projects and LaTeX into Word documents. A free trial with 5 conversions per direction can be downloaded from our website. The licence key unlocks unlimited conversions.<br><b>Paper2Talk</b> is software for Windows and Linux that turns a scientific article (PDF) into a video discussion between two presenters. A free trial with 5 videos can be downloaded from our website. The licence key unlocks unlimited videos. Optional services you choose in the program (for example an AI provider for writing the script, or online voices) are provided by third parties under their own terms and may cost extra; you need your own account with them.</p>
 <p><b>B2. Conclusion of contract.</b> The presentation of the software on our website is not a binding offer. <i>Online:</i> you enter the name for the licence, accept these terms and click the PayPal payment button. By confirming the payment at PayPal you place a binding order; the contract is concluded when the payment is completed, and we confirm it by showing the licence key and sending it by email. <i>By email:</i> the contract is concluded when we accept your order by sending a payment request and invoice. The contract language is English or German. We store the contract details; you receive them by email.</p>
-<p><b>B3. Price and payment.</b> A licence costs €29.99 (one-time). This is the final price. As a small business under § 19 UStG we do not charge VAT. Payment via PayPal, or by bank transfer for orders by email.</p>
+<p><b>B3. Price and payment.</b> A licence for DeepQ Manuscript or Paper2Talk costs €29.99 each (one-time). This is the final price. As a small business under § 19 UStG we do not charge VAT. Payment via PayPal, or by bank transfer for orders by email.</p>
 <p><b>B4. Delivery.</b> For online purchases your licence key is shown immediately after payment and sent by email with your receipt. For orders by email we send the key after receipt of payment, normally within two working days. The installer is a download; there is no physical delivery.</p>
 <p><b>B5. Licence.</b> You receive a non-exclusive, non-transferable right of unlimited duration to use the software for one user. You may not resell, rent out or pass on the licence key, or decompile or modify the software except where the law expressly permits it.</p>
-<p><b>B6. Warranty and liability.</b> The statutory warranty rights apply. We are liable without limitation for intent and gross negligence and for injury to life, body or health. For slight negligence we are liable only for breach of essential contractual obligations, limited to the typical, foreseeable damage. Liability under the Product Liability Act remains unaffected. Please keep backups and review every converted document.</p>
+<p><b>B6. Warranty and liability.</b> The statutory warranty rights apply. We are liable without limitation for intent and gross negligence and for injury to life, body or health. For slight negligence we are liable only for breach of essential contractual obligations, limited to the typical, foreseeable damage. Liability under the Product Liability Act remains unaffected. Please keep backups, review every converted document and check every generated video before you publish it.</p>
 <p><b>B7. Final provisions.</b> German law applies. If you are a consumer, this choice of law does not deprive you of the protection of the mandatory provisions of the country where you live. We are neither obliged nor willing to take part in dispute resolution proceedings before a consumer arbitration board.</p>
 <h2 id="withdrawal">Withdrawal information</h2>
 <p><b>Right of withdrawal.</b> If you are a consumer, you have the right to withdraw from this contract within 14 days without giving any reason. The withdrawal period is 14 days from the day the contract is concluded. To exercise it, inform us ({OWNER}, Germany, email {MAIL}) of your decision by a clear statement, for example an email. You may use the model form below, but it is not obligatory. It is sufficient to send your notice before the period expires.</p>
@@ -226,25 +228,25 @@ TERMS = f"""
 <p class="box">{WITHDRAW_STATEMENT[0]}</p>
 <p><b>Model withdrawal form</b> (complete and return it only if you wish to withdraw):<br>
 To: {OWNER}, Germany, deepqscience@gmail.com<br>
-I/We hereby give notice that I/we withdraw from my/our contract for the supply of the following digital content: DeepQ Manuscript licence<br>
+I/We hereby give notice that I/we withdraw from my/our contract for the supply of the following digital content: licence for DeepQ Manuscript / Paper2Talk (delete as appropriate)<br>
 Ordered on: ________ · Name of consumer(s): ________ · Address of consumer(s): ________<br>
 Signature (only if this form is sent on paper): ________ · Date: ________</p>
 <p class="note">Last updated: {UPDATED[0]}</p>
 ''', f'''
-<p>Anbieter: {OWNER}, Deutschland, E-Mail {MAIL} („wir“). Teil A gilt für alle, die diese Website nutzen; Teil B gilt für den Kauf von Lizenzen für DeepQ Manuscript. Für Beratungsprojekte gelten das jeweilige Angebot und der jeweilige Vertrag.</p>
+<p>Anbieter: {OWNER}, Deutschland, E-Mail {MAIL} („wir“). Teil A gilt für alle, die diese Website nutzen; Teil B gilt für den Kauf von Lizenzen für unsere Software DeepQ Manuscript und Paper2Talk. Für Beratungsprojekte gelten das jeweilige Angebot und der jeweilige Vertrag.</p>
 <h2>Teil A · Nutzung der Website</h2>
 <p><b>A1. Inhalte.</b> Wir erstellen die Inhalte dieser Website, einschließlich des Blogs, mit Sorgfalt. Sie dienen jedoch nur der allgemeinen Information und sind keine fachliche Beratung für Ihren Einzelfall. Für Vollständigkeit, Richtigkeit und Aktualität übernehmen wir keine Gewähr.</p>
 <p><b>A2. Urheberrecht.</b> Texte, Abbildungen, Logos und Software auf dieser Website sind urheberrechtlich geschützt. Sie dürfen sie für private und nichtkommerzielle Zwecke lesen, ausdrucken und verlinken. Jede andere Nutzung, insbesondere das ganze oder teilweise Kopieren oder Veröffentlichen, bedarf unserer vorherigen schriftlichen Zustimmung, sofern auf einer Seite keine andere Lizenz angegeben ist.</p>
 <p><b>A3. Links.</b> Für die Inhalte verlinkter externer Websites sind wir nicht verantwortlich.</p>
 <p><b>A4. Kontaktformular.</b> Bitte senden Sie über das Kontaktformular keine vertraulichen Informationen und keine Daten Dritter. Missbrauch, etwa Spam oder automatisierte Anfragen, ist nicht gestattet.</p>
 <p><b>A5. Verfügbarkeit und Haftung.</b> Wir bemühen uns um eine ständige Erreichbarkeit der Website, können einen unterbrechungsfreien Betrieb aber nicht garantieren. Unsere Haftung richtet sich nach Ziffer B6.</p>
-<h2>Teil B · Verkaufsbedingungen für DeepQ Manuscript</h2>
-<p><b>B1. Produkt.</b> DeepQ Manuscript ist eine Windows-Software, die Word-Dokumente in LaTeX-Projekte und LaTeX in Word-Dokumente umwandelt. Eine kostenlose Testversion mit 5 Umwandlungen pro Richtung steht auf unserer Website zum Download bereit. Der Lizenzschlüssel schaltet unbegrenzte Umwandlungen frei.</p>
+<h2>Teil B · Verkaufsbedingungen für DeepQ Manuscript und Paper2Talk</h2>
+<p><b>B1. Produkt.</b> DeepQ Manuscript ist eine Windows-Software, die Word-Dokumente in LaTeX-Projekte und LaTeX in Word-Dokumente umwandelt. Eine kostenlose Testversion mit 5 Umwandlungen pro Richtung steht auf unserer Website zum Download bereit. Der Lizenzschlüssel schaltet unbegrenzte Umwandlungen frei.<br><b>Paper2Talk</b> ist eine Software für Windows und Linux, die aus einem wissenschaftlichen Artikel (PDF) ein Video-Gespräch zweier Moderatoren macht. Eine kostenlose Testversion mit 5 Videos steht auf unserer Website zum Download bereit. Der Lizenzschlüssel schaltet unbegrenzt viele Videos frei. Optionale Dienste, die Sie im Programm wählen (etwa ein KI-Anbieter für das Skript oder Online-Stimmen), werden von Dritten zu deren eigenen Bedingungen erbracht und können zusätzliche Kosten verursachen; dafür benötigen Sie ein eigenes Konto bei diesen Anbietern.</p>
 <p><b>B2. Vertragsschluss.</b> Die Darstellung der Software auf unserer Website ist kein verbindliches Angebot. <i>Online:</i> Sie geben den Namen für die Lizenz ein, akzeptieren diese AGB und klicken auf den PayPal-Button. Mit der Bestätigung der Zahlung bei PayPal geben Sie eine verbindliche Bestellung ab; der Vertrag kommt mit Abschluss der Zahlung zustande, und wir bestätigen ihn durch Anzeige des Lizenzschlüssels und Versand per E-Mail. <i>Per E-Mail:</i> Der Vertrag kommt zustande, wenn wir Ihre Bestellung durch Zusendung einer Zahlungsaufforderung und Rechnung annehmen. Vertragssprache ist Deutsch oder Englisch. Wir speichern den Vertragstext; Sie erhalten die Vertragsdaten per E-Mail.</p>
-<p><b>B3. Preis und Zahlung.</b> Eine Lizenz kostet 29,99 € (einmalig). Dies ist der Endpreis. Als Kleinunternehmer gemäß § 19 UStG berechnen wir keine Umsatzsteuer. Zahlung über PayPal oder, bei Bestellung per E-Mail, per Überweisung.</p>
+<p><b>B3. Preis und Zahlung.</b> Eine Lizenz für DeepQ Manuscript oder Paper2Talk kostet jeweils 29,99 € (einmalig). Dies ist der Endpreis. Als Kleinunternehmer gemäß § 19 UStG berechnen wir keine Umsatzsteuer. Zahlung über PayPal oder, bei Bestellung per E-Mail, per Überweisung.</p>
 <p><b>B4. Lieferung.</b> Beim Online-Kauf wird Ihr Lizenzschlüssel unmittelbar nach der Zahlung angezeigt und mit dem Beleg per E-Mail gesendet. Bei Bestellung per E-Mail senden wir den Schlüssel nach Zahlungseingang, in der Regel innerhalb von zwei Werktagen. Das Installationsprogramm ist ein Download; ein physischer Versand erfolgt nicht.</p>
 <p><b>B5. Lizenz.</b> Sie erhalten ein einfaches, nicht übertragbares, zeitlich unbegrenztes Recht zur Nutzung der Software durch eine Person. Sie dürfen den Lizenzschlüssel nicht weiterverkaufen, vermieten oder weitergeben und die Software nicht dekompilieren oder verändern, soweit das Gesetz dies nicht ausdrücklich erlaubt.</p>
-<p><b>B6. Gewährleistung und Haftung.</b> Es gelten die gesetzlichen Gewährleistungsrechte. Wir haften unbeschränkt bei Vorsatz und grober Fahrlässigkeit sowie bei Verletzung von Leben, Körper oder Gesundheit. Bei leichter Fahrlässigkeit haften wir nur bei Verletzung wesentlicher Vertragspflichten, begrenzt auf den vertragstypischen, vorhersehbaren Schaden. Die Haftung nach dem Produkthaftungsgesetz bleibt unberührt. Bitte sichern Sie Ihre Dokumente und prüfen Sie jedes umgewandelte Dokument.</p>
+<p><b>B6. Gewährleistung und Haftung.</b> Es gelten die gesetzlichen Gewährleistungsrechte. Wir haften unbeschränkt bei Vorsatz und grober Fahrlässigkeit sowie bei Verletzung von Leben, Körper oder Gesundheit. Bei leichter Fahrlässigkeit haften wir nur bei Verletzung wesentlicher Vertragspflichten, begrenzt auf den vertragstypischen, vorhersehbaren Schaden. Die Haftung nach dem Produkthaftungsgesetz bleibt unberührt. Bitte sichern Sie Ihre Dokumente, prüfen Sie jedes umgewandelte Dokument und jedes erzeugte Video, bevor Sie es veröffentlichen.</p>
 <p><b>B7. Schlussbestimmungen.</b> Es gilt deutsches Recht. Sind Sie Verbraucher, entzieht Ihnen diese Rechtswahl nicht den Schutz der zwingenden Vorschriften des Staates, in dem Sie Ihren gewöhnlichen Aufenthalt haben. Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
 <h2 id="widerruf">Widerrufsbelehrung</h2>
 <p><b>Widerrufsrecht.</b> Wenn Sie Verbraucher sind, haben Sie das Recht, binnen vierzehn Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen. Die Widerrufsfrist beträgt vierzehn Tage ab dem Tag des Vertragsschlusses. Um Ihr Widerrufsrecht auszuüben, müssen Sie uns ({OWNER}, Deutschland, E-Mail {MAIL}) mittels einer eindeutigen Erklärung (z. B. per E-Mail) über Ihren Entschluss informieren. Sie können dafür das unten stehende Muster-Widerrufsformular verwenden, das jedoch nicht vorgeschrieben ist. Zur Wahrung der Frist reicht es aus, dass Sie die Mitteilung vor Ablauf der Frist absenden.</p>
@@ -253,7 +255,7 @@ Signature (only if this form is sent on paper): ________ · Date: ________</p>
 <p class="box">{WITHDRAW_STATEMENT[1]}</p>
 <p><b>Muster-Widerrufsformular</b> (füllen Sie es nur aus und senden Sie es zurück, wenn Sie den Vertrag widerrufen wollen):<br>
 An: {OWNER}, Deutschland, deepqscience@gmail.com<br>
-Hiermit widerrufe(n) ich/wir den von mir/uns abgeschlossenen Vertrag über die Bereitstellung der folgenden digitalen Inhalte: Lizenz DeepQ Manuscript<br>
+Hiermit widerrufe(n) ich/wir den von mir/uns abgeschlossenen Vertrag über die Bereitstellung der folgenden digitalen Inhalte: Lizenz für DeepQ Manuscript / Paper2Talk (Unzutreffendes streichen)<br>
 Bestellt am: ________ · Name des/der Verbraucher(s): ________ · Anschrift des/der Verbraucher(s): ________<br>
 Unterschrift (nur bei Mitteilung auf Papier): ________ · Datum: ________</p>
 <p class="note">Stand: {UPDATED[1]}</p>
@@ -268,6 +270,7 @@ NOTFOUND = f"""
   <a class="btn primary" href="/">{bi('Go to the homepage', 'Zur Startseite')}</a>
   <a class="btn" href="/blog/">Blog</a>
   <a class="btn" href="/manuscript">DeepQ Manuscript</a>
+  <a class="btn" href="/paper2talk">Paper2Talk</a>
   <a class="btn" href="/#kontakt">{bi('Contact', 'Kontakt')}</a>
 </p>
 """
@@ -278,7 +281,7 @@ if __name__ == '__main__':
     (SITE / 'impressum.html').write_text(page('impressum', 'Legal notice',
         'Legal notice (Impressum) of Deep Quantum Science Consulting, Dr. Maseim Bassis Kenmoe, Regensburg.', IMPRESSUM), encoding='utf-8')
     (SITE / 'terms.html').write_text(page('terms', 'Terms and conditions',
-        'Terms of use of the website and terms of sale for DeepQ Manuscript licences, with withdrawal information.', TERMS), encoding='utf-8')
+        'Terms of use of the website and terms of sale for DeepQ Manuscript and Paper2Talk licences, with withdrawal information.', TERMS), encoding='utf-8')
     (SITE / '404.html').write_text(page('404', 'Page not found',
         'This page does not exist on deep-quantum-science.com.', NOTFOUND, robots='noindex'), encoding='utf-8')
     print('legal pages and 404 written')
