@@ -1,0 +1,13 @@
+/* Deep Quantum Science, sober pass shared by every page (loaded after each page's own styles).
+   Flat colour instead of gradients, glows and grid paper; the content carries the page. */
+.mint{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--mint)}
+.btn-primary,.links a.links-contact{background:var(--btn-a);box-shadow:none}
+.btn-primary:hover{background:var(--btn-mid);box-shadow:none;transform:none}
+.btn-primary:active{transform:scale(.98)}
+.grid-bg{background-image:none}
+.hero,.p-hero{background:var(--night)}
+.contact{background:var(--night);border-top:1px solid var(--rule)}
+.offer,.price-card{background:var(--panel);border-color:var(--rule)}
+.portrait{background:var(--panel)}
+.tool-feature{background:var(--panel)}
+.dir .badge2,.dir.w .badge2,.dir.t .badge2{background:none;color:var(--mint);padding:0;border-radius:0}
