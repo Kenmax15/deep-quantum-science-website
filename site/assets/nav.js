@@ -143,7 +143,7 @@
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var SEL = ['main section h2', '.sec-head', '.label + h2', '.prodcard', '.axis-row', '.svc4 > article', '.roadmap li',
     '.ins', '.works tbody tr', '.duo > *', '.lab', '.bench', '.pub', '.tool', '.offer', '.post', '.prose > *',
-    '.steps > li', '.faq details', '.cols > *', '.grid > article', 'main figure'].join(',');
+    '.steps > li', '.faq details', 'a.card', 'article.card', '.cols > *', '.grid > article', 'main figure'].join(',');
   var vh = window.innerHeight;
   var items = Array.prototype.filter.call(document.querySelectorAll(SEL), function (el) {
     return !el.closest('.hero, .p-head, .nav, footer, .prod-rail') && el.getBoundingClientRect().top > vh * 0.92;
