@@ -535,7 +535,7 @@ p,li,figcaption{text-wrap:pretty}
 .rv.rv-in{opacity:1;transform:none}
 }
 .nav{position:sticky}
-.nav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;pointer-events:none;
+.nav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:5px;pointer-events:none;
 background:linear-gradient(90deg,var(--flag-1,var(--teal)) 0 33.34%,var(--flag-2,var(--text)) 33.34% 66.67%,var(--flag-3,var(--mint)) 66.67%);
 transform-origin:left center}
 @media (prefers-reduced-motion:no-preference){.nav::after{animation:dqs-draw 1400ms cubic-bezier(.65,0,.35,1) 150ms both}}
