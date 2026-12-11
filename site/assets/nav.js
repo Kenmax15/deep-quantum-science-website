@@ -136,3 +136,26 @@
   window.addEventListener('resize', function () { if (mq.matches) place(target || rest()); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (mq.matches) place(rest()); });
 })();
+
+/* Scroll reveal: blocks below the fold rise into place as they enter the screen, siblings one after another.
+   Content already on screen is never hidden; nothing happens with reduced motion or without IntersectionObserver. */
+(function () {
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SEL = ['main section h2', '.sec-head', '.label + h2', '.prodcard', '.axis-row', '.svc4 > article', '.roadmap li',
+    '.ins', '.works tbody tr', '.duo > *', '.lab', '.bench', '.pub', '.tool', '.offer', '.post', '.prose > *',
+    '.steps > li', '.faq details', '.cols > *', '.grid > article', 'main figure'].join(',');
+  var vh = window.innerHeight;
+  var items = Array.prototype.filter.call(document.querySelectorAll(SEL), function (el) {
+    return !el.closest('.hero, .p-head, .nav, footer, .prod-rail') && el.getBoundingClientRect().top > vh * 0.92;
+  });
+  items.forEach(function (el) {
+    var i = 0, s = el.previousElementSibling;
+    while (s && i < 5) { if (items.indexOf(s) >= 0) i++; s = s.previousElementSibling; }
+    el.style.setProperty('--rv-delay', (i * 70) + 'ms');
+    el.classList.add('rv');
+  });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('rv-in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  items.forEach(function (el) { io.observe(el); });
+})();

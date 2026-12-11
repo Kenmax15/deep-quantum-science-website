@@ -165,3 +165,35 @@ main:focus{outline:none}
 /* polish: no lone word on the last line of a paragraph; placeholders readable in both themes */
 p,li,figcaption{text-wrap:pretty}
 ::placeholder{color:var(--muted);opacity:1}
+
+/* ===== Motion (dec. 2026): page heads rise in, blocks reveal on scroll, cards answer the pointer ===== */
+@keyframes dqs-rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes dqs-draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:no-preference){
+  .p-head .label,.p-head h1,.p-head .lead,.hero .label,.hero h1,.hero .lead,.hero .actions,.hero .cta{animation:dqs-rise 900ms cubic-bezier(.22,1,.36,1) both}
+  .p-head h1,.hero h1{animation-delay:90ms}
+  .p-head .lead,.hero .lead{animation-delay:200ms}
+  .hero .actions,.hero .cta{animation-delay:320ms}
+  .rv{opacity:0;transform:translateY(26px);transition:opacity 800ms cubic-bezier(.22,1,.36,1) var(--rv-delay,0ms),transform 800ms cubic-bezier(.22,1,.36,1) var(--rv-delay,0ms)}
+  .rv.rv-in{opacity:1;transform:none}
+}
+/* the flag line under the menu draws itself once */
+.nav{position:sticky}
+.nav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;pointer-events:none;
+  background:linear-gradient(90deg,var(--flag-1,var(--teal)) 0 33.34%,var(--flag-2,var(--text)) 33.34% 66.67%,var(--flag-3,var(--mint)) 66.67%);
+  transform-origin:left center}
+@media (prefers-reduced-motion:no-preference){.nav::after{animation:dqs-draw 1400ms cubic-bezier(.65,0,.35,1) 150ms both}}
+/* cards and list items answer the pointer */
+@media (hover:hover) and (pointer:fine){
+  .prodcard,.ins,.svc4 > article,.offer,.tool{transition:transform 260ms cubic-bezier(.22,1,.36,1),border-color 260ms ease,opacity 800ms cubic-bezier(.22,1,.36,1) var(--rv-delay,0ms)}
+  .prodcard:hover,.offer:hover,.tool:hover{transform:translateY(-4px);border-color:var(--mint)}
+  .ins:hover,.svc4 > article:hover{transform:translateY(-4px)}
+  .axis-row h2,.axis-row h3{transition:color 220ms ease}
+  .axis-row:hover h2,.axis-row:hover h3{color:var(--mint)}
+}
+/* the wave also runs behind the head of the inner pages */
+.p-head{position:relative;overflow:hidden}
+.p-head > .wrap{position:relative;z-index:1}
+.p-head canvas#wave{position:absolute;top:0;right:0;width:56%;height:100%;pointer-events:none;opacity:.85;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);mask-image:linear-gradient(90deg,transparent,#000 45%)}
+@media (max-width:860px){.p-head canvas#wave{display:none}}
