@@ -80,7 +80,7 @@
     '.nav .links.has-glide{position:relative}' +
     '.nav .links .nav-lean{display:inline-block;transition:transform 220ms cubic-bezier(.16,1,.3,1)}' +
     '.nav .links .nav-glide{display:none}' +
-    '.nav .links.has-glide .nav-glide{display:block;position:absolute;left:0;bottom:-6px;height:2px;width:0;border-radius:2px;background:var(--mint);opacity:0;pointer-events:none;' +
+    '.nav .links.has-glide .nav-glide{display:block;position:absolute;left:0;bottom:-11px;height:4px;width:0;border-radius:2px;background:var(--mint);box-shadow:none;opacity:0;pointer-events:none;' +
       'transition:transform 320ms cubic-bezier(.16,1,.3,1),width 320ms cubic-bezier(.16,1,.3,1),opacity 180ms ease}' +
     '.nav .links.has-glide > a.active::after,.nav .links.has-glide > a[aria-current]::after{opacity:0}' +
     '.nav .links.has-glide > a{transition:color 180ms ease}';
@@ -99,8 +99,8 @@
   function place(a) {
     if (!a) { line.style.opacity = '0'; return; }
     var b = box.getBoundingClientRect(), r = a.getBoundingClientRect();
-    line.style.width = r.width + 'px';
-    line.style.transform = 'translateX(' + (r.left - b.left) + 'px)';
+    line.style.width = (r.width + 20) + 'px';
+    line.style.transform = 'translateX(' + (r.left - b.left - 10) + 'px)';
     line.style.opacity = '1';
   }
   function frame() {
@@ -158,4 +158,33 @@
     entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('rv-in'); io.unobserve(e.target); } });
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
   items.forEach(function (el) { io.observe(el); });
+})();
+
+/* Figures count up and line icons draw themselves the first time they come into view. */
+(function () {
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var figs = document.querySelectorAll('.fact b');
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return; io.unobserve(e.target);
+      var el = e.target, end = parseInt(el.textContent, 10); if (!(end > 0)) return;
+      var t0 = performance.now(), dur = 1400;
+      (function tick(now) {
+        var k = Math.min(1, (now - t0) / dur), v = Math.round(end * (1 - Math.pow(1 - k, 4)));
+        el.textContent = String(v); if (k < 1) requestAnimationFrame(tick);
+      })(t0);
+    });
+  }, { threshold: 0.6 });
+  Array.prototype.forEach.call(figs, function (f) { io.observe(f); });
+  var icons = document.querySelectorAll('.strip svg');
+  Array.prototype.forEach.call(icons, function (svg, i) {
+    svg.querySelectorAll('path,ellipse,circle').forEach(function (n) {
+      var L = 0; try { L = n.getTotalLength(); } catch (e) {}
+      if (L) { n.style.strokeDasharray = L; n.style.strokeDashoffset = L; n.style.transition = 'stroke-dashoffset 1300ms cubic-bezier(.65,0,.35,1) ' + (250 + i * 160) + 'ms'; }
+    });
+  });
+  var io2 = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { io2.unobserve(e.target); e.target.querySelectorAll('path,ellipse,circle').forEach(function (n) { n.style.strokeDashoffset = '0'; }); } });
+  }, { threshold: 0.5 });
+  Array.prototype.forEach.call(icons, function (svg) { io2.observe(svg); });
 })();
