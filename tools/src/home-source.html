@@ -855,7 +855,7 @@ footer .wrap{padding-block:36px;display:flex;flex-wrap:wrap;align-items:center;j
   const mqLight=matchMedia('(prefers-color-scheme: light)');
   let savedTheme=null;try{savedTheme=localStorage.getItem('dqs-theme')}catch(e){}
   if(savedTheme==='light'||savedTheme==='dark')root.dataset.theme=savedTheme;
-  const effTheme=()=>root.dataset.theme==='light'||root.dataset.theme==='dark'?root.dataset.theme:(mqLight.matches?'light':'dark');
+  const effTheme=()=>root.dataset.theme==='light'||root.dataset.theme==='dark'?root.dataset.theme:'light';
   function syncTheme(){root.dataset.eff=effTheme();if(window.__dqsWaveColors)window.__dqsWaveColors()}
   syncTheme();
   mqLight.addEventListener?mqLight.addEventListener('change',syncTheme):mqLight.addListener(syncTheme);

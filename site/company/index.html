@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="/assets/katex/katex.min.css">
 <link rel="preload" href="/assets/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/alegreya.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/base.css?v=b2215a7a29">
+<link rel="stylesheet" href="/assets/base.css?v=35727f659d">
 
 <link rel="canonical" href="https://deep-quantum-science.com/company/">
 <meta property="og:type" content="website">
@@ -142,7 +142,7 @@
   const mqLight=matchMedia('(prefers-color-scheme: light)');
   let savedTheme=null;try{savedTheme=localStorage.getItem('dqs-theme')}catch(e){}
   if(savedTheme==='light'||savedTheme==='dark')root.dataset.theme=savedTheme;
-  const effTheme=()=>root.dataset.theme==='light'||root.dataset.theme==='dark'?root.dataset.theme:(mqLight.matches?'light':'dark');
+  const effTheme=()=>root.dataset.theme==='light'||root.dataset.theme==='dark'?root.dataset.theme:'light';
   function syncTheme(){root.dataset.eff=effTheme();if(window.__dqsWaveColors)window.__dqsWaveColors()}
   syncTheme();
   mqLight.addEventListener?mqLight.addEventListener('change',syncTheme):mqLight.addListener(syncTheme);

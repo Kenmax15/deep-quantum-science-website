@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="/assets/katex/katex.min.css">
 <link rel="preload" href="/assets/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/alegreya.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/base.css?v=b2215a7a29">
+<link rel="stylesheet" href="/assets/base.css?v=35727f659d">
 
 <link rel="canonical" href="https://deep-quantum-science.com/">
 <meta property="og:type" content="website">
@@ -90,6 +90,7 @@
   </div>
 </header>
 <main id="main">
+<section class="strip" aria-label="Our strengths"><div class="wrap"><ul><li><a href="/technologies/#verified"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4l13 5v10c0 9-6 15-13 17C13 34 7 28 7 19V9z"/><path d="M14 20l4.5 4.5L27 16"/></svg><b><span class="en">Verified computing</span><span class="de">Verifizierbares Rechnen</span></b><span class="d"><span class="en">Calculations you can check and reproduce.</span><span class="de">Berechnungen, die man prüfen und wiederholen kann.</span></span></a></li><li><a href="/technologies/#compiler"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 11l-9 9 9 9M26 11l9 9-9 9M23 7l-6 26"/></svg><b><span class="en">Physics compiler</span><span class="de">Physik-Compiler</span></b><span class="d"><span class="en">From equations to symbolic and numerical code.</span><span class="de">Von Gleichungen zu symbolischem und numerischem Code.</span></span></a></li><li><a href="/technologies/#quantum-control"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><ellipse cx="20" cy="20" rx="16" ry="6.5"/><ellipse cx="20" cy="20" rx="16" ry="6.5" transform="rotate(60 20 20)"/><ellipse cx="20" cy="20" rx="16" ry="6.5" transform="rotate(120 20 20)"/><circle cx="20" cy="20" r="2.2" fill="currentColor"/></svg><b><span class="en">Quantum technologies</span><span class="de">Quantentechnologien</span></b><span class="d"><span class="en">Simulation, control and sensing of quantum systems.</span><span class="de">Simulation, Steuerung und Sensorik von Quantensystemen.</span></span></a></li><li><a href="/services/"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 5h8M17 5v11L7 32a2 2 0 0 0 2 3h22a2 2 0 0 0 2-3L23 16V5"/><path d="M11 26h18"/></svg><b><span class="en">Research services</span><span class="de">Forschungsdienstleistungen</span></b><span class="d"><span class="en">Theory, numerics and scientific writing for your projects.</span><span class="de">Theorie, Numerik und wissenschaftliches Schreiben für Ihre Projekte.</span></span></a></li></ul></div></section>
 <section class="block" id="technologies">
   <div class="wrap">
     <div class="sec-head"><h2><span class="en">Our Technologies</span><span class="de">Unsere Technologien</span></h2>
@@ -265,7 +266,7 @@ var q=new URLSearchParams(location.search).get('topic'); if(q){var r=document.qu
   const mqLight=matchMedia('(prefers-color-scheme: light)');
   let savedTheme=null;try{savedTheme=localStorage.getItem('dqs-theme')}catch(e){}
   if(savedTheme==='light'||savedTheme==='dark')root.dataset.theme=savedTheme;
-  const effTheme=()=>root.dataset.theme==='light'||root.dataset.theme==='dark'?root.dataset.theme:(mqLight.matches?'light':'dark');
+  const effTheme=()=>root.dataset.theme==='light'||root.dataset.theme==='dark'?root.dataset.theme:'light';
   function syncTheme(){root.dataset.eff=effTheme();if(window.__dqsWaveColors)window.__dqsWaveColors()}
   syncTheme();
   mqLight.addEventListener?mqLight.addEventListener('change',syncTheme):mqLight.addListener(syncTheme);

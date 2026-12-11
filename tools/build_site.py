@@ -343,6 +343,25 @@ def contact_section():
 
 
 # ================================================================ pages
+STRIP = [
+    ('verified', '/technologies/#verified', 'Verified computing', 'Verifizierbares Rechnen',
+     'Calculations you can check and reproduce.', 'Berechnungen, die man prüfen und wiederholen kann.'),
+    ('compiler', '/technologies/#compiler', 'Physics compiler', 'Physik-Compiler',
+     'From equations to symbolic and numerical code.', 'Von Gleichungen zu symbolischem und numerischem Code.'),
+    ('quantum', '/technologies/#quantum-control', 'Quantum technologies', 'Quantentechnologien',
+     'Simulation, control and sensing of quantum systems.', 'Simulation, Steuerung und Sensorik von Quantensystemen.'),
+    ('research', '/services/', 'Research services', 'Forschungsdienstleistungen',
+     'Theory, numerics and scientific writing for your projects.', 'Theorie, Numerik und wissenschaftliches Schreiben für Ihre Projekte.'),
+]
+ICONS = {'verified': '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4l13 5v10c0 9-6 15-13 17C13 34 7 28 7 19V9z"/><path d="M14 20l4.5 4.5L27 16"/></svg>', 'compiler': '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 11l-9 9 9 9M26 11l9 9-9 9M23 7l-6 26"/></svg>', 'quantum': '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><ellipse cx="20" cy="20" rx="16" ry="6.5"/><ellipse cx="20" cy="20" rx="16" ry="6.5" transform="rotate(60 20 20)"/><ellipse cx="20" cy="20" rx="16" ry="6.5" transform="rotate(120 20 20)"/><circle cx="20" cy="20" r="2.2" fill="currentColor"/></svg>', 'research': '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 5h8M17 5v11L7 32a2 2 0 0 0 2 3h22a2 2 0 0 0 2-3L23 16V5"/><path d="M11 26h18"/></svg>'}
+
+
+def strip():
+    items = ''.join(f'<li><a href="{href}">{ICONS[icon]}<b>{t(en, de)}</b><span class="d">{t(den, dde)}</span></a></li>'
+                    for icon, href, en, de, den, dde in STRIP)
+    return f'<section class="strip" aria-label="{"Our strengths"}"><div class="wrap"><ul>{items}</ul></div></section>'
+
+
 def home():
     hero = f'''<header class="hero" id="top">
   <canvas id="wave" aria-hidden="true"></canvas>
@@ -367,6 +386,7 @@ def home():
     av, fu = product_cards()
     body = hero + f'''
 <main>
+{strip()}
 <section class="block" id="technologies">
   <div class="wrap">
     <div class="sec-head"><h2>{t('Our Technologies', 'Unsere Technologien')}</h2>
