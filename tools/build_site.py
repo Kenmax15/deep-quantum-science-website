@@ -110,7 +110,7 @@ def head(path, title, desc):
     h = re.sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{desc}">', h, count=1)
     h = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{url}">', h, count=1)
     h = re.sub(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{url}">', h, count=1)
-    h = h.replace('sober.css?v=6', 'sober.css?v=6">\n<link rel="stylesheet" href="/assets/site.css?v=12')
+    h = h.replace('sober.css?v=6', 'sober.css?v=6">\n<link rel="stylesheet" href="/assets/site.css?v=13')
     return absolutize(h)
 
 
@@ -146,8 +146,43 @@ def shared_css(html):
     return head.replace(marker, link, 1) + rest
 
 
+TEXT_SKIP = ('script', 'style', 'pre', 'code', 'textarea')
+
+
+def _text_pass(body):
+    """Typography in visible text only: no middle-dot meta strings, typographic apostrophes."""
+    parts = re.split(r'(<[^>]+>)', body)
+    skip = 0
+    for i, part in enumerate(parts):
+        if part.startswith('<'):
+            m = re.match(r'<(/?)([a-zA-Z0-9]+)', part)
+            if m and m.group(2).lower() in TEXT_SKIP:
+                skip += -1 if m.group(1) else (0 if part.endswith('/>') else 1)
+            continue
+        if skip or not part.strip():
+            continue
+        part = re.sub(r'\s*(?:&nbsp;)?\u00b7(?:&nbsp;)?\s*', ', ', part)
+        part = re.sub(r"(?<=\w)'(?=\w)", '\u2019', part)
+        parts[i] = part
+    return ''.join(parts)
+
+
+def unslop(html):
+    """Hallmark/Unslop pass, idempotent: no eyebrow labels (except the one in the home hero), no repeated
+    kicker on the technology areas, no italic word in a heading, no signature line under the logo."""
+    html = re.sub(r'<p class="label">.*?</p>\s*', '', html, flags=re.S)
+    html = re.sub(r'<p class="axis-kind">.*?</p>\s*', '', html, flags=re.S)
+    html = re.sub(r'<em class="mint">(.*?)</em>', r'<span class="mint">\1</span>', html, flags=re.S)
+    html = re.sub(r'(<a[^>]*class="brand"[^>]*>.*?)<small>.*?</small>', r'\1', html, count=1, flags=re.S)
+    b = html.find('<body')
+    if b > 0:
+        html = html[:b] + _text_pass(html[b:])
+    return html
+
+
 def harden(html):
     """Shared stylesheet, skip link right after <body> and the target id on <main> (WCAG 2.4.1). Idempotent."""
+    html = unslop(html)
     html = shared_css(html)
     if 'class="skip"' not in html:
         html = html.replace('<body>', '<body>\n' + SKIP_LINK, 1)
@@ -367,10 +402,10 @@ def home():
   <canvas id="wave" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="hero-copy">
-      <p class="label">{t('Research-driven Deep Tech · Germany', 'Forschungsgetriebene Deep Tech · Deutschland')}</p>
+      <p class="label hero-label">{t('Research-driven deep tech from Germany', 'Forschungsgetriebene Deep Tech aus Deutschland')}</p>
       <h1>{t('From Fundamental Physics to <em class="mint">Advanced Technology.</em>', 'Von der Grundlagenphysik zur <em class="mint">Spitzentechnologie.</em>')}</h1>
-      <p class="lead">{t('Building the next generation of scientific computing, verified mathematical systems and quantum technologies.',
-                          'Wir entwickeln die nächste Generation wissenschaftlicher Rechenverfahren, überprüfbarer mathematischer Systeme und Quantentechnologien.')}</p>
+      <p class="lead">{t('Scientific computing, verified mathematics and quantum technologies, built on our own research.',
+                          'Wissenschaftliches Rechnen, verifizierte Mathematik und Quantentechnologien, gebaut auf eigener Forschung.')}</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="/technologies/">{t('Explore our technologies', 'Unsere Technologien entdecken')}<span class="arr" aria-hidden="true">→</span></a>
         <a class="btn btn-ghost" href="/company/#partnerships">{t('Partner with us', 'Mit uns zusammenarbeiten')}</a>

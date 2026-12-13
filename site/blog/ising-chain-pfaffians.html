@@ -456,7 +456,7 @@ footer .wrap{padding-block:36px;display:flex;flex-wrap:wrap;align-items:center;j
 <script src="/assets/consent.js" defer></script>
 <script src="/assets/nav.js?v=5" defer></script>
 <link rel="stylesheet" href="/assets/sober.css?v=6">
-<link rel="stylesheet" href="/assets/site.css?v=12">
+<link rel="stylesheet" href="/assets/site.css?v=13">
 </head>
 <body>
 <a class="skip" href="#main"><span class="en">Skip to content</span><span class="de">Zum Inhalt springen</span></a>
@@ -464,7 +464,7 @@ footer .wrap{padding-block:36px;display:flex;flex-wrap:wrap;align-items:center;j
   <div class="wrap">
     <a class="brand" href="../" aria-label="Deep Quantum Science">
       <img src="../assets/logo-nav.webp" alt="" width="34" height="37">
-      <span>Deep Quantum Science<small><span class="en">Research · Technology · Innovation</span><span class="de">Forschung · Technologie · Innovation</span></small></span>
+      <span>Deep Quantum Science</span>
     </a>
     <div class="links" id="nav-links">
       <a href="/technologies/"><span class="en">Technologies</span><span class="de">Technologien</span></a>
@@ -495,11 +495,11 @@ footer .wrap{padding-block:36px;display:flex;flex-wrap:wrap;align-items:center;j
 </nav>
 <main id="main" id="top">
 <article class="wrap"><div class="article">
-  <p class="meta"><span class="tag">Research explained</span> · <time datetime="2026-11-06">6 November 2026</time> · Deep Quantum Science</p>
+  <p class="meta"><span class="tag">Research explained</span>, <time datetime="2026-11-06">6 November 2026</time>, Deep Quantum Science</p>
   <h1>Everything from pairs: the quantum Ising chain in the Dirac basis</h1>
   <p class="lead">Appendix C of our paper: in the Dirac basis, every amplitude of the Ising ground state is a Pfaffian of one pair matrix, which obeys a single matrix Riccati equation.</p>
   <p class="lang-note de">Dieser Artikel ist auf Englisch verfügbar.</p>
-  <a class="watch" href="https://youtu.be/48I68It2FNc" target="_blank" rel="noopener"><img fetchpriority="high" width="1280" height="720" src="img/ising-hero.webp" alt=""><div><b>Watch: Everything from pairs (3:39)</b><span>YouTube · Research explained ↗</span></div></a>
+  <a class="watch" href="https://youtu.be/48I68It2FNc" target="_blank" rel="noopener"><img fetchpriority="high" width="1280" height="720" src="img/ising-hero.webp" alt=""><div><b>Watch: Everything from pairs (3:39)</b><span>YouTube, Research explained ↗</span></div></a>
   
 <p>The quantum Ising chain in a transverse field is one of the classic exactly solvable models of physics. Its solution is textbook material. Appendix C of our paper does not provide a new solution; it shows how the known solution emerges directly from the Schrödinger equation written in the Dirac basis, with no Jordan–Wigner transformation. Every claim below was checked numerically on chains of 6 and 8 spins.</p>
 <h2>The model</h2>
@@ -519,7 +519,7 @@ footer .wrap{padding-block:36px;display:flex;flex-wrap:wrap;align-items:center;j
 <figure><img loading="lazy" decoding="async" width="1280" height="720" src="img/ising-pfaffian.webp" alt="The three pairings of four spins and the Pfaffian formula"><figcaption>Three pairings, alternating signs: a Pfaffian.</figcaption></figure>
 <h2>One matrix equation</h2>
 <p>Inserting the Pfaffian form into the Schrödinger equation, the four-spin terms cancel. What remains is a single equation for the K×K matrix P, an algebraic matrix Riccati equation:</p>
-<div class="eq">A + BP + PB + PAP = 0,&nbsp;&nbsp; B = T − c·1,&nbsp;&nbsp; c = 4h/J</div>
+<div class="eq">A + BP + PB + PAP = 0,&nbsp;&nbsp; B = T − c, 1,&nbsp;&nbsp; c = 4h/J</div>
 <p>where T and A are the symmetric and antisymmetric nearest-neighbour matrices. The exact pair matrix satisfies it to 10<sup>−15</sup>. No ansatz has been added: the equation follows from the Dirac-basis Schrödinger equation alone.</p>
 <h2>Linearise and solve</h2>
 <p>A Riccati equation becomes linear in a matrix twice as large, M = ((−B, −A), (A, B)). Its eigenvectors give P = YX<sup>−1</sup>, and its eigenvalues μ<sub>k</sub> give the energy, E = (J/8) Σ<sub>k</sub> μ<sub>k</sub> (summed over the K negative eigenvalues). For 8 spins this gives −2.777054 J, identical to exact diagonalisation. In the bulk the eigenvalues follow the textbook Ising dispersion μ<sub>k</sub><sup>2</sup> = c<sup>2</sup> + 4 − 4c cos k, with momenta fixed by the chain ends through sin((K+1)k) = λ sin(Kk).</p>
@@ -536,7 +536,7 @@ footer .wrap{padding-block:36px;display:flex;flex-wrap:wrap;align-items:center;j
   <div class="wrap foot">
     <div class="foot-brand">
       <b>Deep Quantum Science</b>
-      <span><span class="en">Regensburg · Germany</span><span class="de">Regensburg · Deutschland</span></span>
+      <span><span class="en">Regensburg, Germany</span><span class="de">Regensburg, Deutschland</span></span>
       <span>© <span id="year">2026</span> Deep Quantum Science</span>
       <span class="motto">The future is you!</span>
     </div>

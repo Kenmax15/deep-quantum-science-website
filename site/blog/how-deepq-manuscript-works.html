@@ -456,7 +456,7 @@ footer .wrap{padding-block:36px;display:flex;flex-wrap:wrap;align-items:center;j
 <script src="/assets/consent.js" defer></script>
 <script src="/assets/nav.js?v=5" defer></script>
 <link rel="stylesheet" href="/assets/sober.css?v=6">
-<link rel="stylesheet" href="/assets/site.css?v=12">
+<link rel="stylesheet" href="/assets/site.css?v=13">
 </head>
 <body>
 <a class="skip" href="#main"><span class="en">Skip to content</span><span class="de">Zum Inhalt springen</span></a>
@@ -464,7 +464,7 @@ footer .wrap{padding-block:36px;display:flex;flex-wrap:wrap;align-items:center;j
   <div class="wrap">
     <a class="brand" href="../" aria-label="Deep Quantum Science">
       <img src="../assets/logo-nav.webp" alt="" width="34" height="37">
-      <span>Deep Quantum Science<small><span class="en">Research · Technology · Innovation</span><span class="de">Forschung · Technologie · Innovation</span></small></span>
+      <span>Deep Quantum Science</span>
     </a>
     <div class="links" id="nav-links">
       <a href="/technologies/"><span class="en">Technologies</span><span class="de">Technologien</span></a>
@@ -495,11 +495,11 @@ footer .wrap{padding-block:36px;display:flex;flex-wrap:wrap;align-items:center;j
 </nav>
 <main id="main" id="top">
 <article class="wrap"><div class="article">
-  <p class="meta"><span class="tag">Software · Open design</span> · <time datetime="2026-11-04">4 November 2026</time> · Deep Quantum Science</p>
+  <p class="meta"><span class="tag">Software, Open design</span>, <time datetime="2026-11-04">4 November 2026</time>, Deep Quantum Science</p>
   <h1>How to build a Word ⇄ LaTeX converter: the design of DeepQ Manuscript</h1>
   <p class="lead">The architecture and the algorithms behind DeepQ Manuscript, explained step by step with figures and pseudocode. Free to read, reuse and build upon.</p>
   <p class="lang-note de">Dieser Artikel ist auf Englisch verfügbar.</p>
-  <a class="watch" href="../manuscript"><img fetchpriority="high" width="1400" height="2036" srcset="../assets/manuscript-app-800.webp 800w, ../assets/manuscript-app.webp 1400w" sizes="(max-width: 860px) 92vw, 560px" src="../assets/manuscript-app.webp" alt=""><div><b>DeepQ Manuscript: free trial, 5 conversions each way</b><span>Windows 10/11 · runs locally</span></div></a>
+  <a class="watch" href="../manuscript"><img fetchpriority="high" width="1400" height="2036" srcset="../assets/manuscript-app-800.webp 800w, ../assets/manuscript-app.webp 1400w" sizes="(max-width: 860px) 92vw, 560px" src="../assets/manuscript-app.webp" alt=""><div><b>DeepQ Manuscript: free trial, 5 conversions each way</b><span>Windows 10/11, runs locally</span></div></a>
   
 <p>Scientists write in two worlds. Many collaborators, journals and funding agencies expect Word; most physicists and mathematicians write in LaTeX. Moving a manuscript between the two by hand means retyping equations, renumbering references and rebuilding the bibliography. DeepQ Manuscript automates this, in both directions. In this article we describe how it is built, so that anyone can understand, reproduce or improve the approach. We show the architecture and the algorithms; we do not publish source code.</p>
 
@@ -515,7 +515,7 @@ footer .wrap{padding-block:36px;display:flex;flex-wrap:wrap;align-items:center;j
 </table>
 <p>A good converter must therefore understand the document, not just copy text. Our design rests on four principles:</p>
 <ol>
-<li><b>Local first.</b> Manuscripts are confidential before publication. Everything runs on the user's computer; no cloud.</li>
+<li><b>Local first.</b> Manuscripts are confidential before publication. Everything runs on the user’s computer; no cloud.</li>
 <li><b>Parse, never execute.</b> A LaTeX file is a program. We read it as data and never run it during conversion.</li>
 <li><b>One neutral representation.</b> Both directions go through the same document tree, so every improvement helps both ways.</li>
 <li><b>Honest output.</b> When something cannot be converted safely, keep it visible and report it, rather than silently dropping it.</li>
@@ -524,7 +524,7 @@ footer .wrap{padding-block:36px;display:flex;flex-wrap:wrap;align-items:center;j
 <h2>2. The pipeline</h2>
 <figure><img loading="lazy" decoding="async" width="1540" height="792" src="img/dq-pipeline.webp" alt="Pipeline: input, safety gate, pre-processing, document tree, semantic passes, writer, post-processing, check and report"><figcaption>Figure 1. Every conversion follows the same eight stages.</figcaption></figure>
 <p>The central object is a <b>document tree</b> (an abstract syntax tree, AST): headings, paragraphs, equations, figures, tables, citations and links as typed nodes. We use the open-source universal document converter Pandoc to read a source into this tree and to write the tree into the target format. Our own work lives around it: preparing the input so that nothing is lost on the way in, enriching the tree with semantics, and repairing the output so that it behaves like a document written by hand.</p>
-<p class="algo-title">Algorithm 1 · Conversion</p>
+<p class="algo-title">Algorithm 1, Conversion</p>
 <pre class="algo"><b>input</b>  source file S, options O
 <b>output</b> converted document T, report R
 
@@ -544,7 +544,7 @@ R ← quality checks (+ optional PDF build)
 
 <h2>3. The safety gate</h2>
 <p>Word files and LaTeX projects arrive as ZIP archives, and ZIP archives can be hostile: a tiny file that expands to gigabytes, or entries that try to write outside the working folder.</p>
-<p class="algo-title">Algorithm 2 · Safe archive</p>
+<p class="algo-title">Algorithm 2, Safe archive</p>
 <pre class="algo"><b>reject</b> if file size &gt; 30 MB
 <b>for each</b> entry e in the archive:
     <b>reject</b> if total expanded size &gt; 100 MB or number of entries &gt; 1000
@@ -555,7 +555,7 @@ R ← quality checks (+ optional PDF build)
 
 <h2>4. LaTeX to Word</h2>
 <p><b>Flattening.</b> Real projects split the text into chapters with \input and \include. We merge them into one source, but only inside the project folder, with a size budget and protection against files that include each other in a loop. Commands that could read or write files, or run programs, are refused.</p>
-<p class="algo-title">Algorithm 3 · Flatten a project</p>
+<p class="algo-title">Algorithm 3, Flatten a project</p>
 <pre class="algo">flatten(file f, visited V, budget B):
     <b>if</b> f ∈ V or f is outside the project root: <b>stop</b> (cycle or escape)
     <b>if</b> |V| &gt; 30: <b>stop</b> (nesting too deep)
@@ -569,7 +569,7 @@ R ← quality checks (+ optional PDF build)
     <b>return</b> text</pre>
 <p><b>Cross-references.</b> LaTeX numbers equations, figures and sections only when it compiles. Word has no compiler, so we compute the numbers ourselves, in two passes, for a chosen numbering scope (continuous, per chapter, per section).</p>
 <figure><img loading="lazy" decoding="async" width="1540" height="594" src="img/dq-crossref.webp" alt="Two-pass cross-referencing: assign numbers, then replace references"><figcaption>Figure 2. Pass 1 builds a table from labels to numbers; pass 2 rewrites every reference as the number plus a clickable link.</figcaption></figure>
-<p class="algo-title">Algorithm 4 · Cross-references</p>
+<p class="algo-title">Algorithm 4, Cross-references</p>
 <pre class="algo"><i># pass 1</i>
 counters ← 0 for sections, equations, figures, tables
 <b>walk</b> the source in reading order:
@@ -584,7 +584,7 @@ counters ← 0 for sections, equations, figures, tables
 <p><b>Mathematics.</b> Each equation is converted to Office Math. Before that, user macros are expanded (with a depth limit, so a recursive macro cannot hang the program) and unusual environments are mapped to standard ones. If an equation still cannot be converted, it is not dropped: it stays in the Word file as clearly marked LaTeX text, and a file EQUATIONS_TO_REVIEW lists each one with the reason. This "graceful degradation" is what makes the tool trustworthy on real manuscripts.</p>
 <p><b>Numbered equations in Word.</b> Word has no built-in equivalent of a centred equation with its number on the right margin. We build it from an invisible three-column table whose width is computed from the page margins and columns of the current section.</p>
 <figure><img loading="lazy" decoding="async" width="1540" height="506" src="img/dq-equation-table.webp" alt="A numbered equation laid out as a borderless three-column table"><figcaption>Figure 3. Spacer, centred equation, number: the classic layout of a numbered display equation, rebuilt in Word.</figcaption></figure>
-<p class="algo-title">Algorithm 5 · Number display equations in Word</p>
+<p class="algo-title">Algorithm 5, Number display equations in Word</p>
 <pre class="algo"><b>for each</b> display equation E in the Word XML:
     W ← page width − margins, divided by the number of text columns
     n ← its number from the cross-reference table (or the next number)
@@ -594,7 +594,7 @@ counters ← 0 for sections, equations, figures, tables
 
 <h2>5. Word to LaTeX</h2>
 <p>The difficulty in this direction is that the parser keeps the visible text but forgets much of the meaning: which paragraph is a caption, which bookmark a reference points to, which citation field belongs to which source. We solve this with <b>markers</b>.</p>
-<p class="algo-title">Algorithm 6 · Recover Word semantics with markers</p>
+<p class="algo-title">Algorithm 6, Recover Word semantics with markers</p>
 <pre class="algo">P ← a random prefix (so markers cannot collide with real text)
 <b>for each</b> caption, bookmark, REF field, citation field in the Word XML:
     insert an invisible text marker P+id before it
@@ -608,7 +608,7 @@ tree ← parse(modified Word file)
         citation  → \cite{key}
 remove all markers; report any that could not be resolved
 bibliography ← Word source records converted to a BibTeX file</pre>
-<p>Word's own bibliography list is removed when its source records are available, because those records are the authoritative data; otherwise the list would appear twice.</p>
+<p>Word’s own bibliography list is removed when its source records are available, because those records are the authoritative data; otherwise the list would appear twice.</p>
 
 <h2>6. The round trip</h2>
 <p>A frequent workflow: the author writes in LaTeX, a co-author comments in Word, and the text comes back to LaTeX. Some LaTeX information has no place in Word (label names, BibTeX entries, the numbering scope). We store it in a small hidden manifest inside the Word file (a custom XML part, which Word preserves when the document is edited). When the file is converted back, the manifest restores labels and bibliography.</p>
@@ -620,7 +620,7 @@ bibliography ← Word source records converted to a BibTeX file</pre>
 <li>In the other direction, images can be exported as PNG, JPEG or PDF; PDF output embeds the pixels losslessly (it does not invent vector graphics, and the report says so).</li>
 <li>On request, the exported LaTeX project is compiled to PDF (several compiler passes plus BibTeX). The compiler log is translated into readable diagnostics: missing packages, undefined references, overfull lines.</li>
 </ul>
-<p class="algo-title">Algorithm 7 · Quality report</p>
+<p class="algo-title">Algorithm 7, Quality report</p>
 <pre class="algo">R.counts      ← equations, figures, tables, citations in source and result
 R.math        ← normalised, coloured, numbered, failed equations (with reasons)
 R.references  ← resolved / unresolved labels
@@ -655,7 +655,7 @@ write R as CHECK_REPORT.txt and report.json next to the result</pre>
   <div class="wrap foot">
     <div class="foot-brand">
       <b>Deep Quantum Science</b>
-      <span><span class="en">Regensburg · Germany</span><span class="de">Regensburg · Deutschland</span></span>
+      <span><span class="en">Regensburg, Germany</span><span class="de">Regensburg, Deutschland</span></span>
       <span>© <span id="year">2026</span> Deep Quantum Science</span>
       <span class="motto">The future is you!</span>
     </div>
