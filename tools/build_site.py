@@ -110,7 +110,7 @@ def head(path, title, desc):
     h = re.sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{desc}">', h, count=1)
     h = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{url}">', h, count=1)
     h = re.sub(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{url}">', h, count=1)
-    h = h.replace('sober.css?v=6', 'sober.css?v=6">\n<link rel="stylesheet" href="/assets/site.css?v=16')
+    h = h.replace('sober.css?v=6', 'sober.css?v=6">\n<link rel="stylesheet" href="/assets/site.css?v=17')
     return absolutize(h)
 
 
@@ -167,24 +167,65 @@ def _text_pass(body):
     return ''.join(parts)
 
 
-MARK = ('<svg class="mark" viewBox="0 0 100 100" width="36" height="36" fill="none" stroke-linecap="round" aria-hidden="true">'
-        '<path class="dia" d="M14,86 L86,14 M14,14 L86,86"/>'
-        '<path class="lev" d="{up}"/><path class="lev" d="{lo}"/><circle class="st" cx="33" cy="{cy:.1f}" r="6"/></svg>')
-
-
 def _mark():
-    import math
-    def br(sign):
-        return 'M' + ' L'.join(f'{50 + x:.1f},{50 - sign * math.sqrt((.95 * x) ** 2 + 225):.1f}' for x in range(-40, 41, 2))
-    return MARK.format(up=br(1), lo=br(-1), cy=50 + math.sqrt((.95 * 17) ** 2 + 225))
+    """Adiabatic energies of the three-level Landau-Zener problem (tools/logo_mark.py), with the state as a ball."""
+    import logo_mark
+    lev, dia, (bx, by) = logo_mark.paths()
+    return ('<svg class="mark" viewBox="0 0 100 100" width="36" height="36" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+            f'<path class="dia" d="{dia}"/>' + ''.join(f'<path class="lev" d="{d}"/>' for d in lev)
+            + f'<circle class="st" cx="{bx:.1f}" cy="{by:.1f}" r="7"/></svg>')
 
 
 MARK_SVG = _mark()
 
 
+# Headings carry their key words in the accent ("The future is you" style), in both languages.
+ACCENTS = [
+    ('Computed here', 'Computed <span class="mint">here.</span>'), ('Hier berechnet', 'Hier <span class="mint">berechnet.</span>'),
+    ('Our Technologies', 'Our <span class="mint">Technologies</span>'), ('Unsere Technologien', 'Unsere <span class="mint">Technologien</span>'),
+    ('Our Scientific Foundations', 'Our Scientific <span class="mint">Foundations</span>'),
+    ('Unsere wissenschaftlichen Grundlagen', 'Unsere wissenschaftlichen <span class="mint">Grundlagen</span>'),
+    ('Technology Roadmap', 'Technology <span class="mint">Roadmap</span>'), ('Technologie-Roadmap', 'Technologie-<span class="mint">Roadmap</span>'),
+    ('Partnerships &amp; Investors', 'Partnerships &amp; <span class="mint">Investors</span>'),
+    ('Partnerschaften &amp; Investoren', 'Partnerschaften &amp; <span class="mint">Investoren</span>'),
+    ('Five ways we support your team.', 'Five ways we support <span class="mint">your team.</span>'),
+    ('Fünf Wege, wie wir Ihr Team unterstützen.', 'Fünf Wege, wie wir <span class="mint">Ihr Team</span> unterstützen.'),
+    ('Connecting research and practice.', 'Connecting research <span class="mint">and practice.</span>'),
+    ('Forschung und Praxis verbinden.', 'Forschung und <span class="mint">Praxis</span> verbinden.'),
+    ('For teams who want more from their data.', 'For teams who want <span class="mint">more from their data.</span>'),
+    ('Für Teams, die mehr aus ihren Daten machen wollen.', 'Für Teams, die <span class="mint">mehr aus ihren Daten</span> machen wollen.'),
+    ('From the first question to the result.', 'From the first question <span class="mint">to the result.</span>'),
+    ('Von der ersten Frage bis zum Ergebnis.', 'Von der ersten Frage <span class="mint">bis zum Ergebnis.</span>'),
+    ('Research tools we build with our clients.', 'Research tools we build <span class="mint">with our clients.</span>'),
+    ('Forschungswerkzeuge, die wir mit unseren Kunden entwickeln.', 'Forschungswerkzeuge, die wir <span class="mint">mit unseren Kunden</span> entwickeln.'),
+    ('Products and projects', 'Products <span class="mint">and projects</span>'), ('Produkte und Projekte', 'Produkte <span class="mint">und Projekte</span>'),
+    ('Our Mission', 'Our <span class="mint">Mission</span>'), ('Unsere Mission', 'Unsere <span class="mint">Mission</span>'),
+    ('Investing in the Future of Scientific Computing', 'Investing in the <span class="mint">Future</span> of Scientific Computing'),
+    ('Investieren in die Zukunft des wissenschaftlichen Rechnens', 'Investieren in die <span class="mint">Zukunft</span> des wissenschaftlichen Rechnens'),
+    ('Investment &amp; Strategic Partnerships', 'Investment &amp; <span class="mint">Strategic Partnerships</span>'),
+    ('Investitionen &amp; strategische Partnerschaften', 'Investitionen &amp; <span class="mint">strategische Partnerschaften</span>'),
+    ('Services', '<span class="mint">Services</span>'), ('Dienstleistungen', '<span class="mint">Dienstleistungen</span>'),
+    ('Products', '<span class="mint">Products</span>'), ('Produkte', '<span class="mint">Produkte</span>'),
+    ('Insights', '<span class="mint">Insights</span>'), ('Einblicke', '<span class="mint">Einblicke</span>'),
+]
+
+
+def accents(html):
+    return re.sub(r'<(h1|h2)([^>]*)>(.*?)</\1>', _acc, html, flags=re.S)
+
+
+def _acc(m):
+    inner = m.group(3)
+    for plain, rich in ACCENTS:
+        for lang in ('en', 'de'):
+            inner = inner.replace(f'<span class="{lang}">{plain}</span>', f'<span class="{lang}">{rich}</span>')
+    return f'<{m.group(1)}{m.group(2)}>{inner}</{m.group(1)}>'
+
+
 def unslop(html):
     """Hallmark/Unslop pass, idempotent: no eyebrow labels (except the one in the home hero), no repeated
     kicker on the technology areas, no italic word in a heading, no signature line under the logo."""
+    html = accents(html)
     html = re.sub(r'<p class="label">.*?</p>\s*', '', html, flags=re.S)
     html = re.sub(r'<p class="axis-kind">.*?</p>\s*', '', html, flags=re.S)
     html = re.sub(r'<img src="[./]*assets/logo-nav\.webp"[^>]*>', lambda m: MARK_SVG, html)

@@ -420,3 +420,11 @@ main h2{font-size:clamp(34px,4vw,60px)}
 :root[data-theme="light"] .svc4 > article::before,:root[data-theme="light"] .axis::before,:root[data-theme="light"] .axis-row::before{color:#000;display:inline-block;padding:4px 8px 3px;border-radius:6px;background:#cdff3d}
 :root[data-theme="light"] .fact b{color:#000}
 :root[data-theme="light"] .fact{border-left-color:#cdff3d}
+/* the accent, stronger: key words of every heading, bigger card numbers */
+h1 .mint,h2 .mint{color:var(--mint)}
+.svc4 > article::before,.axis-row::before,.axis::before{font-size:clamp(36px,3.4vw,54px)!important}
+:root[data-theme="light"] h2 .mint,:root[data-theme="light"] .p-head h1 .mint{color:#000;background:linear-gradient(0deg,#cdff3d 0 32%,transparent 32%)}
+.mark .lev{stroke-width:5.5}
+.mark .dia{stroke-width:1.4}
+.mark .st{r:7}
+.svc4 > article::before,.axis-row::before,.axis::before{justify-self:start;width:max-content}
