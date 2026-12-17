@@ -20,7 +20,7 @@ SKIP_DIRS = {'technologies', 'products', 'research', 'services', 'company', 'inv
 
 def chrome(html):
     html = re.sub(r'(<div class="links" id="nav-links">).*?(\n    </div>)', lambda m: m.group(1) + '\n' + nav_links() + m.group(2), html, count=1, flags=re.S)
-    html = re.sub(r'(<a class="brand"[^>]*>.*?)<small>.*?</small>', lambda m: m.group(1) + '<small>' + SIGNATURE + '</small>', html, count=1, flags=re.S)
+    html = re.sub(r'(<a class="brand"[^>]*>(?:(?!</a>).)*?)<small>.*?</small>', lambda m: m.group(1) + '<small>' + SIGNATURE + '</small>', html, count=1, flags=re.S)
     html = re.sub(r'<footer>.*?</footer>', lambda m: FOOTER, html, count=1, flags=re.S)
     if '/assets/site.css' not in html and '/assets/base.css' not in html:
         html = html.replace('</head>', '<link rel="stylesheet" href="/assets/site.css?v=21">\n</head>', 1)

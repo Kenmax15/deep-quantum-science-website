@@ -231,7 +231,7 @@ def unslop(html):
     html = re.sub(r'<img src="[./]*assets/logo-nav\.webp"[^>]*>', lambda m: MARK_SVG, html)
     html = re.sub(r'<img fetchpriority="high" src="/assets/logo\.webp"[^>]*>', lambda m: MARK_SVG.replace('width="36" height="36"', 'width="200" height="200"'), html)
     html = re.sub(r'<em class="mint">(.*?)</em>', r'<span class="mint">\1</span>', html, flags=re.S)
-    html = re.sub(r'(<a[^>]*class="brand"[^>]*>.*?)<small>.*?</small>', r'\1', html, count=1, flags=re.S)
+    html = re.sub(r'(<a[^>]*class="brand"[^>]*>(?:(?!</a>).)*?)<small>.*?</small>', r'\1', html, count=1, flags=re.S)
     b = html.find('<body')
     if b > 0:
         html = html[:b] + _text_pass(html[b:])
