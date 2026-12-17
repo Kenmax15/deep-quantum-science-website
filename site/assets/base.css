@@ -741,5 +741,5 @@ h1 .mint,h2 .mint{color:var(--mint)}
 .mark .dia{stroke-width:1.4}
 .mark .st{r:7}
 .svc4 > article::before,.axis-row::before,.axis::before{justify-self:start;width:max-content}
-.motto{display:block;margin-top:clamp(18px,2vw,28px)!important;font:800 clamp(34px,5vw,72px)/1 var(--sans)!important;letter-spacing:-.04em!important;text-transform:none!important;color:var(--mint)}
-:root[data-theme="light"] .motto{color:#000;text-decoration:underline;text-decoration-color:#cdff3d;text-decoration-thickness:.2em;text-underline-offset:.04em;text-decoration-skip-ink:none}
+.motto{display:block;margin-top:14px!important;font:700 clamp(20px,1.9vw,26px)/1.2 var(--sans)!important;letter-spacing:-.02em!important;text-transform:none!important;color:var(--mint)}
+:root[data-theme="light"] .motto{color:#000;text-decoration:underline;text-decoration-color:#cdff3d;text-decoration-thickness:.28em;text-underline-offset:-.02em;text-decoration-skip-ink:none}
