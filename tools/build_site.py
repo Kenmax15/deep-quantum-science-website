@@ -110,7 +110,7 @@ def head(path, title, desc):
     h = re.sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{desc}">', h, count=1)
     h = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{url}">', h, count=1)
     h = re.sub(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{url}">', h, count=1)
-    h = h.replace('sober.css?v=6', 'sober.css?v=6">\n<link rel="stylesheet" href="/assets/site.css?v=17')
+    h = h.replace('sober.css?v=6', 'sober.css?v=6">\n<link rel="stylesheet" href="/assets/site.css?v=18')
     return absolutize(h)
 
 
@@ -206,6 +206,8 @@ ACCENTS = [
     ('Investitionen &amp; strategische Partnerschaften', 'Investitionen &amp; <span class="mint">strategische Partnerschaften</span>'),
     ('Services', '<span class="mint">Services</span>'), ('Dienstleistungen', '<span class="mint">Dienstleistungen</span>'),
     ('Products', '<span class="mint">Products</span>'), ('Produkte', '<span class="mint">Produkte</span>'),
+    ('Available', '<span class="mint">Available</span>'), ('Verfügbar', '<span class="mint">Verfügbar</span>'),
+    ('Research projects', 'Research <span class="mint">projects</span>'), ('Forschungsprojekte', 'Forschungs<span class="mint">projekte</span>'),
     ('Insights', '<span class="mint">Insights</span>'), ('Einblicke', '<span class="mint">Einblicke</span>'),
 ]
 
@@ -226,6 +228,7 @@ def unslop(html):
     """Hallmark/Unslop pass, idempotent: no eyebrow labels (except the one in the home hero), no repeated
     kicker on the technology areas, no italic word in a heading, no signature line under the logo."""
     html = accents(html)
+    html = re.sub(r'(licence|Lizenz) 29,99 €', r'\1 <b class="price">29,99 €</b>', html)
     html = re.sub(r'<p class="label">.*?</p>\s*', '', html, flags=re.S)
     html = re.sub(r'<p class="axis-kind">.*?</p>\s*', '', html, flags=re.S)
     html = re.sub(r'<img src="[./]*assets/logo-nav\.webp"[^>]*>', lambda m: MARK_SVG, html)
