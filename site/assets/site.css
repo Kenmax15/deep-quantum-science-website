@@ -443,3 +443,11 @@ h1 .mint,h2 .mint{color:var(--mint)}
 /* article references in the accent */
 .pub .venue,.pub .venue b,.pub .yr,.pub-stats .journals,.works td small,.works td small span{color:var(--mint)!important}
 .pub .pre{color:var(--mint);border-color:var(--mint)}
+/* light theme: references in black ink with a lime marker, readable on white */
+:root[data-theme="light"] .pub .venue,:root[data-theme="light"] .pub .venue b,:root[data-theme="light"] .pub .yr,
+:root[data-theme="light"] .pub-stats .journals,:root[data-theme="light"] .works td small,:root[data-theme="light"] .works td small span,
+:root[data-theme="light"] .pub .pre{color:#000!important}
+:root[data-theme="light"] .pub .venue b,:root[data-theme="light"] .pub .yr{background:linear-gradient(transparent 52%,#cdff3d 52%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 2px}
+:root[data-theme="light"] .pub-stats .journals,:root[data-theme="light"] .works td small{text-decoration:underline;text-decoration-color:#cdff3d;text-decoration-thickness:.45em;text-underline-offset:-.25em;text-decoration-skip-ink:none}
+:root[data-theme="light"] .pub .pre{border-color:#000;background:#cdff3d}
+:root[data-theme="light"] .pub .venue b,:root[data-theme="light"] .pub .pre{width:fit-content;margin-left:auto}:root[data-theme="light"] .pub .yr{width:fit-content;height:fit-content;align-self:start}
