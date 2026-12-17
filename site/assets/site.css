@@ -439,3 +439,7 @@ h1 .mint,h2 .mint{color:var(--mint)}
 @media (max-width:860px){.p-head-mark3d{display:flex;flex-direction:column}.p-head-mark3d > .wrap{order:1}.p-head-mark3d canvas.mark3d{order:2;margin:0 auto 8px}}
 .svc4 > article::before,.axis-row::before,.axis::before{align-self:start;height:fit-content}
 .p-head-mark3d .lead{max-width:46ch}.p-head-mark3d h1{max-width:min(980px,52vw)}
+
+/* article references in the accent */
+.pub .venue,.pub .venue b,.pub .yr,.pub-stats .journals,.works td small,.works td small span{color:var(--mint)!important}
+.pub .pre{color:var(--mint);border-color:var(--mint)}
