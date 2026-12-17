@@ -261,8 +261,11 @@ def write(path, title, desc, body, jsonld=None):
 
 def page_head(label, h1, lead, visual='wave'):
     # visual: 'wave' (the interference wave) or 'mark3d' (the logo's spectrum in cavalier perspective, assets/mark3d.js)
-    canvas = ('<canvas class="mark3d" aria-hidden="true"></canvas><script src="/assets/mark3d.js?v=1" defer></script>'
-              if visual == 'mark3d' else '<canvas id="wave" aria-hidden="true"></canvas>')
+    # 'screw' (each level as a thread carrying its dynamical phase, assets/mark-screw.js)
+    canvas = {'mark3d': '<canvas class="mark3d" aria-hidden="true"></canvas><script src="/assets/mark3d.js?v=1" defer></script>',
+              'screw': '<canvas class="mark3d mark-screw" aria-hidden="true"></canvas><script src="/assets/mark-screw.js?v=2" defer></script>',
+              }.get(visual, '<canvas id="wave" aria-hidden="true"></canvas>')
+    visual = 'mark3d' if visual == 'screw' else visual
     return f'''<header class="p-head p-head-{visual}">{canvas}<div class="wrap">
   <p class="label">{label}</p>
   <h1>{h1}</h1>
@@ -649,7 +652,7 @@ def products():
     av, fu = product_cards('h2')
     body = page_head(t('Products', 'Produkte'), t('Products and projects', 'Produkte und Projekte'),
                      t('What you can use today, and what we are researching. Future projects are not for sale and have no release date.',
-                       'Was Sie heute nutzen können und woran wir forschen. Zukünftige Projekte sind nicht käuflich und haben keinen Veröffentlichungstermin.'), visual='mark3d')
+                       'Was Sie heute nutzen können und woran wir forschen. Zukünftige Projekte sind nicht käuflich und haben keinen Veröffentlichungstermin.'), visual='screw')
     body += f'''<main><div class="wrap">
   <section class="pgroup"><h2 class="sub">{t('Available', 'Verfügbar')}</h2><div class="prodgrid">{av}</div>
     <p class="note">{t('DeepQ Manuscript documentation: <a href="/blog/how-deepq-manuscript-works">how the converter is designed</a>. Licences for groups and institutes on request.',
