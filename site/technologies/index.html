@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Technologies · Deep Quantum Science</title>
+
+<meta name="description" content="Six strategic R&amp;D areas: verified scientific computing, physics compiler, quantum simulation and control, quantum sensing, automated discovery, virtual laboratories.">
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
+<link rel="preload" href="/assets/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/alegreya.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/base.css?v=43bcd78d87">
+
+<link rel="canonical" href="https://deep-quantum-science.com/technologies/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Deep Quantum Science">
+<meta property="og:title" content="Technologies · Deep Quantum Science">
+<meta property="og:description" content="Six strategic R&amp;D areas: verified scientific computing, physics compiler, quantum simulation and control, quantum sensing, automated discovery, virtual laboratories.">
+<meta property="og:url" content="https://deep-quantum-science.com/technologies/">
+<meta property="og:image" content="https://deep-quantum-science.com/assets/og/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deep Quantum Science · AI, machine learning &amp; simulation consulting, Regensburg">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0e082c">
+<script src="/assets/consent.js" defer></script>
+<script src="/assets/nav.js?v=5" defer></script>
+<script src="/assets/assistant.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main"><span class="en">Skip to content</span><span class="de">Zum Inhalt springen</span></a>
+<nav class="nav" aria-label="Main navigation">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Deep Quantum Science">
+      <svg class="mark" viewBox="0 0 100 100" width="36" height="36" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="dia" d="M7.0,86.6 L93.0,13.4 M7.0,65.9 L93.0,65.9 M7.0,13.4 L93.0,86.6"/><path class="lev" d="M7.0,87.4 L7.9,86.6 L8.9,85.8 L9.8,85.1 L10.7,84.3 L11.7,83.6 L12.6,82.8 L13.5,82.1 L14.5,81.3 L15.4,80.6 L16.3,79.8 L17.3,79.1 L18.2,78.4 L19.2,77.7 L20.1,77.0 L21.0,76.3 L22.0,75.6 L22.9,74.9 L23.8,74.3 L24.8,73.7 L25.7,73.0 L26.6,72.5 L27.6,71.9 L28.5,71.4 L29.4,71.0 L30.4,70.5 L31.3,70.1 L32.2,69.8 L33.2,69.5 L34.1,69.2 L35.0,69.0 L36.0,68.8 L36.9,68.6 L37.8,68.4 L38.8,68.3 L39.7,68.2 L40.7,68.1 L41.6,68.0 L42.5,67.9 L43.5,67.9 L44.4,67.8 L45.3,67.8 L46.3,67.8 L47.2,67.7 L48.1,67.7 L49.1,67.7 L50.0,67.7 L50.9,67.7 L51.9,67.7 L52.8,67.7 L53.7,67.8 L54.7,67.8 L55.6,67.8 L56.5,67.9 L57.5,67.9 L58.4,68.0 L59.3,68.1 L60.3,68.2 L61.2,68.3 L62.2,68.4 L63.1,68.6 L64.0,68.8 L65.0,69.0 L65.9,69.2 L66.8,69.5 L67.8,69.8 L68.7,70.1 L69.6,70.5 L70.6,71.0 L71.5,71.4 L72.4,71.9 L73.4,72.5 L74.3,73.0 L75.2,73.7 L76.2,74.3 L77.1,74.9 L78.0,75.6 L79.0,76.3 L79.9,77.0 L80.8,77.7 L81.8,78.4 L82.7,79.1 L83.7,79.8 L84.6,80.6 L85.5,81.3 L86.5,82.1 L87.4,82.8 L88.3,83.6 L89.3,84.3 L90.2,85.1 L91.1,85.8 L92.1,86.6 L93.0,87.4"/><path class="lev" d="M7.0,65.5 L7.9,65.5 L8.9,65.4 L9.8,65.4 L10.7,65.4 L11.7,65.3 L12.6,65.3 L13.5,65.3 L14.5,65.2 L15.4,65.2 L16.3,65.1 L17.3,65.1 L18.2,65.0 L19.2,64.9 L20.1,64.8 L21.0,64.7 L22.0,64.6 L22.9,64.5 L23.8,64.4 L24.8,64.2 L25.7,64.0 L26.6,63.8 L27.6,63.6 L28.5,63.3 L29.4,63.0 L30.4,62.6 L31.3,62.2 L32.2,61.8 L33.2,61.3 L34.1,60.8 L35.0,60.3 L36.0,59.7 L36.9,59.1 L37.8,58.4 L38.8,57.8 L39.7,57.1 L40.7,56.5 L41.6,55.8 L42.5,55.1 L43.5,54.4 L44.4,53.7 L45.3,52.9 L46.3,52.2 L47.2,51.5 L48.1,50.9 L49.1,50.3 L50.0,50.0 L50.9,50.3 L51.9,50.9 L52.8,51.5 L53.7,52.2 L54.7,52.9 L55.6,53.7 L56.5,54.4 L57.5,55.1 L58.4,55.8 L59.3,56.5 L60.3,57.1 L61.2,57.8 L62.2,58.4 L63.1,59.1 L64.0,59.7 L65.0,60.3 L65.9,60.8 L66.8,61.3 L67.8,61.8 L68.7,62.2 L69.6,62.6 L70.6,63.0 L71.5,63.3 L72.4,63.6 L73.4,63.8 L74.3,64.0 L75.2,64.2 L76.2,64.4 L77.1,64.5 L78.0,64.6 L79.0,64.7 L79.9,64.8 L80.8,64.9 L81.8,65.0 L82.7,65.1 L83.7,65.1 L84.6,65.2 L85.5,65.2 L86.5,65.3 L87.4,65.3 L88.3,65.3 L89.3,65.4 L90.2,65.4 L91.1,65.4 L92.1,65.5 L93.0,65.5"/><path class="lev" d="M7.0,13.1 L7.9,13.9 L8.9,14.7 L9.8,15.4 L10.7,16.2 L11.7,17.0 L12.6,17.8 L13.5,18.6 L14.5,19.4 L15.4,20.2 L16.3,21.0 L17.3,21.8 L18.2,22.6 L19.2,23.3 L20.1,24.1 L21.0,24.9 L22.0,25.7 L22.9,26.5 L23.8,27.3 L24.8,28.1 L25.7,28.9 L26.6,29.7 L27.6,30.4 L28.5,31.2 L29.4,32.0 L30.4,32.8 L31.3,33.6 L32.2,34.4 L33.2,35.1 L34.1,35.9 L35.0,36.7 L36.0,37.5 L36.9,38.3 L37.8,39.0 L38.8,39.8 L39.7,40.6 L40.7,41.4 L41.6,42.1 L42.5,42.9 L43.5,43.7 L44.4,44.4 L45.3,45.2 L46.3,45.9 L47.2,46.7 L48.1,47.3 L49.1,47.9 L50.0,48.2 L50.9,47.9 L51.9,47.3 L52.8,46.7 L53.7,45.9 L54.7,45.2 L55.6,44.4 L56.5,43.7 L57.5,42.9 L58.4,42.1 L59.3,41.4 L60.3,40.6 L61.2,39.8 L62.2,39.0 L63.1,38.3 L64.0,37.5 L65.0,36.7 L65.9,35.9 L66.8,35.1 L67.8,34.4 L68.7,33.6 L69.6,32.8 L70.6,32.0 L71.5,31.2 L72.4,30.4 L73.4,29.7 L74.3,28.9 L75.2,28.1 L76.2,27.3 L77.1,26.5 L78.0,25.7 L79.0,24.9 L79.9,24.1 L80.8,23.3 L81.8,22.6 L82.7,21.8 L83.7,21.0 L84.6,20.2 L85.5,19.4 L86.5,18.6 L87.4,17.8 L88.3,17.0 L89.3,16.2 L90.2,15.4 L91.1,14.7 L92.1,13.9 L93.0,13.1"/><circle class="st" cx="24.8" cy="64.2" r="7"/></svg>
+      <span>Deep Quantum Science</span>
+    </a>
+    <div class="links" id="nav-links">
+      <a href="/technologies/"><span class="en">Technologies</span><span class="de">Technologien</span></a>
+      <a href="/products/"><span class="en">Products</span><span class="de">Produkte</span></a>
+      <a href="/research/"><span class="en">Research</span><span class="de">Forschung</span></a>
+      <a href="/services/"><span class="en">Services</span><span class="de">Dienstleistungen</span></a>
+      <a href="/company/"><span class="en">Company</span><span class="de">Unternehmen</span></a>
+      <a href="/investors/"><span class="en">Investors</span><span class="de">Investoren</span></a>
+      <a href="/blog/"><span class="en">Insights</span><span class="de">Einblicke</span></a>
+      <button type="button" class="links-theme" id="theme-toggle-2"><span class="en">Light / dark mode</span><span class="de">Hell / Dunkel</span></button>
+      <a href="/#kontakt" class="links-contact"><span class="en">Contact</span><span class="de">Kontakt</span></a>
+    </div>
+    <div class="nav-actions">
+      <button type="button" class="theme-btn" id="theme-toggle" aria-label="Switch light/dark mode" title="Light / dark mode">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <div class="lang" role="group" aria-label="Language / Sprache">
+        <button type="button" id="lang-en" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" id="lang-de" data-lang="de" aria-pressed="false">DE</button>
+      </div>
+      <a class="btn btn-primary" href="/#kontakt"><span class="en">Contact</span><span class="de">Kontakt</span></a>
+      <button type="button" class="menu-btn" id="menu-toggle" aria-expanded="false" aria-controls="nav-links"><span class="sr"><span class="de">Menü</span><span class="en">Menu</span></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+<header class="p-head p-head-mark3d"><canvas class="mark3d" aria-hidden="true"></canvas><script src="/assets/mark3d.js?v=1" defer></script><div class="wrap">
+  <h1><span class="en">Our <span class="mint">Technologies</span></span><span class="de">Unsere <span class="mint">Technologien</span></span></h1>
+  <p class="lead"><span class="en">From Fundamental Research to Real-World Technology. Six strategic R&amp;D areas, built on our own research.</span><span class="de">Von der Grundlagenforschung zur praktischen Technologie. Sechs strategische F&amp;E-Bereiche auf Grundlage unserer eigenen Forschung.</span></p>
+</div></header><main id="main"><div class="wrap"><section class="axis-row" id="verified"><div><h2><span class="en">Verified Scientific Computing</span><span class="de">Verifizierbares wissenschaftliches Rechnen</span></h2><p class="lead"><span class="en">Mathematical verification, error detection and reproducible scientific calculations.</span><span class="de">Mathematische Überprüfung, Fehlererkennung und reproduzierbare wissenschaftliche Berechnungen.</span></p></div><div class="axis-side"><div><h3><span class="en">Related project</span><span class="de">Zugehöriges Projekt</span></h3><p><b>DeepQ Math Debugger</b>, <span class="en">Concept &amp; R&amp;D</span><span class="de">Konzept &amp; F&amp;E</span></p><p><a href="/products/"><span class="en">See all projects</span><span class="de">Alle Projekte ansehen</span> →</a></p></div></div></section><section class="axis-row" id="compiler"><div><h2><span class="en">Scientific Computing &amp; Physics Compiler</span><span class="de">Wissenschaftliches Rechnen &amp; Physik-Compiler</span></h2><p class="lead"><span class="en">Advanced algorithms for symbolic and numerical modelling of physical systems.</span><span class="de">Algorithmen zur symbolischen und numerischen Modellierung physikalischer Systeme.</span></p></div><div class="axis-side"><div><h3><span class="en">Related publications</span><span class="de">Zugehörige Publikationen</span></h3><ul class="plain"><li>A fast iterative algorithm for near-diagonal eigenvalue problems <small>SIAM J. Matrix Anal. Appl. (2022)</small></li><li><a href="https://arxiv.org/abs/2002.12872" target="_blank" rel="noopener">Dynamical perturbation theory for eigenvalue problems ↗</a> <small>arXiv:2002.12872 (2020)</small></li></ul></div><div><h3><span class="en">Related project</span><span class="de">Zugehöriges Projekt</span></h3><p><b>DeepQ Physics Compiler</b>, <span class="en">Planned research project</span><span class="de">Geplantes Forschungsprojekt</span></p><p><a href="/products/"><span class="en">See all projects</span><span class="de">Alle Projekte ansehen</span> →</a></p></div></div></section><section class="axis-row" id="quantum-control"><div><h2><span class="en">Quantum Simulation &amp; Control</span><span class="de">Quantensimulation &amp; Quantenkontrolle</span></h2><p class="lead"><span class="en">Computational methods for quantum dynamics, simulation and optimal control.</span><span class="de">Rechenmethoden für Quantendynamik, Simulation und optimale Steuerung.</span></p></div><div class="axis-side"><div><h3><span class="en">Related publications</span><span class="de">Zugehörige Publikationen</span></h3><ul class="plain"><li><a href="https://doi.org/10.1016/j.physb.2026.419578" target="_blank" rel="noopener">Dirac representation for lattice spin operators: spin-1/2 and spin-1 cases ↗</a> <small>Physica B (2026)</small></li><li><a href="https://doi.org/10.1209/0295-5075/104/57004" target="_blank" rel="noopener">SU(3) Landau–Zener interferometry ↗</a> <small>EPL (2013)</small></li><li>The finite time multi-level SU(2) Landau–Zener problems: exact analytical results <small>J. Phys. A: Math. Theor.</small></li><li><a href="https://doi.org/10.1103/PhysRevB.94.125101" target="_blank" rel="noopener">Periodically driven three-level systems ↗</a> <small>Phys. Rev. B (2016)</small></li></ul></div><div><h3><span class="en">Related project</span><span class="de">Zugehöriges Projekt</span></h3><p><b>DeepQ Quantum Studio</b>, <span class="en">Planned research project</span><span class="de">Geplantes Forschungsprojekt</span></p><p><a href="/products/"><span class="en">See all projects</span><span class="de">Alle Projekte ansehen</span> →</a></p></div></div></section><section class="axis-row" id="sensing"><div><h2><span class="en">Quantum Sensing</span><span class="de">Quantensensorik</span></h2><p class="lead"><span class="en">Computational design and optimisation of quantum sensing protocols.</span><span class="de">Rechnergestützter Entwurf und Optimierung quantenbasierter Messprotokolle.</span></p></div><div class="axis-side"><div><p class="muted"><span class="en">Exploratory area: we welcome collaborations to shape it.</span><span class="de">Explorativer Bereich: Wir freuen uns über Kooperationen, um ihn zu gestalten.</span></p><p><a href="/?topic=partnership#kontakt"><span class="en">Discuss a collaboration</span><span class="de">Zusammenarbeit besprechen</span> →</a></p></div></div></section><section class="axis-row" id="discovery"><div><h2><span class="en">Automated Scientific Discovery</span><span class="de">Automatisierte wissenschaftliche Entdeckung</span></h2><p class="lead"><span class="en">Discovery of mathematical models through data, physical laws and symbolic reasoning.</span><span class="de">Identifikation mathematischer Modelle aus Daten, physikalischen Gesetzen und symbolischem Schließen.</span></p></div><div class="axis-side"><div><h3><span class="en">Related project</span><span class="de">Zugehöriges Projekt</span></h3><p><b>DeepQ Discovery Engine</b>, <span class="en">Long-term research initiative</span><span class="de">Langfristige Forschungsinitiative</span></p><p><a href="/products/"><span class="en">See all projects</span><span class="de">Alle Projekte ansehen</span> →</a></p></div></div></section><section class="axis-row" id="virtual-labs"><div><h2><span class="en">Virtual Laboratories &amp; Digital Twins</span><span class="de">Virtuelle Labore &amp; digitale Zwillinge</span></h2><p class="lead"><span class="en">Virtual environments for modelling and exploring complex physical systems.</span><span class="de">Virtuelle Umgebungen zur Modellierung und Untersuchung komplexer physikalischer Systeme.</span></p></div><div class="axis-side"><div><p class="muted"><span class="en">Exploratory area: we welcome collaborations to shape it.</span><span class="de">Explorativer Bereich: Wir freuen uns über Kooperationen, um ihn zu gestalten.</span></p><p><a href="/?topic=partnership#kontakt"><span class="en">Discuss a collaboration</span><span class="de">Zusammenarbeit besprechen</span> →</a></p></div></div></section>
+  <div class="endcta"><a class="btn btn-primary" href="/?topic=partnership#kontakt"><span class="en">Discuss a collaboration</span><span class="de">Zusammenarbeit besprechen</span><span class="arr" aria-hidden="true">→</span></a><a class="btn btn-ghost" href="/research/"><span class="en">Our research</span><span class="de">Unsere Forschung</span></a></div>
+</div></main>
+<footer>
+  <div class="wrap foot">
+    <div class="foot-brand">
+      <b>Deep Quantum Science</b>
+      <span><span class="en">Regensburg, Germany</span><span class="de">Regensburg, Deutschland</span></span>
+      <span>© <span id="year">2026</span> Deep Quantum Science</span>
+      <span class="motto">The future is you!</span>
+    </div>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="/technologies/"><span class="en">Technologies</span><span class="de">Technologien</span></a><a href="/products/"><span class="en">Products</span><span class="de">Produkte</span></a><a href="/research/"><span class="en">Research</span><span class="de">Forschung</span></a><a href="/services/"><span class="en">Services</span><span class="de">Dienstleistungen</span></a><a href="/company/"><span class="en">Company</span><span class="de">Unternehmen</span></a><a href="/investors/"><span class="en">Investors</span><span class="de">Investoren</span></a><a href="/#kontakt"><span class="en">Contact</span><span class="de">Kontakt</span></a>
+    </nav>
+    <div class="legal"><a href="/impressum"><span class="en">Legal notice</span><span class="de">Impressum</span></a><a href="/datenschutz"><span class="en">Privacy</span><span class="de">Datenschutz</span></a><a href="/terms"><span class="en">Terms</span><span class="de">AGB</span></a></div>
+    <div class="social">
+      <a href="https://www.linkedin.com/in/maseim-bassis-kenmoe-22077" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.youtube.com/@DeepQuantumScience" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.facebook.com/profile.php?id=61573518324805" target="_blank" rel="noopener">Facebook</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* language */
+  const root=document.documentElement;
+  function setLang(l){root.dataset.lang=l;root.lang=l;document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));try{localStorage.setItem('dqs-lang',l)}catch(e){}}
+  let saved=null;try{saved=localStorage.getItem('dqs-lang')}catch(e){}
+  setLang(saved==='de'?'de':'en');
+  document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+  document.getElementById('year').textContent=new Date().getFullYear();
+
+  /* theme: follows the system unless the visitor picks one */
+  const mqLight=matchMedia('(prefers-color-scheme: light)');
+  let savedTheme=null;try{savedTheme=localStorage.getItem('dqs-theme')}catch(e){}
+  if(savedTheme==='light'||savedTheme==='dark')root.dataset.theme=savedTheme;
+  const effTheme=()=>root.dataset.theme==='light'||root.dataset.theme==='dark'?root.dataset.theme:'dark';
+  function syncTheme(){root.dataset.eff=effTheme();if(window.__dqsWaveColors)window.__dqsWaveColors()}
+  syncTheme();
+  mqLight.addEventListener?mqLight.addEventListener('change',syncTheme):mqLight.addListener(syncTheme);
+  new MutationObserver(syncTheme).observe(root,{attributes:true,attributeFilter:['data-theme']});
+  document.getElementById('theme-toggle').addEventListener('click',()=>{const next=effTheme()==='light'?'dark':'light';root.dataset.theme=next;try{localStorage.setItem('dqs-theme',next)}catch(e){}syncTheme()});
+
+  /* mobile menu */
+  const nav=document.querySelector('.nav'),mbtn=document.getElementById('menu-toggle');
+  const t2=document.getElementById('theme-toggle-2');if(t2)t2.addEventListener('click',()=>document.getElementById('theme-toggle').click());
+  if(nav&&mbtn){
+    const setMenu=o=>{nav.classList.toggle('open',o);mbtn.setAttribute('aria-expanded',String(o))};
+    mbtn.addEventListener('click',()=>setMenu(!nav.classList.contains('open')));
+    document.querySelectorAll('#nav-links a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){setMenu(false);mbtn.focus()}});
+    document.addEventListener('click',e=>{if(nav.classList.contains('open')&&!nav.contains(e.target))setMenu(false)});
+    matchMedia('(min-width:1181px)').addEventListener('change',e=>{if(e.matches)setMenu(false)});
+  }
+
+  /* contact form: validation in the browser (checked again on the server).
+     Messages are written in both languages, so they follow the language switch. */
+  const M={en:{name:'Please enter your name.',email:'Please enter a valid email address, for example name@example.com.',message:'Please describe your request in at least 10 characters.',consent:'Please agree to the privacy policy so we can answer you.',sending:'Sending…',rate:'Too many messages in a short time. Please try again in an hour, or write to us by email.',links:'Your message contains more than 3 web links. Please remove some and send again.',stale:'This page was open for a long time, so the form was reset for security. Please press “Send message” again.',fail:'Your message could not be sent. Please try again, or write to us by email.',copied:'Copied'},
+           de:{name:'Bitte geben Sie Ihren Namen ein.',email:'Bitte geben Sie eine gültige E-Mail-Adresse ein, zum Beispiel name@beispiel.de.',message:'Bitte beschreiben Sie Ihr Anliegen in mindestens 10 Zeichen.',consent:'Bitte stimmen Sie der Datenschutzerklärung zu, damit wir antworten können.',sending:'Wird gesendet…',rate:'Zu viele Nachrichten in kurzer Zeit. Bitte versuchen Sie es in einer Stunde erneut oder schreiben Sie uns eine E-Mail.',links:'Ihre Nachricht enthält mehr als 3 Weblinks. Bitte entfernen Sie einige und senden Sie erneut.',stale:'Diese Seite war lange geöffnet, daher wurde das Formular aus Sicherheitsgründen zurückgesetzt. Bitte klicken Sie erneut auf „Nachricht senden“.',fail:'Ihre Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie uns eine E-Mail.',copied:'Kopiert'}};
+  const both=k=>'<span class="en">'+M.en[k]+'</span><span class="de">'+M.de[k]+'</span>';
+  const $=id=>document.getElementById(id);
+  const form=$('contact-form');
+  if(form){
+    const tf=$('cf-t');
+    tf.value=String(Date.now());
+    /* a tab left open for hours gets a fresh timestamp as soon as the visitor starts writing */
+    form.addEventListener('focusin',()=>{if(Date.now()-Number(tf.value)>3600e3)tf.value=String(Date.now())});
+    const checks={name:()=>$('cf-name').value.trim().length>=2,email:()=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('cf-email').value.trim()),message:()=>$('cf-msg').value.trim().length>=10,consent:()=>$('cf-consent').checked};
+    const ids={name:'cf-name',email:'cf-email',message:'cf-msg',consent:'cf-consent'};
+    function show(k,ok){const el=$(ids[k]);el.setAttribute('aria-invalid',String(!ok));$(ids[k]+'-err').innerHTML=ok?'':both(k);}
+    Object.keys(checks).forEach(k=>{
+      const el=$(ids[k]);
+      el.addEventListener(k==='consent'?'change':'blur',()=>{if(k==='consent'||el.value!==''||el.getAttribute('aria-invalid')==='true')show(k,checks[k]())});
+      if(k!=='consent')el.addEventListener('input',()=>{if(el.getAttribute('aria-invalid')==='true'&&checks[k]())show(k,true)});
+    });
+    /* request type: adapts the message label, hint and the company field */
+    function topic(){const v=(form.querySelector('input[name=topic]:checked')||{}).value||'project';
+      form.querySelectorAll('[data-t]').forEach(el=>{el.hidden=el.dataset.t!==v});
+      $('cf-org-field').hidden=v==='other';}
+    form.querySelectorAll('input[name=topic]').forEach(r=>r.addEventListener('change',topic));
+    topic();
+    const st=$('cf-status'),btn=$('cf-send'),sent=$('cf-sent');
+    const say=(k,cls)=>{st.className='status'+(cls?' '+cls:'');st.innerHTML=both(k)};
+    form.addEventListener('submit',async e=>{
+      e.preventDefault();
+      let first=null;
+      Object.keys(checks).forEach(k=>{const ok=checks[k]();show(k,ok);if(!ok&&!first)first=$(ids[k]);});
+      if(first){first.focus();return;}
+      btn.disabled=true;say('sending');
+      try{
+        const tp=(form.querySelector('input[name=topic]:checked')||{}).value||'project';
+        const body={topic:tp,name:$('cf-name').value,email:$('cf-email').value,org:tp==='other'?'':$('cf-org').value,message:$('cf-msg').value,consent:$('cf-consent').checked,website:$('cf-website').value,t:Number(tf.value),lang:root.dataset.lang};
+        const r=await fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+        const d=await r.json().catch(()=>({}));
+        if(r.ok&&d.ok){
+          document.querySelectorAll('.sent-mail').forEach(b=>b.textContent=body.email.trim());
+          form.reset();topic();tf.value=String(Date.now());st.className='status';st.textContent='';
+          form.hidden=true;sent.hidden=false;$('cf-sent-title').focus();
+        }else if(d.error==='stale'){tf.value=String(Date.now()-5000);say('stale','bad');}
+        else{say(r.status===429?'rate':d.error==='too_many_links'?'links':'fail','bad');
+          if(d.fields)Object.keys(d.fields).forEach(k=>ids[k]&&show(k,false));
+          if(d.error==='too_many_links')$('cf-msg').focus();}
+      }catch(err){say('fail','bad');}
+      btn.disabled=false;
+    });
+    $('cf-again').addEventListener('click',()=>{sent.hidden=true;form.hidden=false;$('cf-name').focus()});
+  }
+
+  const cb=$('copymail');
+  if(cb)cb.addEventListener('click',()=>{const t=$('mail').textContent;const done=()=>{cb.innerHTML=both('copied');setTimeout(()=>{cb.innerHTML='<span class="de">Kopieren</span><span class="en">Copy</span>'},1600)};
+    const sel=()=>{const r=document.createRange();r.selectNodeContents($('mail'));const s=getSelection();s.removeAllRanges();s.addRange(r)};
+    try{navigator.clipboard.writeText(t).then(done,sel)}catch(e){sel()}});
+
+  /* hero wavefield: two-source interference on a perspective grid */
+  const c=document.getElementById('wave');if(!c)return;const ctx=c.getContext('2d');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W=0,H=0,dpr=1,visible=true,t0=performance.now();
+  /* the visitor's pointer is a third source; a click or tap sends a gold pulse */
+  let P=null,PA=0;const pulses=[];
+  let COLS=78,ROWS=40;
+  let LO=[38,165,142],HI=[146,255,216],PAL=[];
+  const hex=h=>{h=h.trim().replace('#','');if(h.length===3)h=h.split('').map(x=>x+x).join('');const n=parseInt(h,16);return [n>>16&255,n>>8&255,n&255]};
+  function palette(){PAL=[];for(let i=0;i<24;i++){const m=i/23;PAL.push(`rgb(${Math.round(LO[0]+(HI[0]-LO[0])*m)},${Math.round(LO[1]+(HI[1]-LO[1])*m)},${Math.round(LO[2]+(HI[2]-LO[2])*m)})`)}}
+  window.__dqsWaveColors=function(){const cs=getComputedStyle(root);try{LO=hex(cs.getPropertyValue('--wave-lo'));HI=hex(cs.getPropertyValue('--wave-hi'))}catch(e){}palette();if(W)draw(performance.now()-t0)};
+  function size(){W=c.clientWidth;H=c.clientHeight;const narrow=W<700;dpr=Math.min(window.devicePixelRatio||1,narrow?1.5:2);c.width=W*dpr;c.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    COLS=narrow?48:78;ROWS=narrow?26:40}
+  function draw(t){
+    ctx.clearRect(0,0,W,H);
+    const narrow=W<700, cx=narrow?W*.55:W*.7, horizon=H*(narrow?.18:.2), spread=narrow?W*1.3:W*.75;
+    const s1=[-.35,.25],s2=[.35,.25],k=26,w=t*.0016;
+    PA+=((P?1:0)-PA)*.08;
+    while(pulses.length&&t-pulses[0].t>2600)pulses.shift();
+    for(let r=0;r<ROWS;r++){
+      const z=r/(ROWS-1);              // 0 far, 1 near
+      const persp=.25+z*.95;
+      const y0=horizon+Math.pow(z,1.35)*H*.85;
+      for(let q=0;q<COLS;q++){
+        const x=q/(COLS-1)-.5;
+        const px0=cx+x*spread*persp;
+        if(px0<-10||px0>W+10)continue;
+        const d1=Math.hypot(x-s1[0],z-s1[1]),d2=Math.hypot(x-s2[0],z-s2[1]);
+        let h=(Math.cos(k*d1-w)/(1+3*d1)+Math.cos(k*d2-w)/(1+3*d2))*.5;
+        if(PA>.01&&P){const d3=Math.hypot(x-P[0],z-P[1]);h+=PA*.75*Math.cos(k*1.15*d3-w*1.6)/(1+4*d3)}
+        for(const u of pulses){const age=(t-u.t)/1000,du=Math.hypot(x-u.x,z-u.z)-age*.55;h+=Math.exp(-du*du*260)*(1-age/2.6)*1.1}
+        const py=y0-h*42*persp;
+        const m=Math.max(0,Math.min(1,.5+h*1.4));
+        ctx.globalAlpha=Math.min((.12+z*.55)*(.45+.55*Math.abs(h)*1.8),.95);
+        ctx.fillStyle=PAL[Math.round(m*23)];
+        const rad=(.6+z*1.5)*(.8+.6*m)*(narrow?1.25:1);
+        if(rad<1.3){ctx.fillRect(px0-rad,py-rad,rad*2,rad*2)}
+        else{ctx.beginPath();ctx.arc(px0,py,rad,0,6.283);ctx.fill()}
+      }
+    }
+    ctx.globalAlpha=1;
+  }
+  let last=0;
+  function loop(now){if(visible&&!document.hidden&&now-last>=33){last=now;draw(now-t0)}requestAnimationFrame(loop)}
+  const first=()=>{size();window.__dqsWaveColors();draw(1200)};
+  ('requestIdleCallback' in window)?requestIdleCallback(first,{timeout:800}):setTimeout(first,200);
+  addEventListener('resize',()=>{size();draw(performance.now()-t0)});
+  if('IntersectionObserver' in window)new IntersectionObserver(e=>{visible=e[0].isIntersecting}).observe(c);
+  /* map a pointer position on the hero to the wave's plane (inverse of the perspective used in draw) */
+  function toWave(ev){const r=c.getBoundingClientRect(),px=ev.clientX-r.left,py=ev.clientY-r.top;if(px<0||px>W||py<0||py>H)return null;
+    const narrow=W<700,cx=narrow?W*.55:W*.7,horizon=H*(narrow?.18:.2),spread=narrow?W*1.3:W*.75;
+    const z=Math.min(1,Math.pow(Math.max(0,(py-horizon)/(H*.85)),1/1.35)),persp=.25+z*.95;return [(px-cx)/(spread*persp),z]}
+  const zone=c.parentElement;
+  if(!reduce&&zone){
+    if(matchMedia('(pointer:fine)').matches){zone.addEventListener('pointermove',ev=>{P=toWave(ev)});zone.addEventListener('pointerleave',()=>{P=null})}
+    zone.addEventListener('pointerdown',ev=>{if(ev.target.closest('a,button,input,textarea,select,label'))return;const q=toWave(ev);if(q){pulses.push({x:q[0],z:q[1],t:performance.now()-t0});if(pulses.length>6)pulses.shift()}});
+  }
+  // start the motion once the page is idle, so it never competes with loading
+  if(!reduce){const go=()=>{if(!W)first();requestAnimationFrame(loop)};addEventListener('load',()=>('requestIdleCallback' in window)?requestIdleCallback(go,{timeout:2500}):setTimeout(go,1200),{once:true})}
+})();
+</script>
+
+<script>
+/* Products rail: repeat the tiles until the line is twice the screen wide, then glide one set's width and loop. */
+(function(){
+  var rail=document.querySelector('.prod-rail'), track=rail&&rail.querySelector('.prod-track');
+  if(!track||!window.matchMedia||matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  var originals=Array.prototype.slice.call(track.children), setW=0;
+  function build(){
+    track.classList.remove('moving');
+    Array.prototype.slice.call(track.querySelectorAll('.clone')).forEach(function(n){n.remove();});
+    setW=track.scrollWidth+20;
+    var need=Math.ceil((rail.clientWidth*2)/setW)+1;
+    for(var k=0;k<need;k++) originals.forEach(function(li){var c=li.cloneNode(true);c.classList.add('clone');c.setAttribute('aria-hidden','true');c.querySelectorAll('a').forEach(function(a){a.tabIndex=-1;});track.appendChild(c);});
+    track.style.setProperty('--shift',setW+'px');
+    track.style.setProperty('--run',Math.round(setW/40)+'s');   // about 40 px per second
+    track.classList.add('moving');
+  }
+  var t; window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(build,200);});
+  // a visible pause / play control (moving content must be stoppable, also on touch screens)
+  var btn=document.getElementById('prod-toggle');
+  function setStopped(v){rail.classList.toggle('stopped',v);btn.setAttribute('aria-pressed',String(v));try{localStorage.setItem('dqs-rail-stopped',v?'1':'0');}catch(e){}}
+  if(btn){btn.hidden=false;var saved=null;try{saved=localStorage.getItem('dqs-rail-stopped');}catch(e){}
+    setStopped(saved==='1');btn.addEventListener('click',function(){setStopped(!rail.classList.contains('stopped'));});}
+  // keyboard: stop the rail and slide the focused product fully into view
+  rail.addEventListener('focusin',function(e){
+    var li=e.target.closest('.prod'); if(!li) return;
+    rail.classList.add('kbd');
+    var gutter=Math.max(24,(rail.clientWidth-(document.querySelector('.wrap')||rail).clientWidth)/2+24);
+    track.style.transform='translateX('+(gutter-li.offsetLeft)+'px)';
+  });
+  rail.addEventListener('focusout',function(e){ if(!rail.contains(e.relatedTarget)){rail.classList.remove('kbd');track.style.transform='';} });
+  // keep the loop still while the rail is off screen
+  if('IntersectionObserver' in window) new IntersectionObserver(function(e){track.style.animationPlayState=e[0].isIntersecting?'':'paused';}).observe(rail);
+  if(document.readyState==='complete') build(); else window.addEventListener('load',build);
+})();
+/* Publications: the six most recent first; one click shows the rest. */
+(function(){
+  var list=document.querySelector('.pubs'), btn=document.getElementById('pubs-all');
+  if(!list||!btn) return;
+  list.classList.add('short'); btn.hidden=false;
+  btn.addEventListener('click',function(){list.classList.remove('short');btn.remove();});
+})();
+</script>
+</body>
+</html>

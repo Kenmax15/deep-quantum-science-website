@@ -48,11 +48,11 @@ EXTRA_CSS = """
 .cform fieldset{border:0;margin:0;padding:0;display:grid;gap:10px;min-width:0}
 .cform legend{font:500 14px/1.4 var(--sans);color:var(--text);padding:0;margin-bottom:10px}
 .cform legend small{color:var(--muted);font-weight:400;font-size:13px}
-.seg.cats label{min-height:38px;padding:0 13px;font-size:13px}
+.seg.cats label{min-height:44px;padding:6px 13px;font-size:13px;line-height:1.35}
 .seg.cats label code{font:500 12px/1 var(--mono);opacity:.75;margin-right:6px;white-space:nowrap}
 .cform .group-err{margin:0;font-size:13.5px;line-height:1.45;color:var(--err)}
 .cform .group-err:empty{display:none}
-.example{font:400 13px/1.5 var(--mono);color:var(--muted);white-space:pre-line;margin:0}
+.example{display:block;margin:0;padding:8px 12px;border-radius:8px;background:color-mix(in srgb,var(--panel) 85%,transparent);border:1px solid var(--rule);font:400 13px/1.5 var(--mono);color:var(--muted);white-space:pre-line}
 .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:34px}
 .how div{padding:20px;border-radius:16px;border:1px solid var(--rule);background:color-mix(in srgb,var(--panel) 80%,transparent)}
 .how b{display:block;font:500 var(--step-1)/1.25 var(--display);margin-bottom:8px;color:var(--text)}
@@ -76,7 +76,7 @@ def build() -> str:
     head = re.sub(r'(<meta property="og:url" content=")[^"]*', r"\g<1>" + URL, head)
     head = re.sub(r'(<meta property="og:image:alt" content=")[^"]*', r"\g<1>" + TITLE, head)
     # The homepage's KaTeX equations are not used here.
-    head = re.sub(r'<link rel="stylesheet" href="assets/katex/katex.min.css">\s*', "", head)
+    head = re.sub(r'<link rel="stylesheet" href="/?assets/katex/katex.min.css">\s*', "", head)
     head += EXTRA_CSS + "\n"
 
     footer = index[index.index("<footer>"): index.index("</footer>") + len("</footer>")]
