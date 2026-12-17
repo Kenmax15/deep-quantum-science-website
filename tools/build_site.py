@@ -110,7 +110,7 @@ def head(path, title, desc):
     h = re.sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{desc}">', h, count=1)
     h = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{url}">', h, count=1)
     h = re.sub(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{url}">', h, count=1)
-    h = h.replace('sober.css?v=6', 'sober.css?v=6">\n<link rel="stylesheet" href="/assets/site.css?v=13')
+    h = h.replace('sober.css?v=6', 'sober.css?v=6">\n<link rel="stylesheet" href="/assets/site.css?v=14')
     return absolutize(h)
 
 
@@ -167,11 +167,28 @@ def _text_pass(body):
     return ''.join(parts)
 
 
+MARK = ('<svg class="mark" viewBox="0 0 100 100" width="36" height="36" fill="none" stroke-linecap="round" aria-hidden="true">'
+        '<path class="dia" d="M14,86 L86,14 M14,14 L86,86"/>'
+        '<path class="lev" d="{up}"/><path class="lev" d="{lo}"/><circle class="st" cx="33" cy="{cy:.1f}" r="6"/></svg>')
+
+
+def _mark():
+    import math
+    def br(sign):
+        return 'M' + ' L'.join(f'{50 + x:.1f},{50 - sign * math.sqrt((.95 * x) ** 2 + 225):.1f}' for x in range(-40, 41, 2))
+    return MARK.format(up=br(1), lo=br(-1), cy=50 + math.sqrt((.95 * 17) ** 2 + 225))
+
+
+MARK_SVG = _mark()
+
+
 def unslop(html):
     """Hallmark/Unslop pass, idempotent: no eyebrow labels (except the one in the home hero), no repeated
     kicker on the technology areas, no italic word in a heading, no signature line under the logo."""
     html = re.sub(r'<p class="label">.*?</p>\s*', '', html, flags=re.S)
     html = re.sub(r'<p class="axis-kind">.*?</p>\s*', '', html, flags=re.S)
+    html = re.sub(r'<img src="[./]*assets/logo-nav\.webp"[^>]*>', lambda m: MARK_SVG, html)
+    html = re.sub(r'<img fetchpriority="high" src="/assets/logo\.webp"[^>]*>', lambda m: MARK_SVG.replace('width="36" height="36"', 'width="200" height="200"'), html)
     html = re.sub(r'<em class="mint">(.*?)</em>', r'<span class="mint">\1</span>', html, flags=re.S)
     html = re.sub(r'(<a[^>]*class="brand"[^>]*>.*?)<small>.*?</small>', r'\1', html, count=1, flags=re.S)
     b = html.find('<body')
@@ -397,18 +414,62 @@ def strip():
     return f'<section class="strip" aria-label="{"Our strengths"}"><div class="wrap"><ul>{items}</ul></div></section>'
 
 
+FIGURES = [
+    ('lzs-interference', t('Landau–Zener–Stückelberg interferometry', 'Landau-Zener-Stückelberg-Interferometrie'),
+     t('Time-averaged occupation of a driven two-level system, against bias and driving amplitude.',
+       'Zeitgemittelte Besetzung eines getriebenen Zweiniveausystems über Verstimmung und Treiberamplitude.')),
+    ('floquet-quasienergies', t('Floquet quasienergies', 'Floquet-Quasienergien'),
+     t('A periodically driven three-level (spin-1) system, against driving amplitude.',
+       'Ein periodisch getriebenes Dreiniveausystem (Spin 1) über der Treiberamplitude.')),
+    ('level-statistics-mbl', t('Ergodic or localized', 'Ergodisch oder lokalisiert'),
+     t('Gap-ratio statistics of a disordered spin chain: Wigner–Dyson (gold) and Poisson (red).',
+       'Lückenverhältnisse einer ungeordneten Spinkette: Wigner-Dyson (gold) und Poisson (rot).')),
+    ('kicked-rotor-phase-portrait', t('Phase portrait of a kicked rotor', 'Phasenporträt eines gekickten Rotors'),
+     t('Stroboscopic map of a periodically kicked system: regular islands in a chaotic sea.',
+       'Stroboskopische Abbildung eines periodisch gekickten Systems: reguläre Inseln im chaotischen Meer.')),
+    ('multilevel-landau-zener', t('Multilevel avoided crossings', 'Vermiedene Kreuzungen, mehrere Niveaus'),
+     t('Energy levels of a multilevel Landau–Zener model; dashed: the diabatic levels.',
+       'Energieniveaus eines Mehrniveau-Landau-Zener-Modells; gestrichelt: die diabatischen Niveaus.')),
+    ('rabi-chevron', t('Rabi oscillations', 'Rabi-Oszillationen'),
+     t('Excited-state probability of a driven qubit, against detuning and time.',
+       'Anregungswahrscheinlichkeit eines getriebenen Qubits über Verstimmung und Zeit.')),
+]
+
+
+def figure_wall():
+    cols = [FIGURES[0:2] + FIGURES[4:5], FIGURES[2:4] + FIGURES[5:6], FIGURES[4:6] + FIGURES[0:1], FIGURES[1:3] + FIGURES[3:4]]
+    out = ''
+    for i, col in enumerate(cols):
+        imgs = ''.join(f'<img src="/assets/figures/{slug}.webp" alt="" width="720" height="720" decoding="async"'
+                       + (' fetchpriority="high"' if i < 2 and j == 0 else ' loading="lazy"') + '>'
+                       for j, (slug, _, _) in enumerate(col * 2))
+        out += f'<div class="wall-col">{imgs}</div>'
+    return f'<div class="wall" aria-hidden="true">{out}</div>'
+
+
+def gallery():
+    items = ''.join(f'''<figure class="fig"><a href="/research/#publications"><img src="/assets/figures/{slug}.webp" alt="{re.sub('<[^>]+>', ' ', title).strip()}" width="720" height="720" loading="lazy" decoding="async"></a>
+      <figcaption><b>{title}</b><span>{cap}</span></figcaption></figure>''' for slug, title, cap in FIGURES)
+    return f'''<section class="block gallery" id="computed">
+  <div class="wrap">
+    <div class="sec-head"><h2>{t('Computed here', 'Hier berechnet')}</h2>
+      <p>{t('Every figure on this page comes from our own code, on the physics we publish.', 'Jede Abbildung auf dieser Seite stammt aus unserem eigenen Code, zur Physik, die wir veröffentlichen.')}</p></div>
+    <div class="figs">{items}</div>
+  </div>
+</section>'''
+
+
 def home():
-    hero = f'''<header class="hero" id="top">
-  <canvas id="wave" aria-hidden="true"></canvas>
+    hero = f'''<header class="hero hero-wall" id="top">
+  {figure_wall()}
   <div class="wrap">
     <div class="hero-copy">
-      <p class="label hero-label">{t('Research-driven deep tech from Germany', 'Forschungsgetriebene Deep Tech aus Deutschland')}</p>
-      <h1>{t('From Fundamental Physics to <em class="mint">Advanced Technology.</em>', 'Von der Grundlagenphysik zur <em class="mint">Spitzentechnologie.</em>')}</h1>
-      <p class="lead">{t('Scientific computing, verified mathematics and quantum technologies, built on our own research.',
-                          'Wissenschaftliches Rechnen, verifizierte Mathematik und Quantentechnologien, gebaut auf eigener Forschung.')}</p>
+      <h1>{t('From fundamental physics to <span class="mint">working technology.</span>', 'Von der Grundlagenphysik zur <span class="mint">einsatzfähigen Technologie.</span>')}</h1>
+      <p class="lead">{t('Scientific software and quantum technology, built on our own research.',
+                          'Wissenschaftliche Software und Quantentechnologie, gebaut auf eigener Forschung.')}</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="/technologies/">{t('Explore our technologies', 'Unsere Technologien entdecken')}<span class="arr" aria-hidden="true">→</span></a>
-        <a class="btn btn-ghost" href="/company/#partnerships">{t('Partner with us', 'Mit uns zusammenarbeiten')}</a>
+        <a class="btn btn-primary" href="/technologies/">{t('Explore our technologies', 'Unsere Technologien entdecken')}</a>
+        <a class="btn btn-ghost" href="#kontakt">{t('Contact', 'Kontakt')}</a>
       </div>
     </div>
     <div class="facts">
@@ -421,7 +482,7 @@ def home():
     av, fu = product_cards()
     body = hero + f'''
 <main>
-{strip()}
+{gallery()}
 <section class="block" id="technologies">
   <div class="wrap">
     <div class="sec-head"><h2>{t('Our Technologies', 'Unsere Technologien')}</h2>

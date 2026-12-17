@@ -6,3 +6,4 @@ private_key.json
 .dev.vars
 .wrangler/
 tools/__pycache__/
+.figures/

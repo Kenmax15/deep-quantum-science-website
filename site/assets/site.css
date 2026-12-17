@@ -289,3 +289,63 @@ main h2{font-size:clamp(32px,3.4vw,52px)}
   .nav-actions{gap:6px}
   .lang button,.lang a{padding-inline:6px}
 }
+
+/* ===== Version "Labo" (dec. 2026): calm sans type, gold accent, a wall of computed figures ===== */
+:root{--cond:var(--sans);--display:var(--sans)}
+:root,:root[data-theme="dark"]{--mint:#d4af37;--btn-a:#d4af37;--btn-mid:#e2c058;--btn-b:#e2c058;--btn-ink:#0b0b0c;--mint-ink:#0b0b0c}
+@media (prefers-color-scheme: light){:root:not([data-theme="light"]){--mint:#d4af37;--btn-a:#d4af37;--btn-mid:#e2c058;--btn-b:#e2c058;--btn-ink:#0b0b0c;--mint-ink:#0b0b0c}}
+:root[data-theme="light"]{--mint:#8a6810;--btn-a:#121212;--btn-mid:#2e2c29;--btn-b:#2e2c29;--btn-ink:#f0d78a;--mint-ink:#ffffff}
+h1,h2,.p-head h1,.hero h1,.sec-head h2{font-family:var(--sans);font-weight:500;text-transform:none;letter-spacing:-.022em;line-height:1.04}
+.hero h1{font-size:clamp(42px,5vw,84px);max-width:15ch}
+.p-head h1{font-size:clamp(36px,4.6vw,72px)}
+main h2{font-size:clamp(30px,3.2vw,50px)}
+.hero h1::after,.p-head h1::after{background:var(--mint)}
+.nav .brand > span{font-family:var(--sans);font-weight:500;text-transform:none;letter-spacing:-.005em;font-size:17px}
+.facts .fact b,.fact b{font-family:var(--sans)!important;font-weight:500;letter-spacing:-.02em}
+.btn{text-transform:none;letter-spacing:0;font-size:15px;border-radius:4px}
+.btn-ghost{border-color:var(--rule);color:var(--text)}
+.btn-ghost:hover{background:transparent;border-color:var(--mint);color:var(--mint)}
+
+/* the mark: two levels that repel each other (an avoided crossing) */
+.mark{display:block;flex:none}
+.mark .lev{stroke:var(--mint);stroke-width:7}
+.mark .dia{stroke:var(--text);stroke-width:1.6;stroke-dasharray:3 4;opacity:.45}
+.mark .st{fill:#e0283c}
+.nav .brand .mark{width:34px;height:34px}
+.portrait .mark{width:min(62%,220px);height:auto;margin:auto}
+
+/* hero: a slowly moving wall of computed figures behind the headline */
+.hero-wall{min-height:calc(100svh - 68px)}
+.wall{position:absolute;inset:0 0 0 30%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;overflow:hidden;pointer-events:none}
+.wall-col{display:flex;flex-direction:column;gap:10px}
+.wall img{display:block;width:100%;height:auto;border-radius:2px;opacity:.9}
+.hero-wall::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,var(--night) 0,var(--night) 30%,color-mix(in srgb,var(--night) 70%,transparent) 48%,color-mix(in srgb,var(--night) 10%,transparent) 75%),
+             linear-gradient(0deg,var(--night) 0,transparent 26%)}
+.hero-wall .wrap{position:relative;z-index:2}
+@keyframes dqs-up{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+@keyframes dqs-down{from{transform:translateY(-50%)}to{transform:translateY(0)}}
+@media (prefers-reduced-motion:no-preference){
+  .wall-col:nth-child(odd){animation:dqs-up 120s linear infinite}
+  .wall-col:nth-child(even){animation:dqs-down 140s linear infinite}
+}
+@media (max-width:860px){
+  .wall{inset:0;grid-template-columns:repeat(3,minmax(0,1fr));opacity:.24}
+  .wall-col:nth-child(4){display:none}
+  .hero-wall::before{background:linear-gradient(0deg,var(--night) 0,transparent 40%)}
+}
+
+/* gallery of computed figures */
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.4vw,36px);margin-top:clamp(32px,4vw,56px)}
+.fig{margin:0}
+.fig a{display:block;overflow:hidden;border-radius:3px;background:#0b0b0c}
+.fig img{display:block;width:100%;height:auto;transition:transform 700ms cubic-bezier(.22,1,.36,1)}
+.fig a:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+@media (hover:hover) and (pointer:fine){.fig a:hover img{transform:scale(1.04)}}
+.fig figcaption{display:grid;gap:4px;margin-top:14px}
+.fig figcaption b{font:500 17px/1.3 var(--sans);color:var(--text)}
+.fig figcaption span{font-size:15px;line-height:1.5;color:var(--muted)}
+@media (max-width:980px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.figs{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:420px){.nav .brand > span{font-size:14.5px}.nav .brand .mark{width:28px;height:28px}.nav .brand{gap:8px}}
+@media (max-width:359px){.nav .brand > span{font-size:13px;letter-spacing:-.01em}}
