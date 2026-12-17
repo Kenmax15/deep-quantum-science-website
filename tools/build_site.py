@@ -229,6 +229,9 @@ def unslop(html):
     html = re.sub(r'<p class="label">.*?</p>\s*', '', html, flags=re.S)
     html = re.sub(r'<p class="axis-kind">.*?</p>\s*', '', html, flags=re.S)
     html = re.sub(r'<img src="[./]*assets/logo-nav\.webp"[^>]*>', lambda m: MARK_SVG, html)
+    # an older drawing of the mark, already inline in a page, is replaced by the current one (keeping its size)
+    html = re.sub(r'<svg class="mark" viewBox="0 0 100 100" width="(\d+)" height="\1".*?</svg>',
+                  lambda m: MARK_SVG.replace('width="36" height="36"', f'width="{m.group(1)}" height="{m.group(1)}"'), html, flags=re.S)
     html = re.sub(r'<img fetchpriority="high" src="/assets/logo\.webp"[^>]*>', lambda m: MARK_SVG.replace('width="36" height="36"', 'width="200" height="200"'), html)
     html = re.sub(r'<em class="mint">(.*?)</em>', r'<span class="mint">\1</span>', html, flags=re.S)
     html = re.sub(r'(<a[^>]*class="brand"[^>]*>(?:(?!</a>).)*?)<small>.*?</small>', r'\1', html, count=1, flags=re.S)
