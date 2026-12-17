@@ -110,7 +110,7 @@ def head(path, title, desc):
     h = re.sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{desc}">', h, count=1)
     h = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{url}">', h, count=1)
     h = re.sub(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{url}">', h, count=1)
-    h = h.replace('sober.css?v=6', 'sober.css?v=6">\n<link rel="stylesheet" href="/assets/site.css?v=14')
+    h = h.replace('sober.css?v=6', 'sober.css?v=6">\n<link rel="stylesheet" href="/assets/site.css?v=15')
     return absolutize(h)
 
 
@@ -422,8 +422,8 @@ FIGURES = [
      t('A periodically driven three-level (spin-1) system, against driving amplitude.',
        'Ein periodisch getriebenes Dreiniveausystem (Spin 1) über der Treiberamplitude.')),
     ('level-statistics-mbl', t('Ergodic or localized', 'Ergodisch oder lokalisiert'),
-     t('Gap-ratio statistics of a disordered spin chain: Wigner–Dyson (gold) and Poisson (red).',
-       'Lückenverhältnisse einer ungeordneten Spinkette: Wigner-Dyson (gold) und Poisson (rot).')),
+     t('Gap-ratio statistics of a disordered spin chain: Wigner–Dyson (bright) and Poisson (dark).',
+       'Lückenverhältnisse einer ungeordneten Spinkette: Wigner-Dyson (hell) und Poisson (dunkel).')),
     ('kicked-rotor-phase-portrait', t('Phase portrait of a kicked rotor', 'Phasenporträt eines gekickten Rotors'),
      t('Stroboscopic map of a periodically kicked system: regular islands in a chaotic sea.',
        'Stroboskopische Abbildung eines periodisch gekickten Systems: reguläre Inseln im chaotischen Meer.')),

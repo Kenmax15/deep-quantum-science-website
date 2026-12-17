@@ -349,3 +349,47 @@ main h2{font-size:clamp(30px,3.2vw,50px)}
 @media (max-width:560px){.figs{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:420px){.nav .brand > span{font-size:14.5px}.nav .brand .mark{width:28px;height:28px}.nav .brand{gap:8px}}
 @media (max-width:359px){.nav .brand > span{font-size:13px;letter-spacing:-.01em}}
+
+/* ===== Version "Agence" (dec. 2026): black and lime, a tight bold sans, numbered cards ===== */
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/fonts/inter.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/fonts/inter-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root,:root[data-theme="dark"]{--sans:"Inter","Segoe UI",system-ui,sans-serif;--cond:var(--sans);--display:var(--sans);
+  --night:#000000;--navy:#000000;--panel:#0b0b0b;--rule:#232323;--text:#ffffff;--text-2:#d9d9d9;--muted:#9b9b9b;
+  --mint:#cdff3d;--teal:#cdff3d;--mint-ink:#000000;--btn-a:#cdff3d;--btn-mid:#b9ef1c;--btn-b:#b9ef1c;--btn-ink:#000000;
+  --field-line:#6e6e6e;--wave-lo:#2c3d00;--wave-hi:#cdff3d;--glow:#0b0b0b;--glow-2:#0b0b0b;--portrait:#0b0b0b;color-scheme:dark}
+@media (prefers-color-scheme: light){:root:not([data-theme="light"]){--sans:"Inter","Segoe UI",system-ui,sans-serif;--cond:var(--sans);--display:var(--sans);
+  --night:#000000;--navy:#000000;--panel:#0b0b0b;--rule:#232323;--text:#ffffff;--text-2:#d9d9d9;--muted:#9b9b9b;
+  --mint:#cdff3d;--teal:#cdff3d;--mint-ink:#000000;--btn-a:#cdff3d;--btn-mid:#b9ef1c;--btn-b:#b9ef1c;--btn-ink:#000000;
+  --field-line:#6e6e6e;--wave-lo:#2c3d00;--wave-hi:#cdff3d;--glow:#0b0b0b;--glow-2:#0b0b0b;--portrait:#0b0b0b;color-scheme:dark}}
+:root[data-theme="light"]{--sans:"Inter","Segoe UI",system-ui,sans-serif;--cond:var(--sans);--display:var(--sans);
+  --night:#ffffff;--navy:#f3f3ef;--panel:#ffffff;--rule:#e0e0da;--text:#000000;--text-2:#2b2b2b;--muted:#5c5c5c;
+  --mint:#4a6600;--teal:#4a6600;--mint-ink:#ffffff;--btn-a:#000000;--btn-mid:#222222;--btn-b:#222222;--btn-ink:#cdff3d;
+  --field-line:#8a8a84;--wave-lo:#c9d99a;--wave-hi:#4a6600;--glow:#ffffff;--glow-2:#ffffff;--portrait:#f3f3ef;color-scheme:light}
+::selection{background:#cdff3d;color:#000}
+body{font-family:var(--sans)}
+h1,h2,.p-head h1,.hero h1,.sec-head h2{font-family:var(--sans);font-weight:700;letter-spacing:-.04em;line-height:1}
+.hero h1{font-size:clamp(44px,5.4vw,90px);max-width:14ch}
+main h2{font-size:clamp(34px,4vw,60px)}
+.hero h1 .mint{color:var(--mint)}
+.nav .brand > span{font-weight:700;letter-spacing:-.03em}
+.mark .st{fill:var(--text)}
+.btn{border-radius:10px;font-weight:600;min-height:52px;padding:0 26px}
+.btn-ghost{border:1px solid var(--mint);color:var(--text)}
+.btn-ghost:hover{background:var(--mint);color:var(--mint-ink)}
+
+/* cards: thin edge, soft corners, the same black as the page */
+.prodcard,.svc4 > article,.ins,.axis-row,.axis,.offer,.tool,.fig a{border:1px solid var(--rule)!important;border-radius:14px;background:var(--panel)}
+.svc4,.axes{gap:16px!important}
+.svc4 > article,.axis-row,.axis,.prodcard,.offer,.tool{padding:clamp(24px,2.4vw,36px)!important}
+.axes{border-top:0!important}
+/* numbered: #01. #02. ... in the accent */
+.svc4,.axes{counter-reset:card}
+.svc4 > article::before,.axis-row::before,.axis::before{counter-increment:card;content:"#0" counter(card) ".";display:block;margin-bottom:18px;font:700 clamp(28px,2.6vw,38px)/1 var(--sans);letter-spacing:-.03em;color:var(--mint)}
+/* figures as stat cards */
+.hero .facts{gap:16px;border:0;background:transparent}
+.hero .facts .fact{padding:22px 24px;border-left:1px solid var(--rule)}
+.fact b{color:var(--mint);font-weight:700!important;letter-spacing:-.04em!important}
+.fig a{border-radius:14px}
+.fig a img{border-radius:13px}
+/* the line under the menu takes the accent in this version */
+.nav::after{background:var(--mint)}
