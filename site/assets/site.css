@@ -428,23 +428,3 @@ h1 .mint,h2 .mint{color:var(--mint)}
 .mark .dia{stroke-width:1.4}
 .mark .st{r:7}
 .svc4 > article::before,.axis-row::before,.axis::before{justify-self:start;width:max-content}
-
-/* products: the accent carries status, price and action */
-.status.st-ok{color:#000!important;background:var(--mint);padding:5px 12px 5px 10px;border-radius:999px;font-weight:600}
-.status.st-ok::before{background:#000!important}
-.status.st-rd{color:var(--mint)!important;border:1px solid var(--mint);padding:4px 11px 4px 9px;border-radius:999px}
-.status.st-rd::before{background:var(--mint)!important}
-.status.st-plan{border:1px solid var(--rule);padding:4px 11px 4px 9px;border-radius:999px}
-.prodcard:has(.st-ok){border-color:color-mix(in srgb,var(--mint) 45%,var(--rule))!important;box-shadow:inset 0 3px 0 var(--mint)}
-.prodcard:has(.st-ok) .btn-ghost{background:var(--mint);border-color:var(--mint);color:#000}
-.prodcard:has(.st-ok) .btn-ghost:hover{background:var(--btn-mid);color:#000}
-.prodcard h2,.prodcard h3{transition:color 200ms ease}
-@media (hover:hover) and (pointer:fine){.prodcard:hover{border-color:var(--mint)!important}.prodcard:hover h2,.prodcard:hover h3{color:var(--mint)}}
-.price{color:var(--mint);font-weight:700;white-space:nowrap}
-.prodcard .more-link,.prodcard a:not(.btn){color:var(--mint)}
-:root[data-theme="light"] .price{color:#000;background:linear-gradient(0deg,#cdff3d 0 40%,transparent 40%)}
-:root[data-theme="light"] .status.st-rd{color:#000!important;border-color:#000}
-:root[data-theme="light"] .status.st-rd::before{background:#000!important}
-:root[data-theme="light"] .prodcard:hover h2,:root[data-theme="light"] .prodcard:hover h3{color:#000}
-:root[data-theme="light"] .prodcard a:not(.btn){color:#000;text-decoration-color:#9cc21a}
-.prodcard .status{justify-self:start;width:fit-content;max-width:100%;line-height:1.3}
