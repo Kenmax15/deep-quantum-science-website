@@ -4,11 +4,13 @@ import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap
 from PIL import Image
 THEME=os.environ.get('FIG_THEME','gold')
-if THEME=='lime':   # black and lime (version "Agence")
+if THEME=='lime-light':   # light theme of the version "Agence": white paper, dark olive ink
+    BG='#ffffff'; GOLD='#4a6600'; RED='#a9c25a'; IVORY='#152000'
+elif THEME=='lime':   # black and lime (version "Agence")
     BG='#000000'; GOLD='#cdff3d'; RED='#5f7d0a'; IVORY='#ffffff'
 else:               # black, red and gold
     BG='#0b0b0c'; GOLD='#d4af37'; RED='#e0283c'; IVORY='#f5f0e5'
-CM=LinearSegmentedColormap.from_list('dqs',[(0,BG),(.35,'#1f2a04' if THEME=='lime' else '#5a0d14'),(.62,RED),(.82,GOLD),(1,IVORY)])
+CM=LinearSegmentedColormap.from_list('dqs',[(0,BG),(.35,{'lime':'#1f2a04','lime-light':'#e4efbd'}.get(THEME,'#5a0d14')),(.62,RED),(.82,GOLD),(1,IVORY)])
 # Computes the figures of the home page. Full-size PNG/WebP go to .figures/; the site uses 720 px WebP copies in site/assets/figures/.
 OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','.figures',THEME); os.makedirs(OUT,exist_ok=True)
 def save(fig,name,q=82):

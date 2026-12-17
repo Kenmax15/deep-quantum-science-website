@@ -110,7 +110,7 @@ def head(path, title, desc):
     h = re.sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{desc}">', h, count=1)
     h = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{url}">', h, count=1)
     h = re.sub(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{url}">', h, count=1)
-    h = h.replace('sober.css?v=6', 'sober.css?v=6">\n<link rel="stylesheet" href="/assets/site.css?v=15')
+    h = h.replace('sober.css?v=6', 'sober.css?v=6">\n<link rel="stylesheet" href="/assets/site.css?v=16')
     return absolutize(h)
 
 
@@ -436,20 +436,24 @@ FIGURES = [
 ]
 
 
-def figure_wall():
-    cols = [FIGURES[0:2] + FIGURES[4:5], FIGURES[2:4] + FIGURES[5:6], FIGURES[4:6] + FIGURES[0:1], FIGURES[1:3] + FIGURES[3:4]]
-    out = ''
-    for i, col in enumerate(cols):
-        imgs = ''.join(f'<img src="/assets/figures/{slug}.webp" alt="" width="720" height="720" decoding="async"'
-                       + (' fetchpriority="high"' if i < 2 and j == 0 else ' loading="lazy"') + '>'
-                       for j, (slug, _, _) in enumerate(col * 2))
-        out += f'<div class="wall-col">{imgs}</div>'
-    return f'<div class="wall" aria-hidden="true">{out}</div>'
+def fig_img(slug, alt='', lazy=True, priority=False):
+    """The figure in the dark theme and its light-paper twin; CSS shows the one that fits the theme."""
+    load = ' fetchpriority="high"' if priority else (' loading="lazy"' if lazy else '')
+    return (f'<img class="fig-dark" src="/assets/figures/{slug}.webp" alt="{alt}" width="720" height="720" decoding="async"{load}>'
+            f'<img class="fig-light" src="/assets/figures/{slug}-light.webp" alt="{alt}" width="720" height="720" decoding="async" loading="lazy">')
+
+
+HERO_FIGURE = 'lzs-interference'
+GALLERY = ('level-statistics-mbl', 'kicked-rotor-phase-portrait', 'floquet-quasienergies')
+
+
+def hero_figure():
+    return f'<figure class="hero-fig" aria-hidden="true">{fig_img(HERO_FIGURE, lazy=False, priority=True)}</figure>'
 
 
 def gallery():
-    items = ''.join(f'''<figure class="fig"><a href="/research/#publications"><img src="/assets/figures/{slug}.webp" alt="{re.sub('<[^>]+>', ' ', title).strip()}" width="720" height="720" loading="lazy" decoding="async"></a>
-      <figcaption><b>{title}</b><span>{cap}</span></figcaption></figure>''' for slug, title, cap in FIGURES)
+    items = ''.join(f'''<figure class="fig"><a href="/research/#publications">{fig_img(slug, re.sub('<[^>]+>', ' ', title).strip())}</a>
+      <figcaption><b>{title}</b><span>{cap}</span></figcaption></figure>''' for slug, title, cap in FIGURES if slug in GALLERY)
     return f'''<section class="block gallery" id="computed">
   <div class="wrap">
     <div class="sec-head"><h2>{t('Computed here', 'Hier berechnet')}</h2>
@@ -460,8 +464,8 @@ def gallery():
 
 
 def home():
-    hero = f'''<header class="hero hero-wall" id="top">
-  {figure_wall()}
+    hero = f'''<header class="hero hero-one" id="top">
+  {hero_figure()}
   <div class="wrap">
     <div class="hero-copy">
       <h1>{t('From fundamental physics to <span class="mint">working technology.</span>', 'Von der Grundlagenphysik zur <span class="mint">einsatzfähigen Technologie.</span>')}</h1>
