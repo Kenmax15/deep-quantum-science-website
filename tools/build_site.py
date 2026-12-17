@@ -110,7 +110,7 @@ def head(path, title, desc):
     h = re.sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{desc}">', h, count=1)
     h = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{url}">', h, count=1)
     h = re.sub(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{url}">', h, count=1)
-    h = h.replace('sober.css?v=6', 'sober.css?v=6">\n<link rel="stylesheet" href="/assets/site.css?v=20')
+    h = h.replace('sober.css?v=6', 'sober.css?v=6">\n<link rel="stylesheet" href="/assets/site.css?v=21')
     return absolutize(h)
 
 
@@ -259,8 +259,11 @@ def write(path, title, desc, body, jsonld=None):
     print('wrote', out.relative_to(ROOT))
 
 
-def page_head(label, h1, lead):
-    return f'''<header class="p-head"><canvas id="wave" aria-hidden="true"></canvas><div class="wrap">
+def page_head(label, h1, lead, visual='wave'):
+    # visual: 'wave' (the interference wave) or 'mark3d' (the logo's spectrum in cavalier perspective, assets/mark3d.js)
+    canvas = ('<canvas class="mark3d" aria-hidden="true"></canvas><script src="/assets/mark3d.js?v=1" defer></script>'
+              if visual == 'mark3d' else '<canvas id="wave" aria-hidden="true"></canvas>')
+    return f'''<header class="p-head p-head-{visual}">{canvas}<div class="wrap">
   <p class="label">{label}</p>
   <h1>{h1}</h1>
   <p class="lead">{lead}</p>
@@ -634,7 +637,7 @@ def technologies():
         blocks.append(f'<section class="axis-row" id="{k}"><div><p class="axis-kind">{AREA}</p><h2>{t(en, de)}</h2><p class="lead">{t(den, dde)}</p></div><div class="axis-side">{side}</div></section>')
     body = page_head(t('Technologies', 'Technologien'), t('Our Technologies', 'Unsere Technologien'),
                      t('From Fundamental Research to Real-World Technology. Six strategic R&amp;D areas, built on our own research.',
-                       'Von der Grundlagenforschung zur praktischen Technologie. Sechs strategische F&amp;E-Bereiche auf Grundlage unserer eigenen Forschung.'))
+                       'Von der Grundlagenforschung zur praktischen Technologie. Sechs strategische F&amp;E-Bereiche auf Grundlage unserer eigenen Forschung.'), visual='mark3d')
     body += '<main><div class="wrap">' + ''.join(blocks) + f'''
   <div class="endcta"><a class="btn btn-primary" href="/?topic=partnership#kontakt">{COLLAB}<span class="arr" aria-hidden="true">→</span></a><a class="btn btn-ghost" href="/research/">{t('Our research', 'Unsere Forschung')}</a></div>
 </div></main>'''
@@ -646,7 +649,7 @@ def products():
     av, fu = product_cards('h2')
     body = page_head(t('Products', 'Produkte'), t('Products and projects', 'Produkte und Projekte'),
                      t('What you can use today, and what we are researching. Future projects are not for sale and have no release date.',
-                       'Was Sie heute nutzen können und woran wir forschen. Zukünftige Projekte sind nicht käuflich und haben keinen Veröffentlichungstermin.'))
+                       'Was Sie heute nutzen können und woran wir forschen. Zukünftige Projekte sind nicht käuflich und haben keinen Veröffentlichungstermin.'), visual='mark3d')
     body += f'''<main><div class="wrap">
   <section class="pgroup"><h2 class="sub">{t('Available', 'Verfügbar')}</h2><div class="prodgrid">{av}</div>
     <p class="note">{t('DeepQ Manuscript documentation: <a href="/blog/how-deepq-manuscript-works">how the converter is designed</a>. Licences for groups and institutes on request.',
