@@ -767,10 +767,3 @@ h1 .mint,h2 .mint{color:var(--mint)}
 :root[data-motion="paused"] .hero-fig img,:root[data-motion="paused"] .wall-col{animation-play-state:paused}
 :root[data-theme="light"] .motion-btn:hover{color:#000;border-color:#000}
 .hero .motion-btn{top:20px;bottom:auto}
-@media (prefers-reduced-motion:no-preference){
-@supports ((animation-timeline: view()) and (animation-range: entry)){
-@keyframes dqs-rv{from{opacity:0;translate:0 26px}}
-.rv-sda{animation:dqs-rv linear both;animation-timeline:view();
-animation-range:entry calc(20px + min(var(--rv-i,0),3) * 30px) entry calc(200px + min(var(--rv-i,0),3) * 30px)}
-}
-}
