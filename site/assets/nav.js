@@ -148,12 +148,26 @@
   var items = Array.prototype.filter.call(document.querySelectorAll(SEL), function (el) {
     return !el.closest('.hero, .p-head, .nav, footer, .prod-rail') && el.getBoundingClientRect().top > vh * 0.92;
   });
-  items.forEach(function (el) {
+  // Browsers with scroll-driven animations run the reveal in CSS (site.css, .rv-sda), off the main thread:
+  // each block rises over its first ~220 px of scrolling, siblings a little later. Others keep this observer.
+  // A block inside its own scroll box (a wide table's scroller) would follow that box, not the page: it keeps the observer.
+  var native = window.CSS && CSS.supports && CSS.supports('(animation-timeline: view()) and (animation-range: entry)');
+  function inScroller(el) {
+    for (var a = el.parentElement; a && a !== document.body; a = a.parentElement) {
+      var cs = getComputedStyle(a);
+      if (/(auto|scroll|hidden)/.test(cs.overflowX + cs.overflowY)) return true;
+    }
+    return false;
+  }
+  items = items.filter(function (el) {
     var i = 0, s = el.previousElementSibling;
     while (s && i < 5) { if (items.indexOf(s) >= 0) i++; s = s.previousElementSibling; }
+    if (native && !inScroller(el)) { el.style.setProperty('--rv-i', i); el.classList.add('rv-sda'); return false; }
     el.style.setProperty('--rv-delay', (i * 70) + 'ms');
     el.classList.add('rv');
+    return true;
   });
+  if (!items.length) return;
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('rv-in'); io.unobserve(e.target); } });
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
