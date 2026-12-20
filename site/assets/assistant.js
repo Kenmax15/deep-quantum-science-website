@@ -52,7 +52,7 @@
 .dqa-dots i:nth-child(2){animation-delay:.15s}.dqa-dots i:nth-child(3){animation-delay:.3s}
 @keyframes dqa-b{0%,80%,100%{opacity:.3}40%{opacity:1}}
 .dqa-form{display:flex;gap:8px;align-items:flex-end;padding:10px 12px 12px;border-top:1px solid var(--rule,#2a2360)}
-.dqa-form textarea{flex:1;resize:none;max-height:120px;min-height:44px;padding:11px 14px;border-radius:14px;border:1px solid var(--field-line,#6b65a6);background:var(--navy,#0e082c);color:var(--text,#fff);font:400 15px/1.45 var(--sans,sans-serif)}
+.dqa-form textarea{flex:1;resize:none;field-sizing:content;max-height:120px;min-height:44px;padding:11px 14px;border-radius:14px;border:1px solid var(--field-line,#6b65a6);background:var(--navy,#0e082c);color:var(--text,#fff);font:400 15px/1.45 var(--sans,sans-serif)}
 .dqa-form textarea:focus-visible{outline:2px solid var(--mint,#92ffd8);outline-offset:1px;border-color:transparent}
 .dqa-send{width:44px;height:44px;flex:none;border:0;border-radius:999px;background:var(--mint,#92ffd8);color:var(--mint-ink,#062a24);cursor:pointer;display:grid;place-items:center}
 .dqa-send[disabled]{opacity:.5;cursor:progress}
@@ -162,7 +162,7 @@
     }
 
     function render() {
-      log.innerHTML = '';
+      log.replaceChildren();
       intro();
       state.messages.forEach((m) => { bubble(m.role, m.content); if (m.contact) contactCard(m.contact, true); });
     }
@@ -249,7 +249,9 @@
       if (!restored) { log.scrollTop = log.scrollHeight; }
     }
 
-    function grow() { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 120) + 'px'; }
+    // the field grows with its text through CSS field-sizing; this script only stands in where that is not supported yet
+    const sizes = window.CSS && CSS.supports && CSS.supports('field-sizing', 'content');
+    function grow() { if (sizes) return; input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 120) + 'px'; }
     input.addEventListener('input', grow);
     input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); ask(input.value); } });
     form.addEventListener('submit', (e) => { e.preventDefault(); ask(input.value); });

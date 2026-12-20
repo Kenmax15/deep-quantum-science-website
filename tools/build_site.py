@@ -110,7 +110,7 @@ def head(path, title, desc):
     h = re.sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{desc}">', h, count=1)
     h = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{url}">', h, count=1)
     h = re.sub(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{url}">', h, count=1)
-    h = h.replace('sober.css?v=6', 'sober.css?v=6">\n<link rel="stylesheet" href="/assets/site.css?v=23')
+    h = h.replace('sober.css?v=6', 'sober.css?v=6">\n<link rel="stylesheet" href="/assets/site.css?v=24')
     return absolutize(h)
 
 
@@ -120,8 +120,12 @@ SKIP_LINK = '<a class="skip" href="#main"><span class="en">Skip to content</span
 import build_css  # noqa: E402
 
 CSS_BLOCKS = {build_css.squeeze(b) for b in build_css.source_blocks()}
+# Inter (Latin) is the face of every page; the older preloads of IBM Plex Sans and Alegreya fetched fonts
+# no page draws any more, so theme_head() swaps them for this one.
 FONT_PRELOADS = ''.join(f'<link rel="preload" href="/assets/fonts/{f}.woff2" as="font" type="font/woff2" crossorigin>\n'
-                        for f in ('plex-sans', 'alegreya'))
+                        for f in ('inter',))
+OLD_PRELOADS = ''.join(f'<link rel="preload" href="/assets/fonts/{f}.woff2" as="font" type="font/woff2" crossorigin>\n'
+                       for f in ('plex-sans', 'alegreya'))
 
 
 def shared_css(html):
@@ -241,10 +245,27 @@ def unslop(html):
     return html
 
 
+# Right after <meta charset>: the colour scheme the browser paints before any stylesheet (the site is dark
+# unless the visitor chose light), and the visitor's stored choices (theme, paused animations) applied before
+# the first paint, so a light-theme visitor never sees a dark flash. nav.js keeps the meta in step afterwards.
+THEME_HEAD = ('<meta name="color-scheme" content="dark">\n'
+              '<script>try{var d=document.documentElement,t=localStorage.getItem("dqs-theme");'
+              'if(t==="light"||t==="dark"){d.dataset.theme=t;document.querySelector(\'meta[name="color-scheme"]\').content=t}'
+              'if(localStorage.getItem("dqs-motion")==="paused")d.dataset.motion="paused"}catch(e){}</script>')
+
+
+def theme_head(html):
+    if 'name="color-scheme"' not in html:
+        html = re.sub(r'(<meta charset="utf-8">)', lambda m: m.group(1) + '\n' + THEME_HEAD, html, count=1, flags=re.I)
+    html = html.replace(OLD_PRELOADS, FONT_PRELOADS)
+    return html.replace('<meta name="theme-color" content="#0e082c">', '<meta name="theme-color" content="#0b0b0c">')
+
+
 def harden(html):
     """Shared stylesheet, skip link right after <body> and the target id on <main> (WCAG 2.4.1). Idempotent."""
     html = unslop(html)
     html = shared_css(html)
+    html = theme_head(html)
     if 'class="skip"' not in html:
         html = html.replace('<body>', '<body>\n' + SKIP_LINK, 1)
     if 'id="main"' not in html:
@@ -265,8 +286,8 @@ def write(path, title, desc, body, jsonld=None):
 def page_head(label, h1, lead, visual='wave'):
     # visual: 'wave' (the interference wave) or 'mark3d' (the logo's spectrum in cavalier perspective, assets/mark3d.js)
     # 'key' (the logo as a solid, lit piece casting its shadow, like a wrench, assets/mark-key.js)
-    canvas = {'mark3d': '<canvas class="mark3d" aria-hidden="true"></canvas><script src="/assets/mark3d.js?v=1" defer></script>',
-              'key': '<canvas class="mark3d mark-key" aria-hidden="true"></canvas><script src="/assets/mark-key.js?v=3" defer></script>',
+    canvas = {'mark3d': '<canvas class="mark3d" aria-hidden="true"></canvas><script src="/assets/mark3d.js?v=2" defer></script>',
+              'key': '<canvas class="mark3d mark-key" aria-hidden="true"></canvas><script src="/assets/mark-key.js?v=4" defer></script>',
               }.get(visual, '<canvas id="wave" aria-hidden="true"></canvas>')
     visual = 'mark3d' if visual == 'key' else visual
     return f'''<header class="p-head p-head-{visual}">{canvas}<div class="wrap">

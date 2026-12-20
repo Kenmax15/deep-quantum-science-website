@@ -81,10 +81,18 @@
       gb.addColorStop(0, '#ffffff'); gb.addColorStop(0.5, mix(ink, [200, 200, 200], dark ? 0.1 : 0.6)); gb.addColorStop(1, mix(ink, [0, 0, 0], dark ? 0.55 : 0.2));
       ctx.fillStyle = gb; ctx.beginPath(); ctx.arc(b[0] - depth * 0.15, b[1] - rb * 0.25, rb, 0, 2 * Math.PI); ctx.fill();
     }
-    function loop(now) { if (visible && !document.hidden) draw(now); if (!reduce) requestAnimationFrame(loop); }
+    // the header's pause control sets data-motion="paused" on <html>: the clock stops and the drawing holds still
+    var prev = 0, dirty = true;
+    function loop(now) {
+      var paused = document.documentElement.dataset.motion === 'paused';
+      if (paused && prev) t0 += now - prev;
+      prev = now;
+      if (visible && !document.hidden && (!paused || dirty)) { draw(now); dirty = false; }
+      if (!reduce) requestAnimationFrame(loop);
+    }
     colors(); size();
-    new MutationObserver(function () { colors(); if (reduce) draw(performance.now()); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-    addEventListener('resize', function () { size(); if (reduce) draw(performance.now()); });
+    new MutationObserver(function () { colors(); dirty = true; if (reduce) draw(performance.now()); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    addEventListener('resize', function () { size(); dirty = true; if (reduce) draw(performance.now()); });
     if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(cv);
     var zone = cv.parentElement;
     if (!reduce && zone && matchMedia('(pointer:fine)').matches) {

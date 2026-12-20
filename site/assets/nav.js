@@ -188,3 +188,45 @@
   }, { threshold: 0.5 });
   Array.prototype.forEach.call(icons, function (svg) { io2.observe(svg); });
 })();
+
+/* Theme and motion, on every page.
+ * • <meta name="color-scheme"> (written into <head> by the build, with the stored choice) follows the
+ *   light / dark switch, so the browser's own scrollbars and form controls match; a switch made in
+ *   another tab is followed too.
+ * • A pause / play button sits on every animated header (WCAG 2.2.2): it stops the wave, the logo
+ *   drawings and the hero figure's slow zoom on all pages, and the choice is kept. With reduced
+ *   motion the headers are already still, so no button is shown. */
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  function scheme() {
+    var t = root.dataset.theme === 'light' ? 'light' : 'dark';
+    var m = document.querySelector('meta[name="color-scheme"]'); if (m) m.content = t;
+    var c = document.querySelector('meta[name="theme-color"]'); if (c) c.content = t === 'light' ? '#ffffff' : '#0b0b0c';
+  }
+  scheme();
+  new MutationObserver(scheme).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  addEventListener('storage', function (e) {
+    if (e.key === 'dqs-theme') {
+      if (e.newValue === 'light' || e.newValue === 'dark') root.dataset.theme = e.newValue; else delete root.dataset.theme;
+      root.dataset.eff = root.dataset.theme === 'light' ? 'light' : 'dark';
+    }
+    if (e.key === 'dqs-motion') { if (e.newValue === 'paused') root.dataset.motion = 'paused'; else delete root.dataset.motion; }
+  });
+
+  if (!window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var label = function (en, de) { return '<span class="mvh"><span class="en">' + en + '</span><span class="de">' + de + '</span></span>'; };
+  Array.prototype.forEach.call(document.querySelectorAll('.p-head, .hero'), function (h) {
+    if (!h.querySelector('#wave, canvas.mark3d, .hero-fig') || h.querySelector('.motion-btn')) return;
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'motion-btn';
+    b.innerHTML = '<span class="m-pause"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2.5v9M10 2.5v9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>' + label('Pause animation', 'Animation anhalten') + '</span>' +
+      '<span class="m-play"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M4.2 2.3v9.4L11.8 7z" fill="currentColor"/></svg>' + label('Play animation', 'Animation abspielen') + '</span>';
+    b.addEventListener('click', function () {
+      var stop = root.dataset.motion !== 'paused';
+      if (stop) root.dataset.motion = 'paused'; else delete root.dataset.motion;
+      try { if (stop) localStorage.setItem('dqs-motion', 'paused'); else localStorage.removeItem('dqs-motion'); } catch (e) {}
+    });
+    h.appendChild(b);
+  });
+})();

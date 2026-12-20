@@ -388,8 +388,8 @@ footer .wrap{padding-block:36px;display:flex;flex-wrap:wrap;align-items:center;j
 <meta name="theme-color" content="#0e082c">
 <style id="dqs-base">img{max-width:100%;height:auto}.nav .links a{position:relative}.nav .links a.active,.nav .links a[aria-current]{color:var(--text)}.nav .links a.active::after,.nav .links a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:var(--mint)}</style>
 <script src="/assets/consent.js" defer></script>
-<script src="/assets/nav.js?v=5" defer></script>
-<script src="/assets/assistant.js" defer></script>
+<script src="/assets/nav.js?v=6" defer></script>
+<script src="/assets/assistant.js?v=2" defer></script>
 <style id="sober">
 /* Sober pass: fewer frames, pills and gradients; the content carries the page. */
 .svc .tag{padding-top:6px}
@@ -975,7 +975,11 @@ footer .wrap{padding-block:36px;display:flex;flex-wrap:wrap;align-items:center;j
     ctx.globalAlpha=1;
   }
   let last=0;
-  function loop(now){if(visible&&!document.hidden&&now-last>=33){last=now;draw(now-t0)}requestAnimationFrame(loop)}
+  /* the header's pause control sets data-motion="paused" on <html>: the wave's clock stops and the drawing holds still */
+  let prev=0,dirty=true;
+  addEventListener('resize',()=>{dirty=true});
+  function loop(now){const paused=root.dataset.motion==='paused';if(paused&&prev)t0+=now-prev;prev=now;
+    if(visible&&!document.hidden&&(!paused||dirty)&&now-last>=33){last=now;dirty=false;draw(now-t0)}requestAnimationFrame(loop)}
   const first=()=>{size();window.__dqsWaveColors();draw(1200)};
   ('requestIdleCallback' in window)?requestIdleCallback(first,{timeout:800}):setTimeout(first,200);
   addEventListener('resize',()=>{size();draw(performance.now()-t0)});

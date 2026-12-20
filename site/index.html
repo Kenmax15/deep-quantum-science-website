@@ -2,14 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<script>try{var d=document.documentElement,t=localStorage.getItem("dqs-theme");if(t==="light"||t==="dark"){d.dataset.theme=t;document.querySelector('meta[name="color-scheme"]').content=t}if(localStorage.getItem("dqs-motion")==="paused")d.dataset.motion="paused"}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Deep Quantum Science · From fundamental physics to advanced technology</title>
 
 <meta name="description" content="Research-driven Deep Tech from Regensburg, Germany: verified scientific computing, quantum simulation and control, and scientific software.">
 <link rel="stylesheet" href="/assets/katex/katex.min.css">
-<link rel="preload" href="/assets/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/alegreya.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/base.css?v=0404012c18">
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/base.css?v=0b104027bb">
 
 <link rel="canonical" href="https://deep-quantum-science.com/">
 <meta property="og:type" content="website">
@@ -28,10 +29,10 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#0e082c">
+<meta name="theme-color" content="#0b0b0c">
 <script src="/assets/consent.js" defer></script>
-<script src="/assets/nav.js?v=5" defer></script>
-<script src="/assets/assistant.js" defer></script>
+<script src="/assets/nav.js?v=6" defer></script>
+<script src="/assets/assistant.js?v=2" defer></script>
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Deep Quantum Science", "url": "https://deep-quantum-science.com/", "logo": "https://deep-quantum-science.com/assets/logo.webp", "email": "deepqscience@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Regensburg", "addressCountry": "DE"}, "sameAs": ["https://www.linkedin.com/in/maseim-bassis-kenmoe-22077", "https://www.youtube.com/@DeepQuantumScience"]}</script>
 </head>
@@ -393,7 +394,11 @@ var q=new URLSearchParams(location.search).get('topic'); if(q){var r=document.qu
     ctx.globalAlpha=1;
   }
   let last=0;
-  function loop(now){if(visible&&!document.hidden&&now-last>=33){last=now;draw(now-t0)}requestAnimationFrame(loop)}
+  /* the header's pause control sets data-motion="paused" on <html>: the wave's clock stops and the drawing holds still */
+  let prev=0,dirty=true;
+  addEventListener('resize',()=>{dirty=true});
+  function loop(now){const paused=root.dataset.motion==='paused';if(paused&&prev)t0+=now-prev;prev=now;
+    if(visible&&!document.hidden&&(!paused||dirty)&&now-last>=33){last=now;dirty=false;draw(now-t0)}requestAnimationFrame(loop)}
   const first=()=>{size();window.__dqsWaveColors();draw(1200)};
   ('requestIdleCallback' in window)?requestIdleCallback(first,{timeout:800}):setTimeout(first,200);
   addEventListener('resize',()=>{size();draw(performance.now()-t0)});
